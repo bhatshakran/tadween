@@ -1,0 +1,10 @@
+fastapi>=0.121,<1
+uvicorn[standard]>=0.35,<1
+python-dotenv>=1.1,<2
+openai>=2.8,<3
+httpx>=0.28,<1
+faster-whisper>=1.2,<2
+imageio-ffmpeg>=0.6,<1
+bleach>=6.2,<7
+python-multipart>=0.0.20,<1
+aiofiles>=24.1,<25

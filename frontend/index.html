@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <meta name="description" content="تدوين يحوّل المحاضرات الطويلة والصفحات المكتوبة بخط اليد إلى ملاحظات عربية منظّمة وقابلة للتحرير." />
+  <title>تدوين — استوديو الملاحظات المرتبطة بالمصدر</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div id="app" class="app-shell">
+    <aside class="app-dock" aria-label="التنقل الرئيسي">
+      <button class="brand-lockup" data-route="home" aria-label="الصفحة الرئيسية لتدوين">
+        <span class="brand-mark">ت</span>
+        <span class="brand-name">تدوين</span>
+      </button>
+
+      <nav class="dock-nav">
+        <button class="dock-btn is-active" data-route="home" title="المشاريع">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 8h8M8 12h6"/></svg>
+          <span data-i18n="projects">المشاريع</span>
+        </button>
+        <button class="dock-btn" id="dockStudioBtn" data-route="studio" title="استوديو الملاحظات" disabled>
+          <svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4zM15 4v5h5"/><path d="M8 13h8M8 17h6"/></svg>
+          <span data-i18n="studio">الاستوديو</span>
+        </button>
+      </nav>
+
+      <div class="dock-footer">
+        <button class="dock-status" id="systemStatusBtn" title="جاهزية النظام">
+          <span class="status-orb" id="systemOrb"></span>
+          <span id="systemStatusLabel">جارٍ الفحص</span>
+        </button>
+        <button class="dock-btn dock-compact" id="themeToggle" title="تبديل السمة">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <header class="topbar">
+        <div class="topbar-context">
+          <span class="context-dot"></span>
+          <span id="contextLabel">مساحة عمل محلية</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="pipeline-switch" id="globalPipelineSwitch" role="group" aria-label="مسار المعالجة">
+            <button data-pipeline="cloud" class="is-active"><span class="pipeline-spark">✦</span><span data-i18n="precision">الدقة</span></button>
+            <button data-pipeline="local"><span class="pipeline-lock">⌂</span><span data-i18n="local">محلي</span></button>
+          </div>
+          <button class="icon-btn" id="refreshButton" title="تحديث">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5M20 4v7h-7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="homeView" class="view view-home">
+        <div class="home-wrap">
+          <section class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="heroEyebrow">المصدر ← التنظيم ← التذكّر</p>
+              <h1 data-i18n-html="heroTitle">حوّل ساعات المادة الخام إلى<br/><em>معرفة مصوغة.</em></h1>
+              <p class="hero-lede" data-i18n="heroLede">فرّغ التسجيلات الطويلة، واقرأ الصفحات المكتوبة بخط اليد، وابنِ ملاحظات مرتبطة بالمصدر داخل استوديو واحد مركّز.</p>
+              <div class="hero-actions">
+                <button class="primary-cta" id="newProjectButton">
+                  <span data-i18n="startProject">ابدأ مشروعًا</span>
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
+                <button class="text-cta" id="demoButton" data-i18n="openDemo">افتح العرض التجريبي</button>
+              </div>
+            </div>
+
+            <div class="hero-object" aria-hidden="true">
+              <div class="source-card source-card-a">
+                <div class="source-card-top"><span class="source-kind">صوت</span><span dir="ltr">01:42:16</span></div>
+                <div class="waveform">
+                  <i style="--h:26%"></i><i style="--h:62%"></i><i style="--h:42%"></i><i style="--h:88%"></i><i style="--h:54%"></i><i style="--h:76%"></i><i style="--h:35%"></i><i style="--h:92%"></i><i style="--h:48%"></i><i style="--h:67%"></i><i style="--h:30%"></i><i style="--h:79%"></i><i style="--h:55%"></i><i style="--h:95%"></i><i style="--h:40%"></i><i style="--h:70%"></i>
+                </div>
+                <p>مادة طويلة محفوظة مع توقيتها الأصلي.</p>
+              </div>
+              <div class="source-card source-card-b">
+                <div class="mini-note-head"><span>02</span><b>الانتباه يسبق التدوين</b></div>
+                <p>تربط الملاحظة القوية الفكرة بدليلها وبالسؤال الذي جعلها مهمة.</p>
+                <div class="mini-note-tags"><span dir="ltr">00:42</span><span>فكرة محورية</span></div>
+              </div>
+              <div class="source-card source-card-c">
+                <span class="arabic-mark">تدوين</span>
+                <small>استخراج أمين</small>
+              </div>
+              <div class="hero-axis"></div>
+            </div>
+          </section>
+
+          <section class="readiness-strip" id="readinessStrip">
+            <article><span class="readiness-icon">✦</span><div><small>المسار السحابي الدقيق</small><strong id="cloudReadyLabel">جارٍ فحص الإعداد</strong></div></article>
+            <article><span class="readiness-icon">⌁</span><div><small>التفريغ المحلي</small><strong id="whisperReadyLabel">جارٍ فحص البيئة</strong></div></article>
+            <article><span class="readiness-icon">◫</span><div><small>الرؤية والملاحظات محليًا</small><strong id="ollamaReadyLabel">جارٍ فحص النماذج</strong></div></article>
+          </section>
+
+          <section class="projects-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">مساحة العمل</p>
+                <h2>مكتبة المصادر</h2>
+              </div>
+              <div class="section-tools">
+                <label class="search-field">
+                  <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+                  <input id="projectSearch" type="search" placeholder="ابحث عن مشروع" data-i18n-placeholder="findProject" />
+                </label>
+                <button class="ghost-btn" id="newProjectButtonSecondary" data-i18n="newProject">مشروع جديد</button>
+              </div>
+            </div>
+            <div id="projectsGrid" class="projects-grid"></div>
+            <div id="emptyProjects" class="empty-projects" hidden>
+              <span class="empty-glyph">ت</span>
+              <h3>لا توجد مشاريع بعد.</h3>
+              <p>ابدأ بمحاضرة أو تسجيل صوتي أو فيديو أو صفحة مكتوبة بخط اليد.</p>
+              <button class="ghost-btn" id="emptyCreateButton">أنشئ مشروعك الأول</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="studioView" class="view view-studio is-hidden">
+        <header class="studio-header">
+          <button class="icon-btn" id="backHomeButton" title="العودة إلى المشاريع">
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <div class="studio-title-wrap">
+            <input id="projectTitleInput" class="studio-project-title" value="مشروع بلا عنوان" aria-label="عنوان المشروع" />
+            <div class="studio-meta"><span id="studioSourceMeta">لا توجد مصادر</span><i></i><span id="studioSaveState">محفوظ</span></div>
+          </div>
+          <div class="studio-header-actions">
+            <div class="pipeline-switch pipeline-switch-compact" id="projectPipelineSwitch">
+              <button data-pipeline="cloud" class="is-active">الدقة</button>
+              <button data-pipeline="local">محلي</button>
+            </div>
+            <button class="ghost-btn" id="addSourceButton">أضف مصدرًا</button>
+            <div class="export-menu-wrap">
+              <button class="ghost-btn" id="exportMenuButton">تصدير <span>⌄</span></button>
+              <div class="export-menu is-hidden" id="exportMenu">
+                <button data-export="html">HTML منسّق</button>
+                <button data-export="md">Markdown</button>
+                <button data-export="txt">نص عادي</button>
+                <button data-export="srt">ملف ترجمة SRT</button>
+                <button id="printPdfButton">طباعة / PDF</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="studio-mobile-tabs" role="tablist">
+          <button data-mobile-pane="sources" class="is-active">المصدر</button>
+          <button data-mobile-pane="notes">الملاحظات</button>
+          <button data-mobile-pane="tools">الأدوات</button>
+        </div>
+
+        <div class="studio-grid">
+          <aside class="source-rail studio-pane is-mobile-active" data-pane="sources">
+            <div class="rail-heading">
+              <div><p class="eyebrow">المصدر</p><h3>المادة الأصلية</h3></div>
+              <button class="icon-btn icon-btn-small" id="railAddSource" title="إضافة مصدر"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+
+            <div id="mediaStage" class="media-stage">
+              <div class="media-empty"><span>+</span><p>أضف تسجيلًا أو صفحة مكتوبة بخط اليد</p></div>
+            </div>
+
+            <div class="source-selector" id="sourceSelector"></div>
+
+            <div class="transcript-header">
+              <div><span>التفريغ</span><small id="segmentCount">0 مقاطع</small></div>
+              <label class="transcript-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="transcriptSearch" type="search" placeholder="بحث" data-i18n-placeholder="search" /></label>
+            </div>
+            <div id="transcriptList" class="transcript-list"></div>
+          </aside>
+
+          <section class="notes-workspace studio-pane" data-pane="notes">
+            <div class="editor-toolbar" id="editorToolbar">
+              <div class="toolbar-group">
+                <button data-command="bold" title="عريض"><strong>B</strong></button>
+                <button data-command="italic" title="مائل"><em>I</em></button>
+                <button data-command="underline" title="تسطير"><u>U</u></button>
+              </div>
+              <span class="toolbar-rule"></span>
+              <div class="toolbar-group">
+                <button data-block="h2">H2</button>
+                <button data-block="h3">H3</button>
+                <button data-command="insertUnorderedList" title="قائمة نقطية"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></button>
+                <button data-command="insertOrderedList" title="قائمة مرقمة">1.</button>
+                <button data-block="blockquote" title="اقتباس">❝</button>
+              </div>
+              <span class="toolbar-rule"></span>
+              <button class="toolbar-ai" id="toolbarAiButton"><span>✦</span> حسّن النص المحدد</button>
+              <div class="editor-toolbar-spacer"></div>
+              <button id="saveDocumentButton" title="حفظ الملاحظات"><svg viewBox="0 0 24 24"><path d="M5 4h12l2 2v14H5zM8 4v6h8V4M8 16h8"/></svg></button>
+            </div>
+
+            <div class="document-scroll">
+              <article class="document-sheet">
+                <textarea id="documentTitle" class="document-title" rows="2" aria-label="عنوان الملاحظات">ملاحظات بلا عنوان</textarea>
+                <div id="noteEditor" class="note-editor" contenteditable="true" spellcheck="true" data-placeholder="ستظهر الملاحظات المولّدة هنا، ويمكنك البدء بالكتابة مباشرة."></div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="tools-rail studio-pane" data-pane="tools">
+            <section class="tool-card pipeline-card">
+              <div class="tool-card-heading"><span class="tool-icon">⌁</span><div><small>نمط المعالجة</small><h3 id="pipelineCardTitle">المسار السحابي الدقيق</h3></div></div>
+              <p id="pipelineCardCopy">تفريغ عالي الدقة، واستخراج بصري، وصياغة منظّمة للملاحظات.</p>
+              <div class="model-stack" id="modelStack"></div>
+            </section>
+
+            <section class="tool-card job-card" id="activeJobCard" hidden>
+              <div class="job-line"><span class="job-spinner"></span><div><small id="jobStage">جارٍ المعالجة</small><strong id="jobMessage">جارٍ تجهيز المصدر</strong></div><b id="jobPercent">0%</b></div>
+              <div class="job-track"><i id="jobProgress"></i></div>
+            </section>
+
+            <section class="tool-card">
+              <div class="tool-card-heading"><span class="tool-icon">✦</span><div><small>مهندس الملاحظات</small><h3>شكّل الوثيقة</h3></div></div>
+              <label class="field-label">نمط الوثيقة
+                <select id="notesStyleSelect">
+                  <option value="detailed">ملاحظات محاضرة مفصلة</option><option value="concise">ملخص موجز</option><option value="academic">ملاحظات أكاديمية</option><option value="revision">ملاحظات للمراجعة</option><option value="faithful">تنظيف أمين للنص</option>
+                </select>
+              </label>
+              <button class="wide-action" id="regenerateButton"><span>↻</span> أعد توليد الملاحظات من التفريغ</button>
+            </section>
+
+            <section class="tool-card">
+              <div class="tool-card-heading"><span class="tool-icon">↗</span><div><small>تحرير انتقائي</small><h3>عدّل دون إعادة التوليد</h3></div></div>
+              <div class="quick-actions">
+                <button data-rewrite-key="clarify">وضّح</button>
+                <button data-rewrite-key="condense">اختصر</button>
+                <button data-rewrite-key="expand">وسّع</button>
+                <button data-rewrite-key="bullets">حوّل إلى نقاط</button>
+                <button data-rewrite-key="polish">حسّن الصياغة</button>
+                <button data-rewrite-key="tashkeel">أضف التشكيل</button>
+                <button data-rewrite-key="removeTashkeel">أزل التشكيل</button>
+                <button data-rewrite-key="grammar">حلّل نحويًا</button>
+                <button data-rewrite-key="fawaid">استخرج الفوائد</button>
+                <button data-rewrite-key="translateEn">ترجم إلى الإنجليزية</button>
+                <button data-rewrite-key="translateUr">ترجم إلى الأردية</button>
+              </div>
+              <textarea id="customRewriteInstruction" rows="3" placeholder="أو صف التعديل المطلوب…"></textarea>
+              <button class="wide-action wide-action-secondary" id="customRewriteButton">طبّق على النص المحدد</button>
+            </section>
+
+            <section class="tool-card project-settings-card">
+              <button class="settings-disclosure" id="projectSettingsToggle"><span>إعدادات المشروع</span><span>⌄</span></button>
+              <div id="projectSettingsBody" class="settings-body is-hidden">
+                <label class="field-label">لغة المصدر<select id="sourceLanguageSelect">
+                  <option value="ar">العربية</option><option value="ar-en">العربية + الإنجليزية</option><option value="ar-ur">العربية + الأردية</option><option value="en">الإنجليزية</option><option value="auto">اكتشاف تلقائي</option>
+                </select></label>
+                <label class="field-label">لغة الملاحظات<select id="outputLanguageSelect">
+                  <option value="ar">العربية</option><option value="ar-en">العربية مع شرح إنجليزي</option><option value="ar-ur">العربية مع شرح أردي</option><option value="en">الإنجليزية</option><option value="same">مثل لغة المصدر</option>
+                </select></label>
+                <label class="field-label">رموز اللغات<input id="languageHintsInput" placeholder="ar" /></label>
+                <label class="field-label">أسماء ومصطلحات متوقعة<textarea id="keywordsInput" rows="4" placeholder="أسماء العلماء، الكتب، المصطلحات الشرعية أو العلمية…"></textarea></label>
+                <button class="wide-action wide-action-secondary" id="saveProjectSettingsButton">حفظ الإعدادات</button>
+                <button class="danger-link" id="deleteProjectButton">حذف المشروع</button>
+              </div>
+            </section>
+
+            <section class="usage-card">
+              <span>التكلفة السحابية التقديرية</span><strong id="projectCost">$0.00</strong><small>المسار المحلي لا يستهلك رصيد API.</small>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="projectModalBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <button class="modal-close" id="closeProjectModal" aria-label="إغلاق">×</button>
+      <div class="modal-intro">
+        <p class="eyebrow">مشروع جديد</p>
+        <h2 id="projectModalTitle">ابدأ من المصدر.</h2>
+        <p>تبقى المادة المستخرجة منفصلة عن الملاحظات التي ستصوغها لاحقًا.</p>
+      </div>
+      <form id="projectForm">
+        <label class="field-label">عنوان المشروع<input id="newProjectTitle" required placeholder="مثال: شرح النحو — الدرس الرابع" /></label>
+        <div class="pipeline-choice">
+          <button type="button" class="pipeline-choice-card is-active" data-new-pipeline="cloud">
+            <span class="choice-badge">دقة</span><strong>المسار السحابي</strong><small>تفريغ دقيق · رؤية للنص اليدوي · صياغة احترافية</small>
+          </button>
+          <button type="button" class="pipeline-choice-card" data-new-pipeline="local">
+            <span class="choice-badge">خصوصية</span><strong>المسار المحلي</strong><small>تفريغ محلي · رؤية محلية · ملاحظات محلية</small>
+          </button>
+        </div>
+        <div class="language-preset-grid">
+          <label class="field-label">لغة المصدر<select id="newSourceLanguage"><option value="ar">العربية</option><option value="ar-en">العربية + الإنجليزية</option><option value="ar-ur">العربية + الأردية</option><option value="en">الإنجليزية</option><option value="auto">اكتشاف تلقائي</option></select></label>
+          <label class="field-label">لغة الملاحظات<select id="newOutputLanguage"><option value="ar">العربية</option><option value="ar-en">العربية مع شرح إنجليزي</option><option value="ar-ur">العربية مع شرح أردي</option><option value="en">الإنجليزية</option><option value="same">مثل لغة المصدر</option></select></label>
+        </div>
+        <label class="field-label">نمط الملاحظات<select id="newNotesStyle"><option value="detailed">ملاحظات محاضرة مفصلة</option><option value="concise">ملخص موجز</option><option value="academic">ملاحظات أكاديمية</option><option value="revision">ملاحظات للمراجعة</option><option value="faithful">تنظيف أمين للنص</option></select></label>
+        <label class="upload-drop" id="modalDropzone">
+          <input id="modalFileInput" type="file" multiple accept="audio/*,video/*,image/png,image/jpeg,image/webp" />
+          <span class="drop-icon">＋</span>
+          <strong>اسحب التسجيلات أو الصفحات المكتوبة بخط اليد</strong>
+          <small>تُرفع الملفات الطويلة على أجزاء قابلة للاستئناف.</small>
+          <div id="selectedFilesList" class="selected-files"></div>
+        </label>
+        <button class="primary-cta modal-submit" type="submit"><span>أنشئ مساحة العمل</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <div id="addSourceBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <section class="project-modal source-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeSourceModal" aria-label="إغلاق">×</button>
+      <div class="modal-intro"><p class="eyebrow">إضافة مصدر</p><h2>أضف مادة جديدة إلى المشروع.</h2><p>أضف تسجيلًا أو فيديو أو صفحة مكتوبة بخط اليد، وسيضمّها تدوين إلى مجموعة المصادر.</p></div>
+      <label class="upload-drop" id="sourceDropzone"><input id="sourceFileInput" type="file" multiple accept="audio/*,video/*,image/png,image/jpeg,image/webp" /><span class="drop-icon">＋</span><strong>اختر ملفات المصدر</strong><small>يمكن استئناف الرفع داخل هذه الجلسة.</small><div id="sourceFilesList" class="selected-files"></div></label>
+      <button class="primary-cta modal-submit" id="uploadSourcesButton"><span>ارفع وابدأ المعالجة</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </section>
+  </div>
+
+  <div id="statusBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <section class="status-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeStatusModal">×</button>
+      <p class="eyebrow">جاهزية النظام</p><h2>مساران داخل استوديو واحد.</h2>
+      <div id="statusDetails" class="status-details"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="hiddenSourceInput" type="file" multiple accept="audio/*,video/*,image/png,image/jpeg,image/webp" hidden />
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
