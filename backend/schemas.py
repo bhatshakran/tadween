@@ -67,3 +67,4 @@ class RegenerateRequest(BaseModel):
 
 class DemoCreate(BaseModel):
     pipeline: Pipeline = "cloud"
+    language: Literal["ar", "en"] = "ar"

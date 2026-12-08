@@ -10,3 +10,6 @@ data/chunks/*
 data/cache/*
 data/exports/*
 !data/**/.gitkeep
+
+
+captionreader.env

@@ -25,24 +25,61 @@ class Settings:
     max_upload_bytes: int = int(_env("TADWEEN_MAX_UPLOAD_BYTES", str(12 * 1024 * 1024 * 1024)))
     upload_chunk_bytes: int = int(_env("TADWEEN_UPLOAD_CHUNK_BYTES", str(8 * 1024 * 1024)))
 
+    # Universal LLM provider keys (used automatically by LiteLLM)
     openai_api_key: str = _env("OPENAI_API_KEY")
-    cloud_transcription_model: str = _env("TADWEEN_CLOUD_TRANSCRIPTION_MODEL", "gpt-transcribe")
-    cloud_vision_model: str = _env("TADWEEN_CLOUD_VISION_MODEL", "gpt-6.1-terra")
-    cloud_notes_model: str = _env("TADWEEN_CLOUD_NOTES_MODEL", "gpt-6.2-sol")
-    cloud_edit_model: str = _env("TADWEEN_CLOUD_EDIT_MODEL", "gpt-6.1-terra")
+    gemini_api_key: str = _env("GEMINI_API_KEY") or _env("GOOGLE_API_KEY")
+    openrouter_api_key: str = _env("OPENROUTER_API_KEY")
+    deepseek_api_key: str = _env("DEEPSEEK_API_KEY")
+    anthropic_api_key: str = _env("ANTHROPIC_API_KEY")
+    groq_api_key: str = _env("GROQ_API_KEY")
+    xai_api_key: str = _env("XAI_API_KEY")
+    llm_api_key: str = _env("TADWEEN_LLM_API_KEY")
+    llm_api_base: str = _env("TADWEEN_LLM_API_BASE").rstrip("/")
 
-    local_whisper_model: str = _env("TADWEEN_LOCAL_WHISPER_MODEL", "large-v3")
+    # Hybrid / Cloud pipeline settings (switch providers via model string + key in .env)
+    # TADWEEN_CLOUD_ASR_MODE: "local" (Sirocco locally + Cloud LLM notes), "openai", or "auto"
+    cloud_asr_mode: str = _env("TADWEEN_CLOUD_ASR_MODE", "local").lower()
+    cloud_transcription_model: str = _env("TADWEEN_CLOUD_TRANSCRIPTION_MODEL", "gpt-transcribe")
+    cloud_vision_model: str = _env("TADWEEN_CLOUD_VISION_MODEL", "gemini/gemini-3.8-flash")
+    cloud_notes_model: str = _env("TADWEEN_CLOUD_NOTES_MODEL", "gemini/gemini-3.8-flash")
+    cloud_edit_model: str = _env("TADWEEN_CLOUD_EDIT_MODEL", "gemini/gemini-3.8-flash")
+    cloud_max_tokens: int = int(_env("TADWEEN_CLOUD_MAX_TOKENS", "16384") or "16384")
+    cloud_reasoning_effort: str = _env("TADWEEN_CLOUD_REASONING_EFFORT", "low").lower()
+    cloud_stream: bool = _env("TADWEEN_CLOUD_STREAM", "1").lower() not in {"0", "false", "no"}
+
+    local_whisper_model: str = _env("TADWEEN_LOCAL_WHISPER_MODEL", "AI71ai/Sirocco-ASR-v1")
     local_whisper_device: str = _env("TADWEEN_LOCAL_WHISPER_DEVICE", "auto")
     local_whisper_compute_type: str = _env("TADWEEN_LOCAL_WHISPER_COMPUTE_TYPE", "auto")
+    local_whisper_beam_size: int = int(_env("TADWEEN_LOCAL_WHISPER_BEAM_SIZE", "0") or "0")
+    local_unload_asr: bool = _env("TADWEEN_LOCAL_UNLOAD_ASR", "1").lower() not in {"0", "false", "no"}
+
     ollama_base_url: str = _env("TADWEEN_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
     local_vision_model: str = _env("TADWEEN_LOCAL_VISION_MODEL", "qwen3-vl:8b")
-    local_notes_model: str = _env("TADWEEN_LOCAL_NOTES_MODEL", "qwen3:14b")
-    local_edit_model: str = _env("TADWEEN_LOCAL_EDIT_MODEL", "qwen3:8b")
+    local_notes_model: str = _env("TADWEEN_LOCAL_NOTES_MODEL", "command-r7b-arabic")
+    local_edit_model: str = _env("TADWEEN_LOCAL_EDIT_MODEL", "command-r7b-arabic")
+    ollama_num_ctx: int = int(_env("TADWEEN_OLLAMA_NUM_CTX", "8192") or "8192")
+    ollama_keep_alive: str = _env("TADWEEN_OLLAMA_KEEP_ALIVE", "30s")
+    ollama_disable_thinking: bool = _env("TADWEEN_OLLAMA_THINK", "0").lower() not in {"1", "true", "yes"}
+    local_proofread_transcript: bool = _env("TADWEEN_LOCAL_PROOFREAD", "0").lower() in {"1", "true", "yes"}
+    local_refine_notes: bool = _env("TADWEEN_LOCAL_REFINE_NOTES", "1").lower() not in {"0", "false", "no"}
+    local_quran_verify: bool = _env("TADWEEN_LOCAL_QURAN_VERIFY", "1").lower() not in {"0", "false", "no"}
 
     ffmpeg_path: str = _env("FFMPEG_PATH")
     segment_seconds: int = int(_env("TADWEEN_SEGMENT_SECONDS", "600") or "600")
-    notes_chunk_chars: int = int(_env("TADWEEN_NOTES_CHUNK_CHARS", "18000") or "18000")
+    # 120,000 chars fits a full 60-90 min Arabic lecture in ONE single cloud pass on 1M-ctx models
+    notes_chunk_chars: int = int(_env("TADWEEN_NOTES_CHUNK_CHARS", "120000") or "120000")
+    local_notes_chunk_chars: int = int(_env("TADWEEN_LOCAL_NOTES_CHUNK_CHARS", "4800") or "4800")
     retain_intermediate_audio: bool = _env("TADWEEN_RETAIN_INTERMEDIATE_AUDIO", "0").lower() in {"1", "true", "yes"}
+
+    # Default prefilled Introduction / Cover Page template
+    default_cover_topic: str = _env("TADWEEN_DEFAULT_COVER_TOPIC", "الناقض الثالث")
+    default_cover_book: str = _env("TADWEEN_DEFAULT_COVER_BOOK", "نواقض الإسلام")
+    default_cover_teacher: str = _env("TADWEEN_DEFAULT_COVER_TEACHER", "الأُسْتَاذ: أَبُو زُرْعَةَ خَلَفُ بْنُ أَحْمَدَ (حَفِظَهُ اللَّهُ)")
+    default_cover_compiled_by: str = _env("TADWEEN_DEFAULT_COVER_COMPILED_BY", "شَقْرَان صَالِحٌ")
+    default_cover_dua: str = _env(
+        "TADWEEN_DEFAULT_COVER_DUA",
+        "«اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا، وَارْزُقْنِي فَهْمًا وَإِخْلَاصًا.»",
+    )
 
     cloud_transcribe_per_minute_usd: float = float(_env("TADWEEN_GPT_TRANSCRIBE_USD_PER_MIN", "0.0045") or "0.0045")
     terra_input_per_million_usd: float = float(_env("TADWEEN_TERRA_INPUT_USD_PER_M", "1") or "1")

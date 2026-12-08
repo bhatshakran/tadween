@@ -45,7 +45,8 @@ def _usage(response: Any) -> tuple[int, int]:
 
 
 def parse_json_payload(text: str) -> dict[str, Any]:
-    cleaned = re.sub(r"```(?:json)?", "", str(text or ""), flags=re.I).replace("```", "").strip()
+    raw = re.sub(r"<think>[\s\S]*?</think>", "", str(text or ""), flags=re.I)
+    cleaned = re.sub(r"```(?:json)?", "", raw, flags=re.I).replace("```", "").strip()
     start = cleaned.find("{")
     end = cleaned.rfind("}")
     if start >= 0 and end > start:
