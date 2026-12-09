@@ -73,6 +73,7 @@
                   <span data-i18n="startProject">ابدأ مشروعًا</span>
                   <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </button>
+                <button class="ghost-btn hero-batch-btn" id="heroBatchButton" data-i18n="batchUploadCta">رفع مجلد دروس (دفعة)</button>
                 <button class="text-cta" id="demoButton" data-i18n="openDemo">افتح العرض التجريبي</button>
               </div>
             </div>
@@ -115,9 +116,11 @@
                   <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                   <input id="projectSearch" type="search" placeholder="ابحث عن مشروع" data-i18n-placeholder="findProject" />
                 </label>
+                <button class="ghost-btn batch-trigger-btn" id="batchUploadButton" data-i18n="batchUploadBtn">رفع دفعة</button>
                 <button class="ghost-btn" id="newProjectButtonSecondary" data-i18n="newProject">مشروع جديد</button>
               </div>
             </div>
+            <div id="batchFolderBar" class="batch-folder-bar is-hidden"></div>
             <div id="projectsGrid" class="projects-grid"></div>
             <div id="emptyProjects" class="empty-projects" hidden>
               <span class="empty-glyph" data-i18n="brandMark">ت</span>
@@ -147,11 +150,13 @@
             <div class="export-menu-wrap">
               <button class="ghost-btn" id="exportMenuButton"><span data-i18n="export">تصدير</span> <span>⌄</span></button>
               <div class="export-menu is-hidden" id="exportMenu">
+                <button data-export="pdf" data-i18n="exportPdfDirect">ملف PDF مباشر</button>
+                <button id="printPdfButton" data-i18n="exportPdf">طباعة / PDF</button>
+                <button data-export="mp3" data-i18n="exportMp3">ملف صوتي (MP3)</button>
                 <button data-export="html" data-i18n="exportHtml">HTML منسّق</button>
                 <button data-export="md" data-i18n="exportMd">Markdown</button>
                 <button data-export="txt" data-i18n="exportTxt">نص عادي</button>
                 <button data-export="srt" data-i18n="exportSrt">ملف ترجمة SRT</button>
-                <button id="printPdfButton" data-i18n="exportPdf">طباعة / PDF</button>
               </div>
             </div>
           </div>
@@ -179,6 +184,7 @@
             <div class="transcript-header">
               <div><span data-i18n="transcript">التفريغ</span><small id="segmentCount">0 مقاطع</small></div>
               <div class="transcript-header-tools">
+                <button class="follow-playback-btn is-hidden" id="followPlaybackBtn" type="button" data-i18n="followPlayback">متابعة التشغيل</button>
                 <button class="proofread-btn" id="proofreadTranscriptBtn" type="button" data-i18n-title="proofreadTranscriptTitle" title="صحّح أخطاء التفريغ بالذكاء المحلي وأعد توليد الملاحظات">✦ <span data-i18n="proofreadBtn">صحّح</span></button>
                 <label class="transcript-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="transcriptSearch" type="search" placeholder="بحث" data-i18n-placeholder="search" /></label>
               </div>
@@ -225,6 +231,7 @@
               </div>
               <span class="toolbar-rule"></span>
               <button type="button" class="toolbar-ai" id="toolbarAiButton"><span>✦</span> <span data-i18n="refineSelection">حسّن النص المحدد</span></button>
+              <button type="button" class="toolbar-tts" id="listenNotesBtn" data-i18n-title="listenNotesTitle" title="استمع للملاحظات مع تتبع حي للفقرات"><span>🔊</span> <span data-i18n="listenNotesBtn">استماع</span></button>
               <div class="editor-toolbar-spacer"></div>
               <button type="button" id="saveDocumentButton" data-i18n-title="saveNotes" title="حفظ الملاحظات"><svg viewBox="0 0 24 24"><path d="M5 4h12l2 2v14H5zM8 4v6h8V4M8 16h8"/></svg></button>
             </div>
@@ -238,6 +245,7 @@
                 <div id="blockHighlight" class="block-highlight"></div>
                 <div id="blockToolbar" class="block-toolbar" role="toolbar" data-i18n-aria="blockControlsAria" aria-label="أدوات العنصر">
                   <span id="blockTypeLabel" class="block-type-tag">عنصر</span>
+                  <button type="button" data-block-act="speak" data-i18n-title="speakBlock" title="استمع لهذا العنصر">🔊</button>
                   <button type="button" data-block-act="up" data-i18n-title="moveBlockUp" title="نقل لأعلى">↑</button>
                   <button type="button" data-block-act="down" data-i18n-title="moveBlockDown" title="نقل لأسفل">↓</button>
                   <button type="button" data-block-act="edit" data-i18n-title="editBlock" title="تحرير">✎</button>
@@ -245,6 +253,23 @@
                   <button type="button" data-block-act="duplicate" data-i18n-title="duplicateBlock" title="تكرار">⧉</button>
                   <button type="button" data-block-act="delete" class="is-danger" data-i18n-title="deleteBlock" title="حذف">✕</button>
                 </div>
+              </div>
+            </div>
+
+            <div id="ttsPlayerBar" class="tts-player-bar is-hidden" role="region" data-i18n-aria="ttsPlayerAria" aria-label="مشغّل القراءة الصوتية">
+              <div class="tts-player-controls">
+                <button type="button" class="tts-btn" id="ttsPrevBtn" data-i18n-title="ttsPrev" title="الفقرة السابقة">⏮</button>
+                <button type="button" class="tts-btn is-primary" id="ttsPlayPauseBtn" data-i18n-title="ttsPlayPause" title="تشغيل / إيقاف مؤقت">▶</button>
+                <button type="button" class="tts-btn" id="ttsNextBtn" data-i18n-title="ttsNext" title="الفقرة التالية">⏭</button>
+              </div>
+              <div class="tts-player-info" dir="auto">
+                <strong id="ttsNowLabel">—</strong>
+                <small id="ttsProgressMeta">0 / 0</small>
+              </div>
+              <div class="tts-player-right">
+                <button type="button" class="tts-speed-btn" id="ttsSpeedBtn" data-i18n-title="ttsSpeedTitle" title="سرعة القراءة">1×</button>
+                <select id="ttsVoiceSelect" class="tts-voice-select" data-i18n-aria="ttsVoiceLabel" aria-label="اختيار الصوت"></select>
+                <button type="button" class="tts-btn is-close" id="ttsStopBtn" data-i18n-title="ttsStop" title="إيقاف وإغلاق">✕</button>
               </div>
             </div>
           </section>
@@ -320,6 +345,7 @@
                 <button data-rewrite-key="fawaid" data-i18n="rwFawaid">استخرج الفوائد</button>
                 <button data-rewrite-key="translateEn" data-i18n="rwTranslateEn">ترجم إلى الإنجليزية</button>
                 <button data-rewrite-key="translateUr" data-i18n="rwTranslateUr">ترجم إلى الأردية</button>
+                <button type="button" id="listenSelectionBtn" class="tts-selection-btn">🔊 <span data-i18n="listenSelection">استمع للمحدد</span></button>
               </div>
               <textarea id="customRewriteInstruction" rows="3" data-i18n-placeholder="customRewritePlaceholder" placeholder="أو صف التعديل المطلوب…"></textarea>
               <button class="wide-action wide-action-secondary" id="customRewriteButton" data-i18n="applyToSelection">طبّق على النص المحدد</button>
@@ -457,6 +483,116 @@
           <div id="treeBranchesList" class="tree-branches-list"></div>
         </div>
         <button class="primary-cta modal-submit" type="submit"><span data-i18n="applyTreeChanges">تطبيق التعديلات</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <div id="batchModalBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <section class="project-modal batch-modal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+      <button class="modal-close" id="closeBatchModal" data-i18n-aria="close" aria-label="إغلاق">×</button>
+      <div class="modal-intro">
+        <p class="eyebrow" data-i18n="batchModalEyebrow">رفع دفعة دروس</p>
+        <h2 id="batchModalTitle" data-i18n="batchModalHeading">اسحب مجلد السلسلة كاملة.</h2>
+        <p data-i18n="batchModalCopy">ينشئ تدوين مشروعًا وملاحظات وملف PDF مستقلًا لكل درس بالترتيب الطبيعي داخل مجلد واحد.</p>
+      </div>
+      <form id="batchForm">
+        <label class="field-label">
+          <span data-i18n="batchSeriesLabel">اسم السلسلة / الكتاب</span>
+          <input id="batchSeriesName" required data-i18n-placeholder="batchSeriesPh" placeholder="مثال: شرح نواقض الإسلام أو ملحة الإعراب" />
+        </label>
+
+        <div class="batch-dropzone" id="batchDropzone">
+          <input id="batchFolderInput" type="file" webkitdirectory directory multiple hidden />
+          <input id="batchFilesInput" type="file" multiple accept="audio/*,video/*" hidden />
+          <span class="drop-icon">▤</span>
+          <strong data-i18n="batchDropTitle">اسحب مجلد الصوتيات أو الفيديو هنا</strong>
+          <small data-i18n="batchDropHint">يُرتّب تدوين الملفات تلقائيًا (1، 2، ... 26) ويتجاهل الملفات غير الصوتية/المرئية.</small>
+          <div class="batch-picker-btns">
+            <button type="button" class="ghost-btn ghost-btn-sm" id="pickBatchFolderBtn" data-i18n="batchPickFolder">اختر مجلدًا</button>
+            <button type="button" class="ghost-btn ghost-btn-sm" id="pickBatchFilesBtn" data-i18n="batchPickFiles">اختر ملفات</button>
+            <button type="button" class="ghost-btn ghost-btn-sm is-hidden" id="clearBatchFilesBtn" data-i18n="batchClearFiles">مسح القائمة</button>
+          </div>
+        </div>
+
+        <div id="batchQueueWrap" class="batch-queue-wrap is-hidden">
+          <div class="batch-queue-head">
+            <strong id="batchQueueCount">0 ملف</strong>
+            <span id="batchEstimateBadge" class="batch-estimate-badge"></span>
+          </div>
+          <small class="batch-queue-subhint" data-i18n="batchTitleEditHint">يمكنك تعديل عنوان أي درس قبل البدء (سيُستخدم كعنوان الموضوع والـ PDF).</small>
+          <div id="batchQueueList" class="batch-queue-list"></div>
+        </div>
+
+        <div class="pipeline-choice">
+          <button type="button" class="pipeline-choice-card is-active" data-batch-pipeline="cloud">
+            <span class="choice-badge" data-i18n="precision">دقة</span><strong data-i18n="cloudPipelineShort">المسار السحابي</strong><small data-i18n="cloudPipelineBrief">تفريغ دقيق · رؤية للنص اليدوي · صياغة احترافية</small>
+          </button>
+          <button type="button" class="pipeline-choice-card" data-batch-pipeline="local">
+            <span class="choice-badge" data-i18n="privacy">خصوصية</span><strong data-i18n="localPipelineShort">المسار المحلي</strong><small data-i18n="localPipelineBrief">تفريغ محلي · رؤية محلية · ملاحظات محلية</small>
+          </button>
+        </div>
+
+        <div class="language-preset-grid">
+          <label class="field-label"><span data-i18n="sourceLanguage">لغة المصدر</span><select id="batchSourceLanguage">
+            <option value="ar" data-i18n="srcAr">العربية</option>
+            <option value="ar-en" data-i18n="srcArEn">العربية + الإنجليزية</option>
+            <option value="ar-ur" data-i18n="srcArUr">العربية + الأردية</option>
+            <option value="en" data-i18n="srcEn">الإنجليزية</option>
+            <option value="auto" data-i18n="srcAuto">اكتشاف تلقائي</option>
+          </select></label>
+          <label class="field-label"><span data-i18n="notesLanguage">لغة الملاحظات</span><select id="batchOutputLanguage">
+            <option value="ar" data-i18n="outAr">العربية</option>
+            <option value="ar-en" data-i18n="outArEn">العربية مع شرح إنجليزي</option>
+            <option value="ar-ur" data-i18n="outArUr">العربية مع شرح أردي</option>
+            <option value="en" data-i18n="outEn">الإنجليزية</option>
+            <option value="same" data-i18n="outSame">مثل لغة المصدر</option>
+          </select></label>
+        </div>
+
+        <label class="field-label"><span data-i18n="notesStyleLabel">نمط الملاحظات</span><select id="batchNotesStyle">
+          <option value="detailed" data-i18n="styleDetailed">ملاحظات محاضرة مفصلة</option>
+          <option value="concise" data-i18n="styleConcise">ملخص موجز</option>
+          <option value="academic" data-i18n="styleAcademic">ملاحظات أكاديمية</option>
+          <option value="revision" data-i18n="styleRevision">ملاحظات للمراجعة</option>
+          <option value="faithful" data-i18n="styleFaithful">تنظيف أمين للنص</option>
+        </select></label>
+
+        <label class="cover-toggle-row batch-pdf-toggle">
+          <input type="checkbox" id="batchAutoPdf" checked />
+          <span data-i18n="batchAutoPdfLabel">إنشاء ملف PDF تلقائيًا لكل درس فور اكتمال ملاحظاته</span>
+        </label>
+        <p class="batch-pdf-hint" id="batchPdfEngineHint"></p>
+
+        <details class="modal-cover-details" open>
+          <summary data-i18n="batchCoverSummary">قالب صفحة المقدمة لكل دروس السلسلة (يُضبط الموضوع تلقائيًا من اسم كل درس)</summary>
+          <div class="language-preset-grid">
+            <label class="field-label"><span data-i18n="coverBookLabel">الكتاب / الدرس</span><input id="batchCoverBook" data-i18n-placeholder="coverBookPh" placeholder="مثال: نواقض الإسلام" /></label>
+            <label class="field-label"><span data-i18n="coverTeacherLabel">الشيخ / المعلم</span><input id="batchCoverTeacher" data-i18n-placeholder="coverTeacherPh" placeholder="اسم الشيخ أو المعلم…" /></label>
+          </div>
+          <label class="field-label"><span data-i18n="coverCompiledLabel">تقييد وجمع</span><input id="batchCoverCompiled" data-i18n-placeholder="coverCompiledPh" placeholder="اسم الكاتب أو الطالب…" /></label>
+          <label class="field-label"><span data-i18n="coverDuaLabel">دعاء طلب العلم</span><textarea id="batchCoverDua" rows="2" data-i18n-placeholder="coverDuaPh" placeholder="«اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَزِدْنِي عِلْمًا، وَارْزُقْنِي فَهْمًا وَإِخْلَاصًا.»"></textarea></label>
+        </details>
+
+        <details class="modal-cover-details">
+          <summary data-i18n="batchRefsSummary">كتب مرجعية مشتركة للسلسلة (RAG — اختياري)</summary>
+          <p class="rag-copy" data-i18n="batchRefsCopy">أرفق كتاب المتن أو الشرح (PDF) مرة واحدة ليُربط تلقائيًا بجميع دروس هذه الدفعة.</p>
+          <input id="batchRefsInput" type="file" multiple accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden />
+          <button type="button" class="ghost-btn ghost-btn-sm" id="pickBatchRefsBtn">＋ <span data-i18n="addReferencePdf">أرفق كتابًا / PDF</span></button>
+          <div id="batchRefsList" class="selected-files"></div>
+        </details>
+
+        <div id="batchUploadStatus" class="batch-upload-status is-hidden">
+          <div class="batch-upload-meta">
+            <span id="batchUploadLabel"></span>
+            <strong id="batchUploadPct">0%</strong>
+          </div>
+          <div class="job-track"><i id="batchUploadBar"></i></div>
+        </div>
+
+        <button class="primary-cta modal-submit" id="batchSubmitButton" type="submit">
+          <span data-i18n="batchStartSubmit">ابدأ رفع ومعالجة الدفعة</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
       </form>
     </section>
   </div>

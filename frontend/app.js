@@ -270,6 +270,93 @@ const I18N = {
     coverTemplateSaved: "تم حفظ هذا التنسيق كقالب افتراضي للمشاريع القادمة.",
     coverSaved: "تم حفظ بيانات صفحة المقدمة.",
     modalCoverSummary: "بيانات صفحة المقدمة (اختياري: الكتاب، المعلم، الكاتب، الدعاء)",
+    exportPdfDirect: "ملف PDF مباشر",
+    batchUploadCta: "رفع مجلد دروس (دفعة)",
+    batchUploadBtn: "رفع دفعة",
+    batchSeriesEyebrow: "سلاسل الدروس",
+    batchSeriesHeading: "الدفعات النشطة والمكتملة",
+    batchModalEyebrow: "رفع دفعة دروس",
+    batchModalHeading: "اسحب مجلد السلسلة كاملة.",
+    batchModalCopy: "ينشئ تدوين مشروعًا وملاحظات وملف PDF مستقلًا لكل درس بالترتيب الطبيعي داخل مجلد واحد.",
+    batchSeriesLabel: "اسم السلسلة / الكتاب",
+    batchSeriesPh: "مثال: شرح نواقض الإسلام أو ملحة الإعراب",
+    batchDropTitle: "اسحب مجلد الصوتيات أو الفيديو هنا",
+    batchDropHint: "يُرتّب تدوين الملفات تلقائيًا (1، 2، ... 26) ويتجاهل الملفات غير الصوتية/المرئية.",
+    batchPickFolder: "اختر مجلدًا",
+    batchPickFiles: "اختر ملفات",
+    batchClearFiles: "مسح القائمة",
+    batchTitleEditHint: "يمكنك تعديل عنوان أي درس قبل البدء (سيُستخدم كعنوان الموضوع والـ PDF).",
+    batchAutoPdfLabel: "إنشاء ملف PDF تلقائيًا لكل درس فور اكتمال ملاحظاته",
+    batchCoverSummary: "قالب صفحة المقدمة لكل دروس السلسلة (يُضبط الموضوع تلقائيًا من اسم كل درس)",
+    batchRefsSummary: "كتب مرجعية مشتركة للسلسلة (RAG — اختياري)",
+    batchRefsCopy: "أرفق كتاب المتن أو الشرح (PDF) مرة واحدة ليُربط تلقائيًا بجميع دروس هذه الدفعة.",
+    batchStartSubmit: "ابدأ رفع ومعالجة الدفعة",
+    batchFilesSelected: (n) => `${n} ملف صوتي/مرئي مرتّب للمعالجة`,
+    batchNoMediaFiles: "لم يُعثر على ملفات صوت أو فيديو صالحة في المجلد.",
+    batchChooseMediaFirst: "اختر مجلدًا أو ملفات صوتية/مرئية أولًا.",
+    batchUploadingRefs: "جارٍ رفع الكتب المرجعية المشتركة…",
+    batchUploadingItem: (idx, total, name) => `رفع الدرس ${idx} من ${total}: ${name}`,
+    batchQueuedToast: (n) => `تم رفع ${n} درسًا — تعمل المعالجة وتوليد ملفات PDF بالتتابع في الخلفية.`,
+    batchDownloadZip: "تنزيل كل ملفات PDF (ZIP)",
+    batchRetryFailed: "إعادة المحاولة للفاشل",
+    batchRebuildPdfs: "تحديث ملفات PDF",
+    batchDismiss: "إخفاء الدفعة",
+    batchConfirmDismiss: (name) => `إخفاء بطاقة دفعة «${name}»؟ (تبقى المشاريع وملفات PDF محفوظة)`,
+    batchDismissed: "تم إخفاء بطاقة الدفعة.",
+    batchRetried: (n) => `أُعيدت جدولة ${n} درسًا للمعالجة.`,
+    batchNothingToRetry: "لا توجد دروس فاشلة أو بحاجة لإعادة محاولة.",
+    batchRebuildQueued: (n) => `أُضيفت ${n} مهمة لتحديث ملفات PDF.`,
+    batchItemsSummary: (done, total, pdfs) => `${done} / ${total} درس جاهز · ${pdfs} ملف PDF`,
+    batchShowLessons: (n) => `عرض الدروس (${n})`,
+    batchStatusQueued: "في الانتظار",
+    batchStatusRunning: "جارٍ المعالجة",
+    batchStatusReady: "جاهز",
+    batchStatusFailed: "فشل",
+    batchStatusPartial: "مكتمل جزئيًا",
+    batchOpenStudio: "افتح في الاستوديو",
+    batchPdfReadyHint: (engine) => `محرك PDF التلقائي جاهز (${engine}) — تُحفظ الملفات تلقائيًا في data/exports/.`,
+    batchPdfMissingHint: "تنبيه: لم يُعثر على Chrome أو WeasyPrint لتوليد PDF تلقائيًا. ستُنشأ الملاحظات ويمكنك طباعتها يدويًا.",
+    batchBackToLibrary: "العودة إلى المكتبة",
+    batchFolderTag: "مجلد دروس",
+    batchFolderLessonsCount: (n) => `${n} درس`,
+    batchDeleteFolder: "حذف المجلد",
+    batchConfirmDeleteFolder: (name, n) => `هل تريد حذف مجلد «${name}» وجميع الدروس (${n}) وملفات PDF بداخله؟`,
+    batchFolderDeleted: "تم حذف المجلد وجميع دروسه.",
+    batchPauseBtn: "إيقاف مؤقت",
+    batchResumeBtn: "استئناف",
+    batchStatusPaused: "متوقف مؤقتًا",
+    batchStatusPausing: "جارٍ الإيقاف…",
+    batchPausedToast: "تم إيقاف الدفعة مؤقتًا — لن تبدأ دروس جديدة حتى الاستئناف.",
+    batchResumedToast: (n) => `تم استئناف الدفعة (${n} مهمة في قائمة الانتظار).`,
+    followPlayback: "متابعة التشغيل",
+    captureFrameBtn: "التقاط إطار",
+    capturedFrameCaption: (ts) => `لقطة من الدرس عند ${ts}`,
+    frameCapturedToast: (ts) => `تم إدراج لقطة الفيديو (${ts}) في الملاحظات.`,
+    blockTypeFigure: "لقطة",
+    batchBookPdfBtn: "كتاب السلسلة المجمع (PDF)",
+    batchEstimateDuration: (hrs, mins) => (hrs > 0 ? `${hrs} س ${mins} د` : `${mins} د`),
+    batchEstimateSummary: (dur, cost) => `المدة الإجمالية: ${dur} · التكلفة التقديرية: ${cost}`,
+    batchEstimateProbing: "جارٍ حساب المدة والتكلفة…",
+    exportMp3: "ملف صوتي (MP3)",
+    listenNotesBtn: "استماع",
+    listenNotesTitle: "استمع للملاحظات مع تتبع حي للفقرات",
+    speakBlock: "استمع لهذا العنصر",
+    listenSelection: "استمع للمحدد",
+    ttsPlayerAria: "مشغّل القراءة الصوتية للملاحظات",
+    ttsPrev: "الفقرة السابقة",
+    ttsPlayPause: "تشغيل / إيقاف مؤقت",
+    ttsNext: "الفقرة التالية",
+    ttsSpeedTitle: "سرعة القراءة",
+    ttsVoiceLabel: "اختيار الصوت",
+    ttsStop: "إيقاف وإغلاق",
+    ttsLoading: "جارٍ تجهيز الصوت…",
+    ttsNoNotesToRead: "لا توجد ملاحظات قابلة للقراءة بعد.",
+    ttsSelectionEmpty: "حدّد نصًا داخل الملاحظات أولًا للاستماع إليه.",
+    ttsReadingSelection: "قراءة النص المحدد",
+    exportMp3Preparing: "جارٍ تجهيز الملف الصوتي (MP3) للملاحظات…",
+    batchAudioZipBtn: "ملفات الصوت (ZIP)",
+    batchAudioZipPreparing: "جارٍ تجهيز سلسلة الملفات الصوتية (MP3 ZIP)…",
+    deleteCardAria: "حذف",
     languageSwitched: "تم التبديل إلى العربية.",
   },
   en: {
@@ -543,6 +630,93 @@ const I18N = {
     coverTemplateSaved: "Saved as default introduction template for future projects.",
     coverSaved: "Introduction page saved.",
     modalCoverSummary: "Introduction page details (optional: book, teacher, author, dua)",
+    exportPdfDirect: "Direct PDF file",
+    batchUploadCta: "Batch folder upload",
+    batchUploadBtn: "Batch upload",
+    batchSeriesEyebrow: "LECTURE SERIES",
+    batchSeriesHeading: "Active & completed batches",
+    batchModalEyebrow: "BATCH UPLOAD",
+    batchModalHeading: "Drop an entire lecture folder.",
+    batchModalCopy: "Tadween creates a project, structured notes, and a print-ready PDF for each lecture in natural order.",
+    batchSeriesLabel: "Series / Book name",
+    batchSeriesPh: "e.g., Nawaqid al-Islam or Mulhat al-I'rab",
+    batchDropTitle: "Drop an audio/video folder or multiple files here",
+    batchDropHint: "Files are naturally sorted (1, 2, … 26) and non-media files are skipped automatically.",
+    batchPickFolder: "Choose folder",
+    batchPickFiles: "Choose files",
+    batchClearFiles: "Clear list",
+    batchTitleEditHint: "You can edit any lesson title before starting (used for Cover Topic & PDF filename).",
+    batchAutoPdfLabel: "Automatically generate a PDF for each lecture once notes finish",
+    batchCoverSummary: "Shared introduction page template (Topic auto-fills from each lecture filename)",
+    batchRefsSummary: "Shared reference PDFs for this series (RAG — optional)",
+    batchRefsCopy: "Attach the matn or commentary PDF once and Tadween links it to every lecture in this batch.",
+    batchStartSubmit: "Upload & process batch",
+    batchFilesSelected: (n) => `${n} audio/video ${n === 1 ? "file" : "files"} queued in order`,
+    batchNoMediaFiles: "No supported audio or video files were found in that selection.",
+    batchChooseMediaFirst: "Choose a folder or at least one audio/video file first.",
+    batchUploadingRefs: "Uploading shared reference PDFs…",
+    batchUploadingItem: (idx, total, name) => `Uploading ${idx} of ${total}: ${name}`,
+    batchQueuedToast: (n) => `Uploaded ${n} lectures — transcribing, generating notes, and exporting PDFs sequentially.`,
+    batchDownloadZip: "Download all PDFs (.zip)",
+    batchRetryFailed: "Retry failed",
+    batchRebuildPdfs: "Rebuild PDFs",
+    batchDismiss: "Dismiss batch",
+    batchConfirmDismiss: (name) => `Dismiss batch tracker "${name}"? (Your projects and exported PDFs stay safe.)`,
+    batchDismissed: "Batch tracker dismissed.",
+    batchRetried: (n) => `Queued ${n} failed ${n === 1 ? "item" : "items"} for retry.`,
+    batchNothingToRetry: "No failed items or missing PDFs to retry.",
+    batchRebuildQueued: (n) => `Queued PDF regeneration for ${n} ready ${n === 1 ? "lecture" : "lectures"}.`,
+    batchItemsSummary: (done, total, pdfs) => `${done} / ${total} notes ready · ${pdfs} PDFs`,
+    batchShowLessons: (n) => `Show lectures (${n})`,
+    batchStatusQueued: "Queued",
+    batchStatusRunning: "Processing",
+    batchStatusReady: "Ready",
+    batchStatusFailed: "Failed",
+    batchStatusPartial: "Partial",
+    batchOpenStudio: "Open in Studio",
+    batchPdfReadyHint: (engine) => `Auto-PDF engine ready (${engine}) — PDFs save automatically to data/exports/.`,
+    batchPdfMissingHint: "Note: Headless Chrome / WeasyPrint was not detected. Notes will still generate and you can Print/PDF manually.",
+    batchBackToLibrary: "Back to library",
+    batchFolderTag: "Series folder",
+    batchFolderLessonsCount: (n) => `${n} ${n === 1 ? "lecture" : "lectures"}`,
+    batchDeleteFolder: "Delete folder",
+    batchConfirmDeleteFolder: (name, n) => `Delete folder "${name}" and all ${n} ${n === 1 ? "lecture" : "lectures"} & PDFs inside it?`,
+    batchFolderDeleted: "Folder and all its lectures deleted.",
+    batchPauseBtn: "Pause",
+    batchResumeBtn: "Resume",
+    batchStatusPaused: "Paused",
+    batchStatusPausing: "Pausing…",
+    batchPausedToast: "Batch paused — no further lectures will start until you resume.",
+    batchResumedToast: (n) => `Batch resumed (${n} queued ${n === 1 ? "job" : "jobs"}).`,
+    followPlayback: "Follow playback",
+    captureFrameBtn: "Capture frame",
+    capturedFrameCaption: (ts) => `Captured frame at ${ts}`,
+    frameCapturedToast: (ts) => `Inserted video frame (${ts}) into notes.`,
+    blockTypeFigure: "Frame",
+    batchBookPdfBtn: "Combined Book PDF",
+    batchEstimateDuration: (hrs, mins) => (hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`),
+    batchEstimateSummary: (dur, cost) => `Total duration: ${dur} · Est. cost: ${cost}`,
+    batchEstimateProbing: "Reading durations & cost…",
+    exportMp3: "Audio Notes (MP3)",
+    listenNotesBtn: "Listen",
+    listenNotesTitle: "Listen to notes with live block highlighting",
+    speakBlock: "Read this block aloud",
+    listenSelection: "Listen to selection",
+    ttsPlayerAria: "Notes audio reader",
+    ttsPrev: "Previous block",
+    ttsPlayPause: "Play / Pause",
+    ttsNext: "Next block",
+    ttsSpeedTitle: "Reading speed",
+    ttsVoiceLabel: "Voice",
+    ttsStop: "Stop and close",
+    ttsLoading: "Synthesizing speech…",
+    ttsNoNotesToRead: "No readable notes found yet.",
+    ttsSelectionEmpty: "Select a passage in the notes first to hear it.",
+    ttsReadingSelection: "Reading selected passage",
+    exportMp3Preparing: "Preparing MP3 audio study guide…",
+    batchAudioZipBtn: "Audio Series (ZIP)",
+    batchAudioZipPreparing: "Preparing batch MP3 audio archive…",
+    deleteCardAria: "Delete",
     languageSwitched: "Switched to English.",
   },
 };
@@ -576,6 +750,9 @@ const JOB_STAGE_EN = {
   "صياغة الملاحظات": "Synthesizing notes",
   "تدقيق وتحسين الملاحظات": "Auditing & refining notes",
   "توحيد الوثيقة": "Unifying document",
+  "تبريد مؤقت للجهاز": "Thermal cooldown",
+  "متوقف مؤقتًا": "Paused",
+  "توليد ملف PDF": "Generating PDF",
   "الملاحظات جاهزة": "Notes ready",
   "اكتملت المعالجة": "Completed",
   "فشلت المعالجة": "Processing failed",
@@ -583,6 +760,9 @@ const JOB_STAGE_EN = {
 
 const JOB_MESSAGE_EN = {
   "جاهز": "Ready",
+  "الدفعة متوقفة مؤقتًا": "Batch is paused",
+  "تم حفظ التقدم — جاهز للاستئناف": "Progress saved — ready to resume",
+  "اكتمل التفريغ — بانتظار الاستئناف لصياغة الملاحظات": "Transcript ready — waiting to resume notes synthesis",
   "استخراج الصفحة بأمانة قبل إعادة تنظيمها": "Extracting the page faithfully before structuring",
   "النص الأمين جاهز لصياغة الملاحظات": "Extracted text is ready for note synthesis",
   "تم حفظ المستند القابل للتحرير": "Editable document saved",
@@ -648,6 +828,28 @@ const state = {
   insertAnchorBlock: null,
   editingTreeEl: null,
   undoStack: [],
+  batches: [],
+  activeBatchId: null,
+  batchPollTimer: null,
+  batchPipeline: localStorage.getItem("tadween.pipeline") || "cloud",
+  batchQueue: [],
+  batchRefs: [],
+  batchUploadActive: false,
+  expandedBatches: new Set(),
+  playbackRate: Number(localStorage.getItem("tadween.playbackRate") || "1") || 1,
+  autoFollowPlayback: true,
+  programmaticScroll: false,
+  activePlayingSegmentId: null,
+  activePlayingSectionId: null,
+  ttsVoice: localStorage.getItem("tadween.ttsVoice") || "",
+  ttsRate: Number(localStorage.getItem("tadween.ttsRate") || "1") || 1,
+  ttsQueue: [],
+  ttsIndex: -1,
+  ttsPlaying: false,
+  ttsAudio: null,
+  ttsBlobCache: new Map(),
+  ttsRunToken: 0,
+  ttsSingleMode: false,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -683,6 +885,10 @@ function localizeJobMessage(message) {
   if (loadMatch) return `Loading ${loadMatch[1].trim()} (first run downloads weights — check Terminal)`;
   if (message.includes("MLX Metal GPU") || message.includes("Sirocco-ASR-v1")) return message.replace("تشغيل ", "Running ").replace("تجهيز ", "Loading ");
   if (message.startsWith("تنزيل ")) return message.replace("تنزيل ", "Downloading ").replace("مرة واحدة", "(one-time)").replace("— تابع التقدم في الطرفية", "— check Terminal");
+  const coolMatch = message.match(/استراحة حرارية\s*\((\d+)/);
+  if (coolMatch) return `Thermal breather (${coolMatch[1]}s) before next transcription`;
+  const parMatch = message.match(/اكتمال\s+(\d+)\s+من\s+(\d+)\s+أجزاء/);
+  if (parMatch) return `Completed ${parMatch[1]} of ${parMatch[2]} parts in parallel…`;
   const streamMatch = message.match(/استقبال الملاحظات…\s*([\d,]+)\s*حرف\s*\((\d+)/);
   if (streamMatch) return `Streaming notes… ${streamMatch[1]} chars (${streamMatch[2]}s)`;
   return message;
@@ -728,6 +934,7 @@ function setUiLanguage(lang, { announce = false } = {}) {
   els.studioSaveState.textContent = t(state.saveStatusKey || "saved");
   renderHealth();
   renderProjects();
+  renderBatches();
   if (state.currentProject) {
     els.studioSourceMeta.textContent = t("studioSourcesMeta", state.currentProject.sources.length, state.transcript.length);
     renderSources();
@@ -825,6 +1032,47 @@ const els = {
   projectCost: $("#projectCost"),
   exportMenu: $("#exportMenu"),
   toast: $("#toast"),
+  batchFolderBar: $("#batchFolderBar"),
+  batchModalBackdrop: $("#batchModalBackdrop"),
+  batchForm: $("#batchForm"),
+  batchSeriesName: $("#batchSeriesName"),
+  batchDropzone: $("#batchDropzone"),
+  batchFolderInput: $("#batchFolderInput"),
+  batchFilesInput: $("#batchFilesInput"),
+  clearBatchFilesBtn: $("#clearBatchFilesBtn"),
+  batchQueueWrap: $("#batchQueueWrap"),
+  batchQueueCount: $("#batchQueueCount"),
+  sourceRail: $(".source-rail"),
+  followPlaybackBtn: $("#followPlaybackBtn"),
+  batchEstimateBadge: $("#batchEstimateBadge"),
+  batchQueueList: $("#batchQueueList"),
+  listenNotesBtn: $("#listenNotesBtn"),
+  listenSelectionBtn: $("#listenSelectionBtn"),
+  ttsPlayerBar: $("#ttsPlayerBar"),
+  ttsPrevBtn: $("#ttsPrevBtn"),
+  ttsPlayPauseBtn: $("#ttsPlayPauseBtn"),
+  ttsNextBtn: $("#ttsNextBtn"),
+  ttsNowLabel: $("#ttsNowLabel"),
+  ttsProgressMeta: $("#ttsProgressMeta"),
+  ttsSpeedBtn: $("#ttsSpeedBtn"),
+  ttsVoiceSelect: $("#ttsVoiceSelect"),
+  ttsStopBtn: $("#ttsStopBtn"),
+  batchSourceLanguage: $("#batchSourceLanguage"),
+  batchOutputLanguage: $("#batchOutputLanguage"),
+  batchNotesStyle: $("#batchNotesStyle"),
+  batchAutoPdf: $("#batchAutoPdf"),
+  batchPdfEngineHint: $("#batchPdfEngineHint"),
+  batchCoverBook: $("#batchCoverBook"),
+  batchCoverTeacher: $("#batchCoverTeacher"),
+  batchCoverCompiled: $("#batchCoverCompiled"),
+  batchCoverDua: $("#batchCoverDua"),
+  batchRefsInput: $("#batchRefsInput"),
+  batchRefsList: $("#batchRefsList"),
+  batchUploadStatus: $("#batchUploadStatus"),
+  batchUploadLabel: $("#batchUploadLabel"),
+  batchUploadPct: $("#batchUploadPct"),
+  batchUploadBar: $("#batchUploadBar"),
+  batchSubmitButton: $("#batchSubmitButton"),
 };
 
 function hintsForSourceLanguage(value) {
@@ -919,6 +1167,7 @@ function setPipeline(pipeline, { project = false } = {}) {
     updateProject({ pipeline }).catch((error) => showToast(error.message, "error"));
   }
   renderPipelineCard();
+  populateTtsVoices();
 }
 
 function setRoute(route) {
@@ -932,7 +1181,7 @@ function setRoute(route) {
   $$('[data-route]').forEach((button) => button.classList.toggle("is-active", button.dataset.route === route));
   $("#dockStudioBtn").disabled = !studioAllowed;
   els.contextLabel.textContent = route === "studio" && state.currentProject ? state.currentProject.title : t("localWorkspace");
-  if (route === "studio") startPolling(); else stopPolling();
+  if (route === "studio") { stopBatchPolling(); startPolling(); } else { stopPolling(); refreshBatches().catch(() => {}); }
 }
 
 async function refreshHealth() {
@@ -986,11 +1235,157 @@ async function refreshProjects() {
   renderProjects();
 }
 
+const TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>';
+const FOLDER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+
+async function deleteProjectById(projectId, title) {
+  if (!projectId || !confirm(t("confirmDeleteProject", title || t("untitledProject")))) return;
+  try {
+    await api(`/api/projects/${encodeURIComponent(projectId)}`, { method: "DELETE" });
+    if (state.currentProject?.id === projectId) {
+      state.currentProject = null;
+      state.transcript = [];
+      state.document = null;
+    }
+    await Promise.all([refreshProjects(), refreshBatches()]);
+    showToast(t("projectDeleted"));
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function deleteBatchFolderById(batchId) {
+  const batch = (state.batches || []).find((b) => b.id === batchId);
+  if (!batch) return;
+  const count = Number(batch.total_count || (batch.items || []).length || 0);
+  if (!confirm(t("batchConfirmDeleteFolder", batch.name, count))) return;
+  try {
+    await api(`/api/batches/${encodeURIComponent(batch.id)}?delete_projects=true`, { method: "DELETE" });
+    if (state.activeBatchId === batch.id) state.activeBatchId = null;
+    if (state.currentProject && (batch.items || []).some((it) => it.project_id === state.currentProject.id)) {
+      state.currentProject = null;
+      state.transcript = [];
+      state.document = null;
+    }
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    showToast(t("batchFolderDeleted"));
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function pauseBatchById(batchId) {
+  if (!batchId) return;
+  try {
+    await api(`/api/batches/${encodeURIComponent(batchId)}/pause`, { method: "POST" });
+    await refreshBatches();
+    showToast(t("batchPausedToast"), "info", 3200);
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function resumeBatchById(batchId) {
+  if (!batchId) return;
+  try {
+    const res = await api(`/api/batches/${encodeURIComponent(batchId)}/resume`, { method: "POST" });
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    startBatchPolling();
+    showToast(t("batchResumedToast", Number(res?.resumed || 0)), "info", 3200);
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
 function renderProjects() {
   const query = els.projectSearch.value.trim().toLowerCase();
-  const projects = state.projects.filter((project) => !query || project.title.toLowerCase().includes(query));
-  els.emptyProjects.hidden = projects.length > 0;
-  els.projectsGrid.innerHTML = projects.map((project) => {
+  const batches = state.batches || [];
+  const activeBatch = state.activeBatchId ? batches.find((b) => b.id === state.activeBatchId) : null;
+  if (state.activeBatchId && !activeBatch) {
+    state.activeBatchId = null;
+  }
+
+  // ---- INSIDE A BATCH FOLDER: show folder bar + interior lectures ----
+  if (activeBatch) {
+    renderOpenBatchFolder(activeBatch, query);
+    return;
+  }
+
+  // ---- ROOT LIBRARY VIEW: parent batch folders + standalone (non-batch) projects ----
+  els.batchFolderBar?.classList.add("is-hidden");
+  if (els.batchFolderBar) els.batchFolderBar.innerHTML = "";
+
+  const batchProjectIds = new Set();
+  batches.forEach((b) => {
+    (b.items || []).forEach((it) => {
+      if (it?.project_id) batchProjectIds.add(it.project_id);
+    });
+  });
+
+  const matchingBatches = batches.filter((b) => {
+    if (!query) return true;
+    if (String(b.name || "").toLowerCase().includes(query)) return true;
+    return (b.items || []).some((it) => String(it.lesson_title || "").toLowerCase().includes(query));
+  });
+
+  const standaloneProjects = state.projects.filter((project) => {
+    if (batchProjectIds.has(project.id)) return false;
+    return !query || String(project.title || "").toLowerCase().includes(query);
+  });
+
+  const totalShown = matchingBatches.length + standaloneProjects.length;
+  els.emptyProjects.hidden = totalShown > 0;
+
+  const folderCardsHtml = matchingBatches.map((batch) => {
+    const pct = Math.round(Number(batch.overall_progress || 0) * 100);
+    const badge = batchStatusBadge(batch.status, { pausing: Boolean(batch.pausing) });
+    const items = Array.isArray(batch.items) ? batch.items : [];
+    const totalCount = Number(batch.total_count || items.length);
+    const activeItem = items.find((it) => it.status === "running");
+    const subCopy = activeItem
+      ? `${t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0))} · ${activeItem.lesson_title}`
+      : t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0));
+    const pauseOrResumeBtn = batch.status === "paused"
+      ? `<button type="button" class="card-quick-btn is-resume" data-folder-resume="${escapeHtml(batch.id)}">▶ ${escapeHtml(t("batchResumeBtn"))}</button>`
+      : (batch.status === "running"
+          ? `<button type="button" class="card-quick-btn is-warning" data-folder-pause="${escapeHtml(batch.id)}">❚❚ ${escapeHtml(t("batchPauseBtn"))}</button>`
+          : "");
+    const zipBtn = Number(batch.pdf_count || 0) > 0
+      ? `<button type="button" class="card-quick-btn" data-folder-zip="${escapeHtml(batch.id)}">ZIP ↓</button>`
+      : "";
+    const statusClass = batch.status === "paused"
+      ? "is-paused-card"
+      : (batch.status === "running" ? "is-running-card" : (batch.status === "failed" ? "is-failed-card" : ""));
+
+    return `
+      <article class="project-card folder-card ${statusClass}" data-open-batch="${escapeHtml(batch.id)}" tabindex="0" dir="auto">
+        <div class="project-card-top">
+          <div class="folder-tag-wrap">
+            <span class="folder-glyph">${FOLDER_SVG}</span>
+            <span class="folder-count-tag">${escapeHtml(t("batchFolderLessonsCount", totalCount))}</span>
+          </div>
+          <div class="project-card-top-right">
+            <span class="project-status"><i></i>${escapeHtml(badge.label)} · ${pct}%</span>
+            <button type="button" class="card-delete-btn" data-del-batch="${escapeHtml(batch.id)}" title="${escapeHtml(t("batchDeleteFolder"))}" aria-label="${escapeHtml(t("batchDeleteFolder"))}">${TRASH_SVG}</button>
+          </div>
+        </div>
+        <h3>${escapeHtml(batch.name)}</h3>
+        <p>${escapeHtml(subCopy)}</p>
+        <footer class="project-card-footer">
+          <div class="project-metrics">
+            <span>${batch.pipeline === "local" ? t("local") : t("precision")}</span>
+            <span>$${Number(batch.estimated_cost_usd || 0).toFixed(2)}</span>
+          </div>
+          <div class="card-footer-right">
+            ${pauseOrResumeBtn}
+            ${zipBtn}
+            <div class="project-progress"><i style="--progress:${pct}%"></i></div>
+          </div>
+        </footer>
+      </article>`;
+  }).join("");
+
+  const standaloneCardsHtml = standaloneProjects.map((project) => {
     const progress = Math.round(Number(project.latest_job_progress || (project.status === "ready" ? 1 : 0)) * 100);
     const sources = Number(project.source_count || 0);
     const segments = Number(project.segment_count || 0);
@@ -1004,7 +1399,10 @@ function renderProjects() {
       <article class="project-card" data-project-id="${project.id}" tabindex="0" dir="auto">
         <div class="project-card-top">
           <span class="pipeline-tag ${project.pipeline === "local" ? "local" : ""}">${project.pipeline === "local" ? t("local") : t("precision")}</span>
-          <span class="project-status"><i></i>${escapeHtml(status)}</span>
+          <div class="project-card-top-right">
+            <span class="project-status"><i></i>${escapeHtml(status)}</span>
+            <button type="button" class="card-delete-btn" data-del-project="${project.id}" data-del-title="${escapeHtml(project.title)}" title="${escapeHtml(t("deleteProject"))}" aria-label="${escapeHtml(t("deleteCardAria"))}">${TRASH_SVG}</button>
+          </div>
         </div>
         <h3>${escapeHtml(project.title)}</h3>
         <p>${escapeHtml(sourceCopy)}</p>
@@ -1014,14 +1412,220 @@ function renderProjects() {
         </footer>
       </article>`;
   }).join("");
-  $$('[data-project-id]', els.projectsGrid).forEach((card) => {
+
+  els.projectsGrid.innerHTML = folderCardsHtml + standaloneCardsHtml;
+
+  $$("[data-open-batch]", els.projectsGrid).forEach((card) => {
+    const openFolder = () => {
+      state.activeBatchId = card.dataset.openBatch;
+      renderProjects();
+    };
+    card.addEventListener("click", openFolder);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openFolder();
+      }
+    });
+  });
+
+  $$("[data-folder-zip]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      window.open(`/api/batches/${encodeURIComponent(btn.dataset.folderZip)}/export/zip`, "_blank");
+    });
+  });
+
+  $$("[data-folder-pause]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      pauseBatchById(btn.dataset.folderPause);
+    });
+  });
+
+  $$("[data-folder-resume]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      resumeBatchById(btn.dataset.folderResume);
+    });
+  });
+
+  $$("[data-del-batch]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteBatchFolderById(btn.dataset.delBatch);
+    });
+  });
+
+  $$("[data-project-id]", els.projectsGrid).forEach((card) => {
     const open = () => openProject(card.dataset.projectId);
     card.addEventListener("click", open);
-    card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+
+  $$("[data-del-project]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteProjectById(btn.dataset.delProject, btn.dataset.delTitle);
+    });
+  });
+}
+
+function renderOpenBatchFolder(batch, query = "") {
+  const pct = Math.round(Number(batch.overall_progress || 0) * 100);
+  const badge = batchStatusBadge(batch.status, { pausing: Boolean(batch.pausing) });
+  const allItems = Array.isArray(batch.items) ? batch.items : [];
+  const totalCount = Number(batch.total_count || allItems.length);
+  const hasFailures = Number(batch.failed_count || 0) > 0 || (batch.auto_pdf && Number(batch.completed_count || 0) > Number(batch.pdf_count || 0));
+
+  if (els.batchFolderBar) {
+    els.batchFolderBar.classList.remove("is-hidden");
+    els.batchFolderBar.innerHTML = `
+      <div class="batch-folder-bar-top">
+        <div class="batch-folder-head">
+          <button type="button" class="batch-folder-back" id="batchFolderBackBtn">
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+            <span>${escapeHtml(t("batchBackToLibrary"))}</span>
+          </button>
+          <div class="batch-folder-title-col" dir="auto">
+            <div class="batch-card-badges">
+              <span class="pipeline-tag ${batch.pipeline === "local" ? "local" : ""}">${batch.pipeline === "local" ? t("local") : t("precision")}</span>
+              <span class="batch-item-badge ${badge.cls}">${escapeHtml(badge.label)} · ${pct}%</span>
+            </div>
+            <h3>${escapeHtml(batch.name)}</h3>
+            <div class="batch-card-meta">
+              <span>${escapeHtml(t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0)))}</span>
+              <span>$${Number(batch.estimated_cost_usd || 0).toFixed(2)}</span>
+            </div>
+            <div class="batch-export-path" title="${escapeHtml(batch.export_dir || "")}">${escapeHtml(batch.export_dir || "")}</div>
+          </div>
+        </div>
+        <div class="batch-card-actions">
+          ${batch.status === "paused" ? `<button type="button" class="primary-cta primary-cta-sm" id="openBatchResumeBtn">▶ ${escapeHtml(t("batchResumeBtn"))}</button>` : ""}
+          ${batch.status === "running" ? `<button type="button" class="ghost-btn ghost-btn-warning" id="openBatchPauseBtn">❚❚ ${escapeHtml(t("batchPauseBtn"))}</button>` : ""}
+          ${Number(batch.completed_count || 0) > 0 ? `<button type="button" class="primary-cta primary-cta-sm" id="openBatchBookPdfBtn">📖 ${escapeHtml(t("batchBookPdfBtn"))}</button>` : ""}
+          ${Number(batch.pdf_count || 0) > 0 ? `<button type="button" class="ghost-btn" id="openBatchZipBtn">${escapeHtml(t("batchDownloadZip"))}</button>` : ""}
+          ${Number(batch.completed_count || 0) > 0 ? `<button type="button" class="ghost-btn" id="openBatchAudioZipBtn">🎧 ${escapeHtml(t("batchAudioZipBtn"))}</button>` : ""}
+          ${hasFailures ? `<button type="button" class="ghost-btn" id="openBatchRetryBtn">${escapeHtml(t("batchRetryFailed"))}</button>` : ""}
+          ${Number(batch.completed_count || 0) > 0 ? `<button type="button" class="ghost-btn" id="openBatchRebuildBtn">${escapeHtml(t("batchRebuildPdfs"))}</button>` : ""}
+          <button type="button" class="ghost-btn ghost-btn-danger" id="openBatchDeleteBtn">${escapeHtml(t("batchDeleteFolder"))}</button>
+        </div>
+      </div>
+      <div class="batch-progress-bar"><i style="width:${pct}%"></i></div>`;
+
+    $("#batchFolderBackBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      state.activeBatchId = null;
+      renderProjects();
+    });
+    $("#openBatchPauseBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      pauseBatchById(batch.id);
+    });
+    $("#openBatchResumeBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      resumeBatchById(batch.id);
+    });
+    $("#openBatchBookPdfBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      window.open(`/api/batches/${encodeURIComponent(batch.id)}/export/book.pdf`, "_blank");
+    });
+    $("#openBatchZipBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      window.open(`/api/batches/${encodeURIComponent(batch.id)}/export/zip`, "_blank");
+    });
+    $("#openBatchAudioZipBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      const voiceParam = state.ttsVoice ? `?voice=${encodeURIComponent(state.ttsVoice)}` : "";
+      showToast(t("batchAudioZipPreparing"), "info", 5500);
+      window.open(`/api/batches/${encodeURIComponent(batch.id)}/export/audio.zip${voiceParam}`, "_blank");
+    });
+    $("#openBatchRetryBtn", els.batchFolderBar)?.addEventListener("click", async () => {
+      try {
+        const res = await api(`/api/batches/${encodeURIComponent(batch.id)}/retry`, { method: "POST" });
+        showToast(res.retried ? t("batchRetried", res.retried) : t("batchNothingToRetry"));
+        await refreshBatches();
+        startBatchPolling();
+      } catch (error) { showToast(error.message, "error"); }
+    });
+    $("#openBatchRebuildBtn", els.batchFolderBar)?.addEventListener("click", async () => {
+      try {
+        const res = await api(`/api/batches/${encodeURIComponent(batch.id)}/render-pdfs`, { method: "POST" });
+        showToast(t("batchRebuildQueued", res.queued || 0));
+        await refreshBatches();
+        startBatchPolling();
+      } catch (error) { showToast(error.message, "error"); }
+    });
+    $("#openBatchDeleteBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      deleteBatchFolderById(batch.id);
+    });
+  }
+
+  const filteredItems = allItems.filter((it) => !query || String(it.lesson_title || "").toLowerCase().includes(query));
+  els.emptyProjects.hidden = filteredItems.length > 0;
+  const padWidth = Math.max(2, String(Math.max(1, totalCount)).length);
+
+  els.projectsGrid.innerHTML = filteredItems.map((it) => {
+    const itBadge = batchStatusBadge(it.status);
+    const itPct = Math.round(Number(it.progress || 0) * 100);
+    const statusCardCls = it.status === "paused"
+      ? "is-paused-card"
+      : (it.status === "running"
+          ? "is-running-card"
+          : (it.status === "failed" ? "is-failed-card" : (it.status === "queued" ? "is-queued-card" : "")));
+    const subCopy = it.status === "failed"
+      ? (it.error || localizeJobStage(it.stage))
+      : (it.status === "running"
+          ? `${localizeJobStage(it.stage)}${it.message ? ` · ${localizeJobMessage(it.message)}` : ""}`
+          : (Number(it.segment_count || 0) > 0 ? t("sourcesAndSegments", 1, Number(it.segment_count)) : (it.original_filename || t("batchStatusQueued"))));
+    const pdfBtn = it.pdf_ready
+      ? `<a class="card-quick-btn" data-card-pdf href="/api/batches/${encodeURIComponent(batch.id)}/items/${encodeURIComponent(it.project_id)}/pdf" target="_blank" download>PDF ↓</a>`
+      : "";
+    return `
+      <article class="project-card ${statusCardCls}" data-project-id="${escapeHtml(it.project_id)}" tabindex="0" dir="auto">
+        <div class="project-card-top">
+          <span class="lecture-seq-tag">${String(it.order_index || 0).padStart(padWidth, "0")}</span>
+          <div class="project-card-top-right">
+            <span class="project-status"><i></i>${escapeHtml(itBadge.label)}${it.status === "running" ? ` · ${itPct}%` : ""}</span>
+            <button type="button" class="card-delete-btn" data-del-project="${escapeHtml(it.project_id)}" data-del-title="${escapeHtml(it.lesson_title)}" title="${escapeHtml(t("deleteProject"))}" aria-label="${escapeHtml(t("deleteCardAria"))}">${TRASH_SVG}</button>
+          </div>
+        </div>
+        <h3>${escapeHtml(it.lesson_title)}</h3>
+        <p>${escapeHtml(subCopy)}</p>
+        <footer class="project-card-footer">
+          <div class="project-metrics">
+            <span>$${Number(it.estimated_cost_usd || 0).toFixed(2)}</span>
+          </div>
+          <div class="card-footer-right">
+            ${pdfBtn}
+            <div class="project-progress"><i style="--progress:${itPct}%"></i></div>
+          </div>
+        </footer>
+      </article>`;
+  }).join("");
+
+  $$("[data-project-id]", els.projectsGrid).forEach((card) => {
+    const open = () => openProject(card.dataset.projectId);
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  $$("[data-card-pdf]", els.projectsGrid).forEach((link) => {
+    link.addEventListener("click", (event) => event.stopPropagation());
+  });
+  $$("[data-del-project]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteProjectById(btn.dataset.delProject, btn.dataset.delTitle);
+    });
   });
 }
 
 async function openProject(projectId) {
+  stopTts();
   state.lastFailedJobId = "";
   state.currentProject = await api(`/api/projects/${projectId}`);
   state.pipeline = state.currentProject.pipeline;
@@ -1089,12 +1693,153 @@ function renderStudio() {
   requestAnimationFrame(() => autoSizeDocumentTitle());
 }
 
+function parseStampSeconds(stamp) {
+  const parts = String(stamp || "").trim().split(":").map(Number);
+  if (!parts.length || !parts.every(Number.isFinite)) return null;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return null;
+}
+
+function setAutoFollowPlayback(enabled) {
+  state.autoFollowPlayback = Boolean(enabled);
+  els.followPlaybackBtn?.classList.toggle("is-hidden", state.autoFollowPlayback);
+}
+
+function scrollTranscriptCardIntoRail(card) {
+  const rail = els.sourceRail;
+  if (!rail || !card) return;
+  const railRect = rail.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+  const desiredTop = rail.scrollTop + (cardRect.top - railRect.top) - rail.clientHeight * 0.36;
+  state.programmaticScroll = true;
+  clearTimeout(scrollTranscriptCardIntoRail.timer);
+  rail.scrollTo({ top: Math.max(0, desiredTop), behavior: "smooth" });
+  scrollTranscriptCardIntoRail.timer = setTimeout(() => {
+    state.programmaticScroll = false;
+  }, 480);
+}
+
+function syncPlaybackHighlight() {
+  const mediaEl = $("#sourceMedia");
+  if (!mediaEl) return;
+  const cur = Number(mediaEl.currentTime || 0);
+
+  // 1. Highlight matching transcript segment
+  const segCards = $$("[data-segment-id]", els.transcriptList);
+  let activeCard = null;
+  for (let i = 0; i < segCards.length; i += 1) {
+    const card = segCards[i];
+    const s = Number(card.dataset.start || 0);
+    const e = Number(card.dataset.end || 0);
+    const nextStart = i + 1 < segCards.length ? Number(segCards[i + 1].dataset.start || Infinity) : Infinity;
+    const upper = e > s ? e : nextStart;
+    if (cur >= s && cur < upper) {
+      activeCard = card;
+      break;
+    }
+  }
+  const nextSegId = activeCard?.dataset?.segmentId || null;
+  if (nextSegId !== state.activePlayingSegmentId) {
+    state.activePlayingSegmentId = nextSegId;
+    segCards.forEach((c) => c.classList.toggle("is-playing-now", c === activeCard));
+    if (activeCard && state.autoFollowPlayback && !els.transcriptList.querySelector(".segment-edit")) {
+      scrollTranscriptCardIntoRail(activeCard);
+    }
+  }
+
+  // 2. Highlight corresponding .note-section in the Notes pane
+  if (!els.noteEditor) return;
+  const sections = $$(".note-section[data-start]", els.noteEditor)
+    .map((sec) => ({
+      el: sec,
+      start: parseStampSeconds(sec.dataset.start),
+      end: parseStampSeconds(sec.dataset.end),
+    }))
+    .filter((x) => x.start !== null)
+    .sort((a, b) => a.start - b.start);
+
+  let activeSec = null;
+  for (let i = 0; i < sections.length; i += 1) {
+    const item = sections[i];
+    const nextStart = i + 1 < sections.length ? sections[i + 1].start : Infinity;
+    const upper = item.end !== null && item.end > item.start ? item.end : nextStart;
+    if (cur >= item.start && cur < upper) {
+      activeSec = item.el;
+      break;
+    }
+  }
+  const nextSecId = activeSec?.id || null;
+  if (nextSecId !== state.activePlayingSectionId) {
+    state.activePlayingSectionId = nextSecId;
+    $$(".note-section", els.noteEditor).forEach((s) => s.classList.toggle("is-playing-section", s === activeSec));
+  }
+}
+
+function setMediaPlaybackRate(rate) {
+  const r = Number(rate) || 1;
+  state.playbackRate = r;
+  localStorage.setItem("tadween.playbackRate", String(r));
+  const mediaEl = $("#sourceMedia");
+  if (mediaEl) mediaEl.playbackRate = r;
+  $$("[data-speed]", els.mediaStage).forEach((btn) => {
+    btn.classList.toggle("is-active", Number(btn.dataset.speed) === r);
+  });
+}
+
+function captureVideoFrameToNotes() {
+  const video = $("#sourceMedia");
+  if (!video || video.tagName !== "VIDEO" || !video.videoWidth || !video.videoHeight) return;
+  const maxW = 1280;
+  const scale = Math.min(1, maxW / video.videoWidth);
+  const w = Math.round(video.videoWidth * scale);
+  const h = Math.round(video.videoHeight * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.drawImage(video, 0, 0, w, h);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+  const ts = formatTime(video.currentTime || 0);
+  const { dir, lang } = docLangAndDir();
+  const caption = t("capturedFrameCaption", ts);
+
+  pushUndoSnapshot();
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = `<figure class="note-figure" dir="${dir}" lang="${lang}"><img src="${dataUrl}" alt="${escapeHtml(caption)}" /><figcaption><span>${escapeHtml(caption)}</span> <button class="timestamp-link" type="button" dir="ltr" data-start="${escapeHtml(ts)}">${escapeHtml(ts)}</button></figcaption></figure>`;
+  const figNode = wrapper.firstElementChild;
+  if (!figNode) return;
+
+  const docRoot = els.noteEditor.querySelector(".note-document") || els.noteEditor;
+  const playingSec = state.activePlayingSectionId ? document.getElementById(state.activePlayingSectionId) : null;
+  if (state.activeBlock && els.noteEditor.contains(state.activeBlock)) {
+    if (state.activeBlock.classList.contains("note-section")) state.activeBlock.appendChild(figNode);
+    else state.activeBlock.after(figNode);
+  } else if (playingSec && els.noteEditor.contains(playingSec)) {
+    playingSec.appendChild(figNode);
+  } else {
+    const lastSec = [...docRoot.querySelectorAll(".note-section")].pop();
+    if (lastSec) lastSec.appendChild(figNode);
+    else docRoot.appendChild(figNode);
+  }
+
+  bindTimestampLinks();
+  setActiveBlock(figNode);
+  scheduleSave();
+  figNode.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  showToast(t("frameCapturedToast", ts), "info", 2400);
+}
+
 function renderSources() {
   const project = state.currentProject;
   if (!project) return;
   els.sourceSelector.innerHTML = project.sources.map((source) => `<button class="source-pill ${source.id === state.activeSourceId ? "is-active" : ""}" data-source-id="${source.id}" dir="auto">${escapeHtml(source.original_name)}</button>`).join("");
   $$('[data-source-id]', els.sourceSelector).forEach((button) => button.addEventListener("click", () => {
     state.activeSourceId = button.dataset.sourceId;
+    state.activePlayingSegmentId = null;
+    state.activePlayingSectionId = null;
+    setAutoFollowPlayback(true);
     renderSources();
     renderTranscript();
   }));
@@ -1104,10 +1849,47 @@ function renderSources() {
     return;
   }
   const url = `/api/sources/${source.id}/media`;
-  if (source.kind === "video") {
-    els.mediaStage.innerHTML = `<video id="sourceMedia" controls preload="metadata" src="${url}"></video>`;
-  } else if (source.kind === "audio") {
-    els.mediaStage.innerHTML = `<audio id="sourceMedia" controls preload="metadata" src="${url}"></audio>`;
+  if (source.kind === "video" || source.kind === "audio") {
+    const tag = source.kind === "video"
+      ? `<video id="sourceMedia" controls preload="metadata" src="${url}"></video>`
+      : `<audio id="sourceMedia" controls preload="metadata" src="${url}"></audio>`;
+    const speeds = [1, 1.25, 1.5, 2]
+      .map((spd) => `<button type="button" class="media-ctrl-btn ${state.playbackRate === spd ? "is-active" : ""}" data-speed="${spd}">${spd}×</button>`)
+      .join("");
+    const captureBtn = source.kind === "video"
+      ? `<button type="button" class="media-capture-btn" id="captureFrameBtn" title="${escapeHtml(t("captureFrameBtn"))}">📷 ${escapeHtml(t("captureFrameBtn"))}</button>`
+      : "";
+    els.mediaStage.innerHTML = `
+      ${tag}
+      <div class="media-controls-bar">
+        <div class="media-jump-group">
+          <button type="button" class="media-ctrl-btn" data-jump="-10">-10s</button>
+          <button type="button" class="media-ctrl-btn" data-jump="10">+10s</button>
+        </div>
+        <div class="media-speed-group">${speeds}</div>
+        ${captureBtn}
+      </div>`;
+
+    const mediaEl = $("#sourceMedia", els.mediaStage);
+    if (mediaEl) {
+      mediaEl.playbackRate = state.playbackRate || 1;
+      mediaEl.addEventListener("loadedmetadata", () => {
+        mediaEl.playbackRate = state.playbackRate || 1;
+      });
+      ["timeupdate", "seeked", "play"].forEach((ev) => mediaEl.addEventListener(ev, syncPlaybackHighlight));
+      mediaEl.addEventListener("play", () => { if (state.ttsPlaying) pauseTts(); });
+    }
+    $$("[data-jump]", els.mediaStage).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!mediaEl) return;
+        mediaEl.currentTime = Math.max(0, Number(mediaEl.currentTime || 0) + Number(btn.dataset.jump || 0));
+        syncPlaybackHighlight();
+      });
+    });
+    $$("[data-speed]", els.mediaStage).forEach((btn) => {
+      btn.addEventListener("click", () => setMediaPlaybackRate(Number(btn.dataset.speed || 1)));
+    });
+    $("#captureFrameBtn", els.mediaStage)?.addEventListener("click", captureVideoFrameToNotes);
   } else {
     els.mediaStage.innerHTML = `<img id="sourceImage" src="${url}" alt="${escapeHtml(source.original_name)}" />`;
   }
@@ -1128,17 +1910,22 @@ function renderTranscript() {
     return;
   }
   els.transcriptList.innerHTML = list.map((segment) => `
-    <article class="transcript-segment" data-segment-id="${segment.id}" data-start="${segment.start_seconds}">
+    <article class="transcript-segment ${segment.id === state.activePlayingSegmentId ? "is-playing-now" : ""}" data-segment-id="${segment.id}" data-start="${segment.start_seconds}" data-end="${segment.end_seconds ?? ""}">
       <span class="segment-time" dir="ltr">${formatTime(segment.start_seconds)}</span>
       <div class="segment-text" dir="auto" lang="${segment.language || "ar"}">${escapeHtml(segment.text)}</div>
     </article>`).join("");
   $$('[data-segment-id]', els.transcriptList).forEach((card) => {
-    card.addEventListener("click", () => seekTo(Number(card.dataset.start || 0)));
+    card.addEventListener("click", () => {
+      setAutoFollowPlayback(true);
+      seekTo(Number(card.dataset.start || 0));
+    });
     card.addEventListener("dblclick", (event) => { event.stopPropagation(); startSegmentEdit(card.dataset.segmentId); });
   });
+  syncPlaybackHighlight();
 }
 
 function startSegmentEdit(segmentId) {
+  setAutoFollowPlayback(false);
   const segment = state.transcript.find((item) => item.id === segmentId);
   const card = $(`[data-segment-id="${segmentId}"]`, els.transcriptList);
   if (!segment || !card) return;
@@ -1160,13 +1947,14 @@ function startSegmentEdit(segmentId) {
 function seekTo(secondsOrStamp) {
   let seconds = Number(secondsOrStamp);
   if (!Number.isFinite(seconds) && typeof secondsOrStamp === "string") {
-    const parts = secondsOrStamp.split(":").map(Number);
-    if (parts.every(Number.isFinite)) seconds = parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
+    seconds = parseStampSeconds(secondsOrStamp);
   }
   const mediaElement = $("#sourceMedia");
   if (!mediaElement || !Number.isFinite(seconds)) return;
+  setAutoFollowPlayback(true);
   mediaElement.currentTime = Math.max(0, seconds);
   mediaElement.play().catch(() => {});
+  syncPlaybackHighlight();
 }
 
 function bindTimestampLinks() {
@@ -1314,7 +2102,6 @@ function buildCoverPageHtml(cover = state.cover) {
     <section class="note-cover-page" data-cover-page="true" ${rootAttrs}>
       <div class="cover-frame">
         <p class="cover-basmalah" dir="rtl" lang="ar">${lbl.basmalah}</p>
-        <p class="cover-kicker">${escapeHtml(lbl.kicker)}</p>
         <div class="cover-title-block">
           <p class="cover-book-pill" data-cover-field="book_lesson" data-placeholder="${escapeHtml(lbl.ph_book)}"${book ? "" : ' data-empty="true"'}>${escapeHtml(book)}</p>
           <h1 class="cover-topic" data-cover-field="topic" data-placeholder="${escapeHtml(lbl.ph_topic)}">${escapeHtml(topic)}</h1>
@@ -1326,7 +2113,6 @@ function buildCoverPageHtml(cover = state.cover) {
           ${row("compiled_by", lbl.compiled_by, compiled, lbl.ph_compiled)}
         </dl>
         <div class="cover-dua-box"${dua ? "" : ' data-empty="true"'}>
-          <span class="cover-dua-label">${escapeHtml(lbl.dua)}</span>
           <p class="cover-dua-text" data-cover-field="dua" data-placeholder="${escapeHtml(lbl.ph_dua)}">${escapeHtml(dua)}</p>
         </div>
       </div>
@@ -1635,6 +2421,7 @@ const BLOCK_SELECTOR = [
   ".note-chain",
   ".note-comparison",
   ".note-annotation",
+  ".note-figure",
   ".note-para",
   ".block-subhead",
   ".note-callout",
@@ -1715,6 +2502,7 @@ function getBlockLabel(el) {
   if (el.classList.contains("note-chain")) return t("blockTypeChain");
   if (el.classList.contains("note-comparison")) return t("blockTypeComparison");
   if (el.classList.contains("note-annotation")) return t("blockTypeAnnotation");
+  if (el.classList.contains("note-figure")) return t("blockTypeFigure");
   return t("blockTypePara");
 }
 
@@ -2175,6 +2963,433 @@ function closeModal(backdrop) {
   backdrop.setAttribute("aria-hidden", "true");
 }
 
+
+// ============================================================================
+// Batch Folder Upload, Live Series Progress Dashboard & Auto-PDF Downloads
+// ============================================================================
+const MEDIA_EXTENSIONS = new Set([
+  ".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".wma",
+  ".mp4", ".mkv", ".mov", ".avi", ".webm", ".m4v",
+]);
+
+function isSupportedMediaFile(file) {
+  if (!file || !file.name) return false;
+  if (file.name.startsWith(".") || file.name === "Thumbs.db") return false;
+  const mime = String(file.type || "").toLowerCase();
+  if (mime.startsWith("audio/") || mime.startsWith("video/")) return true;
+  const dot = file.name.lastIndexOf(".");
+  if (dot < 0) return false;
+  return MEDIA_EXTENSIONS.has(file.name.slice(dot).toLowerCase());
+}
+
+function cleanLessonTitleFromFile(filename) {
+  const base = String(filename || "lesson").replace(/\.[^.]+$/, "");
+  return base.replace(/[_]+/g, " ").replace(/\s+/g, " ").trim() || base;
+}
+
+function naturalSortFiles(files) {
+  return [...files].sort((a, b) => {
+    const ka = a.webkitRelativePath || a.name;
+    const kb = b.webkitRelativePath || b.name;
+    return ka.localeCompare(kb, undefined, { numeric: true, sensitivity: "base" });
+  });
+}
+
+async function readDirectoryEntryRecursive(entry) {
+  if (!entry) return [];
+  if (entry.isFile) {
+    return new Promise((resolve) => {
+      entry.file((file) => resolve([file]), () => resolve([]));
+    });
+  }
+  if (entry.isDirectory) {
+    const reader = entry.createReader();
+    const allEntries = [];
+    await new Promise((resolve) => {
+      const readBatch = () => {
+        reader.readEntries((entries) => {
+          if (!entries.length) return resolve();
+          allEntries.push(...entries);
+          readBatch();
+        }, () => resolve());
+      };
+      readBatch();
+    });
+    const nested = await Promise.all(allEntries.map((child) => readDirectoryEntryRecursive(child)));
+    return nested.flat();
+  }
+  return [];
+}
+
+async function extractDroppedFilesAndFolderName(dataTransfer) {
+  let folderName = "";
+  const items = [...(dataTransfer?.items || [])];
+  const entries = items
+    .map((item) => (typeof item.webkitGetAsEntry === "function" ? item.webkitGetAsEntry() : null))
+    .filter(Boolean);
+
+  if (entries.length) {
+    const firstDir = entries.find((e) => e.isDirectory);
+    if (firstDir?.name) folderName = firstDir.name;
+    const nested = await Promise.all(entries.map((entry) => readDirectoryEntryRecursive(entry)));
+    return { files: nested.flat(), folderName };
+  }
+  return { files: [...(dataTransfer?.files || [])], folderName };
+}
+
+function probeMediaFileDuration(file) {
+  return new Promise((resolve) => {
+    const isVideo = String(file.type || "").toLowerCase().startsWith("video/") || /\.(mp4|mkv|mov|avi|webm|m4v)$/i.test(file.name);
+    const el = document.createElement(isVideo ? "video" : "audio");
+    el.preload = "metadata";
+    const objUrl = URL.createObjectURL(file);
+    let settled = false;
+    const finish = (dur) => {
+      if (settled) return;
+      settled = true;
+      URL.revokeObjectURL(objUrl);
+      el.removeAttribute("src");
+      el.load();
+      resolve(Number.isFinite(dur) && dur > 0 ? dur : 0);
+    };
+    const timer = setTimeout(() => finish(0), 4000);
+    el.addEventListener("loadedmetadata", () => {
+      clearTimeout(timer);
+      finish(el.duration);
+    }, { once: true });
+    el.addEventListener("error", () => {
+      clearTimeout(timer);
+      finish(0);
+    }, { once: true });
+    el.src = objUrl;
+  });
+}
+
+function estimateBatchCostUsd(totalSeconds, pipeline) {
+  if (pipeline === "local" || totalSeconds <= 0) return 0;
+  const pricing = state.health?.pricing || {};
+  const minutes = totalSeconds / 60.0;
+  const asrUsd = pricing.cloudAsrMode === "local"
+    ? 0
+    : minutes * Number(pricing.transcribePerMinUsd ?? 0.0045);
+  // Dense Arabic lectures average ~280 input tokens/min and ~260 output tokens/min on Gemini Flash
+  const inPerM = Number(pricing.notesInputPerMUsd ?? 1.0);
+  const outPerM = Number(pricing.notesOutputPerMUsd ?? 5.0);
+  const llmUsd = ((minutes * 280) / 1_000_000) * inPerM + ((minutes * 260) / 1_000_000) * outPerM;
+  return asrUsd + llmUsd;
+}
+
+function updateBatchEstimateBadge() {
+  if (!els.batchEstimateBadge) return;
+  const list = state.batchQueue || [];
+  if (!list.length) {
+    els.batchEstimateBadge.textContent = "";
+    return;
+  }
+  const probedCount = list.filter((it) => it.durationProbed).length;
+  const totalSec = list.reduce((acc, it) => acc + Number(it.durationSec || 0), 0);
+  if (probedCount < list.length && totalSec === 0) {
+    els.batchEstimateBadge.textContent = t("batchEstimateProbing");
+    return;
+  }
+  const totalMins = Math.round(totalSec / 60);
+  const hrs = Math.floor(totalMins / 60);
+  const mins = totalMins % 60;
+  const durStr = t("batchEstimateDuration", hrs, mins);
+  const cost = estimateBatchCostUsd(totalSec, state.batchPipeline);
+  const costStr = state.batchPipeline === "local" ? "$0.00" : `~$${cost.toFixed(2)}`;
+  els.batchEstimateBadge.textContent = t("batchEstimateSummary", durStr, costStr);
+}
+
+function setBatchFiles(rawFiles, { detectedFolderName = "" } = {}) {
+  const mediaFiles = naturalSortFiles([...(rawFiles || [])].filter(isSupportedMediaFile));
+  if (!mediaFiles.length) {
+    showToast(t("batchNoMediaFiles"), "error");
+    return;
+  }
+  if (!detectedFolderName && mediaFiles[0]?.webkitRelativePath) {
+    const parts = mediaFiles[0].webkitRelativePath.split("/");
+    if (parts.length > 1 && parts[0]) detectedFolderName = parts[0];
+  }
+  if (detectedFolderName && els.batchSeriesName && !els.batchSeriesName.value.trim()) {
+    els.batchSeriesName.value = detectedFolderName;
+    if (els.batchCoverBook && (!els.batchCoverBook.value.trim() || els.batchCoverBook.value.trim() === activeCoverTemplate(true).book_lesson)) {
+      els.batchCoverBook.value = detectedFolderName;
+    }
+  }
+  state.batchQueue = mediaFiles.map((file) => ({
+    file,
+    title: cleanLessonTitleFromFile(file.name),
+    durationSec: 0,
+    durationProbed: false,
+  }));
+  renderBatchQueuePreview();
+
+  // Probe durations sequentially in small batches without loading files into RAM
+  const snapshot = state.batchQueue;
+  (async () => {
+    for (let i = 0; i < snapshot.length; i += 1) {
+      if (state.batchQueue !== snapshot) return;
+      const entry = snapshot[i];
+      entry.durationSec = await probeMediaFileDuration(entry.file);
+      entry.durationProbed = true;
+      const rowSizeEl = els.batchQueueList?.querySelector(`.batch-queue-row[data-bq-idx="${i}"] .batch-queue-size`);
+      if (rowSizeEl && entry.durationSec > 0) {
+        rowSizeEl.textContent = `${formatTime(entry.durationSec)} · ${formatBytes(entry.file.size)}`;
+      }
+      updateBatchEstimateBadge();
+    }
+  })();
+}
+
+function renderBatchQueuePreview() {
+  const list = state.batchQueue || [];
+  const hasItems = list.length > 0;
+  els.batchQueueWrap?.classList.toggle("is-hidden", !hasItems);
+  els.clearBatchFilesBtn?.classList.toggle("is-hidden", !hasItems);
+  if (!hasItems) {
+    if (els.batchQueueList) els.batchQueueList.innerHTML = "";
+    updateBatchEstimateBadge();
+    return;
+  }
+  if (els.batchQueueCount) els.batchQueueCount.textContent = t("batchFilesSelected", list.length);
+  updateBatchEstimateBadge();
+  const padWidth = Math.max(2, String(list.length).length);
+  els.batchQueueList.innerHTML = list.map((item, idx) => {
+    const metaLabel = item.durationSec > 0
+      ? `${formatTime(item.durationSec)} · ${formatBytes(item.file.size)}`
+      : formatBytes(item.file.size);
+    return `
+      <div class="batch-queue-row" data-bq-idx="${idx}">
+        <span class="batch-item-num">${String(idx + 1).padStart(padWidth, "0")}</span>
+        <input type="text" class="bq-title-input" value="${escapeHtml(item.title)}" title="${escapeHtml(item.file.name)}" dir="auto" />
+        <span class="batch-queue-size">${escapeHtml(metaLabel)}</span>
+        <button type="button" class="ref-del" data-bq-remove="${idx}" title="${escapeHtml(t("deleteBlock"))}">×</button>
+      </div>`;
+  }).join("");
+
+  $$(".bq-title-input", els.batchQueueList).forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const idx = Number(inp.closest(".batch-queue-row")?.dataset?.bqIdx);
+      if (Number.isFinite(idx) && state.batchQueue[idx]) {
+        state.batchQueue[idx].title = inp.value;
+      }
+    });
+  });
+  $$("[data-bq-remove]", els.batchQueueList).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.bqRemove);
+      if (Number.isFinite(idx)) {
+        state.batchQueue.splice(idx, 1);
+        renderBatchQueuePreview();
+      }
+    });
+  });
+}
+
+function openBatchModal() {
+  if (state.batchUploadActive) return;
+  state.batchQueue = [];
+  state.batchRefs = [];
+  state.batchPipeline = state.pipeline || "cloud";
+  if (els.batchSeriesName) els.batchSeriesName.value = "";
+  if (els.batchFolderInput) els.batchFolderInput.value = "";
+  if (els.batchFilesInput) els.batchFilesInput.value = "";
+  if (els.batchRefsInput) els.batchRefsInput.value = "";
+  if (els.batchRefsList) els.batchRefsList.innerHTML = "";
+  els.batchUploadStatus?.classList.add("is-hidden");
+  if (els.batchSubmitButton) els.batchSubmitButton.disabled = false;
+
+  const defaultLang = state.uiLang === "en" ? "en" : "ar";
+  if (els.batchSourceLanguage) els.batchSourceLanguage.value = defaultLang;
+  if (els.batchOutputLanguage) els.batchOutputLanguage.value = defaultLang;
+  if (els.batchNotesStyle) els.batchNotesStyle.value = "detailed";
+  if (els.batchAutoPdf) els.batchAutoPdf.checked = true;
+
+  const tpl = activeCoverTemplate(defaultLang !== "en");
+  if (els.batchCoverBook) els.batchCoverBook.value = tpl.book_lesson || "";
+  if (els.batchCoverTeacher) els.batchCoverTeacher.value = tpl.teacher || "";
+  if (els.batchCoverCompiled) els.batchCoverCompiled.value = tpl.compiled_by || "";
+  if (els.batchCoverDua) els.batchCoverDua.value = tpl.dua || (defaultLang === "en" ? DEFAULT_DUA_EN : DEFAULT_DUA_AR);
+
+  $$("[data-batch-pipeline]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.batchPipeline === state.batchPipeline);
+  });
+
+  const pdfInfo = state.health?.pdf;
+  if (els.batchPdfEngineHint) {
+    els.batchPdfEngineHint.textContent = pdfInfo?.ready
+      ? t("batchPdfReadyHint", pdfInfo.engine)
+      : t("batchPdfMissingHint");
+  }
+
+  renderBatchQueuePreview();
+  openModal(els.batchModalBackdrop);
+  setTimeout(() => els.batchSeriesName?.focus(), 70);
+}
+
+async function uploadSingleFileToProject(file, projectId, onFraction) {
+  const health = state.health || await api("/api/health");
+  const chunkBytes = Number(health.limits?.uploadChunkBytes || 8 * 1024 * 1024);
+  const totalChunks = Math.max(1, Math.ceil(file.size / chunkBytes));
+  const upload = await api("/api/uploads/start", {
+    method: "POST",
+    body: JSON.stringify({
+      filename: file.name,
+      mime_type: file.type || "application/octet-stream",
+      size_bytes: file.size,
+      total_chunks: totalChunks,
+    }),
+  });
+  for (let index = 0; index < totalChunks; index += 1) {
+    const start = index * chunkBytes;
+    const end = Math.min(file.size, start + chunkBytes);
+    const chunk = file.slice(start, end);
+    const response = await fetch(`/api/uploads/${upload.id}/chunks/${index}`, { method: "PUT", body: chunk });
+    if (!response.ok) throw new Error(t("uploadChunkFailed", index + 1));
+    if (onFraction) onFraction((index + 1) / totalChunks);
+  }
+  return api(`/api/uploads/${upload.id}/complete`, {
+    method: "POST",
+    body: JSON.stringify({ project_id: projectId, kind: kindForFile(file) }),
+  });
+}
+
+async function submitBatchUpload(event) {
+  event.preventDefault();
+  if (state.batchUploadActive) return;
+  const seriesName = (els.batchSeriesName?.value || "").trim();
+  const queue = (state.batchQueue || []).slice();
+  if (!seriesName) return;
+  if (!queue.length) {
+    showToast(t("batchChooseMediaFirst"), "error");
+    return;
+  }
+
+  state.batchUploadActive = true;
+  if (els.batchSubmitButton) els.batchSubmitButton.disabled = true;
+  els.batchUploadStatus?.classList.remove("is-hidden");
+
+  const setBar = (label, ratio) => {
+    const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+    if (els.batchUploadLabel) els.batchUploadLabel.textContent = label;
+    if (els.batchUploadPct) els.batchUploadPct.textContent = `${pct}%`;
+    if (els.batchUploadBar) els.batchUploadBar.style.width = `${pct}%`;
+  };
+
+  try {
+    const outLang = els.batchOutputLanguage?.value || "ar";
+    const srcLang = els.batchSourceLanguage?.value || "ar";
+    const batch = await api("/api/batches", {
+      method: "POST",
+      body: JSON.stringify({
+        name: seriesName,
+        pipeline: state.batchPipeline,
+        source_language: srcLang,
+        output_language: outLang,
+        notes_style: els.batchNotesStyle?.value || "detailed",
+        auto_pdf: Boolean(els.batchAutoPdf?.checked),
+        total_files: queue.length,
+        cover_template: {
+          enabled: true,
+          book_lesson: (els.batchCoverBook?.value || "").trim() || seriesName,
+          teacher: (els.batchCoverTeacher?.value || "").trim(),
+          compiled_by: (els.batchCoverCompiled?.value || "").trim(),
+          dua: (els.batchCoverDua?.value || "").trim() || (outLang === "en" ? DEFAULT_DUA_EN : DEFAULT_DUA_AR),
+        },
+      }),
+    });
+
+    if (state.batchRefs.length) {
+      setBar(t("batchUploadingRefs"), 0.02);
+      const refForm = new FormData();
+      state.batchRefs.forEach((f) => refForm.append("files", f));
+      await api(`/api/batches/${batch.id}/references`, { method: "POST", body: refForm });
+    }
+
+    const langHints = hintsForSourceLanguage(srcLang);
+    for (let i = 0; i < queue.length; i += 1) {
+      const entry = queue[i];
+      const lessonTitle = (entry.title || "").trim() || cleanLessonTitleFromFile(entry.file.name);
+      setBar(t("batchUploadingItem", i + 1, queue.length, lessonTitle), i / queue.length);
+      const created = await api(`/api/batches/${batch.id}/items`, {
+        method: "POST",
+        body: JSON.stringify({
+          order_index: i + 1,
+          filename: entry.file.name,
+          lesson_title: lessonTitle,
+          language_hints: langHints,
+        }),
+      });
+      await uploadSingleFileToProject(entry.file, created.project.id, (frac) => {
+        setBar(t("batchUploadingItem", i + 1, queue.length, lessonTitle), (i + frac) / queue.length);
+      });
+    }
+
+    setBar(t("batchQueuedToast", queue.length), 1);
+    state.activeBatchId = batch.id;
+    closeModal(els.batchModalBackdrop);
+    showToast(t("batchQueuedToast", queue.length), "info", 5200);
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    startBatchPolling();
+  } catch (error) {
+    showToast(error.message, "error", 6500);
+  } finally {
+    state.batchUploadActive = false;
+    if (els.batchSubmitButton) els.batchSubmitButton.disabled = false;
+  }
+}
+
+async function refreshBatches() {
+  try {
+    state.batches = await api("/api/batches");
+    renderBatches();
+    const anyActive = (state.batches || []).some((b) => b.status === "running" || b.pausing);
+    if (anyActive && state.route === "home") {
+      startBatchPolling();
+    } else if (!anyActive) {
+      stopBatchPolling();
+    }
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+function startBatchPolling() {
+  if (state.batchPollTimer || state.route !== "home") return;
+  state.batchPollTimer = setInterval(async () => {
+    if (state.route !== "home") {
+      stopBatchPolling();
+      return;
+    }
+    const prevSig = JSON.stringify((state.batches || []).map((b) => [b.id, b.completed_count, b.pdf_count, b.failed_count]));
+    await refreshBatches();
+    const nextSig = JSON.stringify((state.batches || []).map((b) => [b.id, b.completed_count, b.pdf_count, b.failed_count]));
+    if (prevSig !== nextSig) {
+      await refreshProjects().catch(() => {});
+    }
+  }, 2400);
+}
+
+function stopBatchPolling() {
+  clearInterval(state.batchPollTimer);
+  state.batchPollTimer = null;
+}
+
+function batchStatusBadge(status, { pausing = false } = {}) {
+  if (pausing) return { cls: "is-paused", label: t("batchStatusPausing") };
+  if (status === "paused") return { cls: "is-paused", label: t("batchStatusPaused") };
+  if (status === "ready") return { cls: "is-ready", label: t("batchStatusReady") };
+  if (status === "running") return { cls: "is-running", label: t("batchStatusRunning") };
+  if (status === "failed") return { cls: "is-failed", label: t("batchStatusFailed") };
+  if (status === "partial") return { cls: "is-failed", label: t("batchStatusPartial") };
+  return { cls: "", label: t("batchStatusQueued") };
+}
+
+function renderBatches() {
+  renderProjects();
+}
+
 function openProjectModal() {
   state.projectFiles = [];
   els.modalFileInput.value = "";
@@ -2299,14 +3514,7 @@ function buildStandalonePrintCss() {
       font-weight: 700;
       color: var(--muted);
     }
-    .note-kicker {
-      font-family: var(--font-ar-sans);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      color: var(--muted);
-      margin: 0 0 8px;
-    }
+    .note-kicker, .cover-kicker, .cover-dua-label { display: none !important; }
     .note-hero h1, .note-title-double {
       display: inline-block;
       margin: 0;
@@ -2424,35 +3632,49 @@ function buildStandalonePrintCss() {
     .note-evidence.is-poetry .evidence-attr { display: block; margin-bottom: 5px; color: var(--muted); font-size: .84rem; }
     .poetry-text { white-space: pre-line; }
     .note-example {
-      margin: 12px 0; padding: 10px 14px; border: 1px dashed var(--line-s);
-      border-radius: 6px; background: #fbfaf6; font-size: 1.08rem; line-height: 1.85;
+      margin: 14px 0; padding: 12px 16px; border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--line-s); border-radius: 6px;
+      background: var(--surf); color: var(--ink);
+      font-size: 1.12rem; font-weight: 400; line-height: 1.9;
       break-inside: avoid; page-break-inside: avoid;
     }
-    .note-example strong { font-family: var(--font-ar-sans); }
+    .note-example strong {
+      color: var(--crimson); font-family: var(--font-ar-sans);
+      font-size: 1rem; font-weight: 700; margin-inline-end: 4px;
+    }
+    .note-example span {
+      font-family: inherit; font-size: inherit; font-weight: 400;
+      letter-spacing: 0; text-transform: none;
+    }
     .note-abstract, .note-callout {
       margin: 14px 0; padding: 11px 15px; border: 1px solid var(--line);
       border-radius: 6px; background: var(--surf);
       break-inside: avoid; page-break-inside: avoid;
     }
     .note-tree {
-      margin: 18px 0 20px; padding: 16px 12px 14px; border: 1px solid var(--line);
+      margin: 18px 0 20px; padding: 14px 8px 12px; border: 1px solid var(--line);
       border-radius: 8px; background: #fbfaf6; text-align: center !important;
       break-inside: avoid; page-break-inside: avoid;
+    }
+    .note-tree:has(.tree-branches .tree-branches) {
+      break-inside: auto; page-break-inside: auto;
     }
     .tree-root {
       position: relative; display: inline-block; padding: 6px 18px;
       border: 1.5px solid var(--ink); border-radius: 6px; background: #ffffff;
       font-family: var(--font-ar-sans); font-weight: 700;
+      break-inside: avoid; page-break-inside: avoid;
     }
     .tree-root::after {
       content: ""; position: absolute; left: 50%; top: 100%;
       width: 1.5px; height: 18px; background: var(--line-s); transform: translateX(-50%);
     }
-    .tree-branches { display: flex; justify-content: center; list-style: none; margin: 18px 0 0; padding: 0; }
+    .tree-branches { display: flex; justify-content: center; align-items: flex-start; list-style: none; margin: 18px 0 0; padding: 0; }
     .tree-branch {
       position: relative; display: flex; flex-direction: column; align-items: center;
-      flex: 1 1 0; padding: 18px 8px 0; text-align: center !important;
+      flex: 1 1 0; min-width: 0; padding: 18px 6px 0; text-align: center !important;
     }
+    .note-tree > .tree-branches > .tree-branch:has(> .tree-branches) { flex: 1.45 1 0; }
     .tree-branch::before {
       content: ""; position: absolute; top: 0; left: 50%;
       width: 1.5px; height: 18px; background: var(--line-s); transform: translateX(-50%);
@@ -2467,14 +3689,69 @@ function buildStandalonePrintCss() {
     .note-tree[dir="rtl"] .tree-branch:first-child::after { right: 50%; left: 0; }
     .note-tree[dir="rtl"] .tree-branch:last-child::after { left: 50%; right: 0; }
     .tree-node {
-      position: relative; width: 100%; max-width: 230px; padding: 7px 10px;
-      border: 1px solid var(--line-s); border-radius: 6px; background: #ffffff; text-align: center !important;
+      position: relative; width: 100%; max-width: 260px; padding: 7px 10px;
+      border: 1px solid var(--line-s); border-radius: 6px; background: #ffffff;
+      text-align: center !important; word-break: normal; overflow-wrap: break-word;
+      break-inside: avoid; page-break-inside: avoid;
     }
-    .tree-node strong { display: block; font-family: var(--font-ar-sans); font-size: .94rem; }
-    .tree-note { margin: 4px 0 0; font-size: .88rem; color: var(--muted); text-align: center !important; }
+    .tree-node strong { display: block; font-family: var(--font-ar-sans); font-size: .9rem; line-height: 1.48; }
+    .tree-note { margin: 4px 0 0; font-size: .84rem; color: var(--muted); line-height: 1.58; text-align: center !important; }
     .tree-branch:has(> .tree-branches) > .tree-node::after {
       content: ""; position: absolute; left: 50%; top: 100%;
       width: 1.5px; height: 18px; background: var(--line-s); transform: translateX(-50%);
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)),
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches,
+    .tree-branch .tree-branch > .tree-branches,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) {
+      display: flex !important; flex-direction: column !important; align-items: stretch !important;
+      width: 100%; max-width: 100%; margin: 0 !important; padding: 10px 0 0 !important; padding-inline-start: 18px !important;
+    }
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) { max-width: 540px; margin: 14px auto 0 !important; }
+    .tree-branch:has(> .tree-branches:has(> .tree-branch:nth-child(3))) > .tree-node::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch:has(> .tree-branches) > .tree-node::after,
+    .tree-branch .tree-branch:has(> .tree-branches) > .tree-node::after { display: none !important; }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch {
+      flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; align-items: stretch !important; padding: 5px 0 !important;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch > .tree-node,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch > .tree-node,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch > .tree-node,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch > .tree-node {
+      max-width: none !important; width: 100% !important; text-align: start !important;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch > .tree-node .tree-note,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch > .tree-node .tree-note,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch > .tree-node .tree-note,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch > .tree-node .tree-note {
+      text-align: start !important;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch::before,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch::before,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch::before,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch::before {
+      top: 22px; inset-inline-start: -18px; inset-inline-end: auto; width: 18px; height: 1.5px; transform: none;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch::after,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch::after {
+      display: block !important; top: 0; bottom: 0; inset-inline-start: -18px; inset-inline-end: auto; width: 1.5px; height: auto;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch:first-child::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch:first-child::after,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch:first-child::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch:first-child::after {
+      top: -10px; inset-inline-start: -18px; inset-inline-end: auto;
+    }
+    .tree-branch > .tree-branches:has(> .tree-branch:nth-child(3)) > .tree-branch:last-child::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(3)) .tree-branch > .tree-branches > .tree-branch:last-child::after,
+    .tree-branch .tree-branch > .tree-branches > .tree-branch:last-child::after,
+    .note-tree > .tree-branches:has(> .tree-branch:nth-child(5)) > .tree-branch:last-child::after {
+      bottom: auto; height: 23.5px; inset-inline-start: -18px; inset-inline-end: auto;
     }
     .note-chain {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -2492,6 +3769,12 @@ function buildStandalonePrintCss() {
     .ann-expr { display: inline-block; margin-bottom: 10px; padding: 4px 16px; border-bottom: 2px solid var(--crimson); font-size: 1.4rem; font-weight: 700; }
     .ann-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .ann-part { padding: 5px 10px; border: 1px solid var(--line-s); border-radius: 6px; background: #fff; font-family: var(--font-ar-sans); font-size: .86rem; }
+    .note-figure {
+      margin: 16px 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--surf); text-align: center !important; break-inside: avoid; page-break-inside: avoid;
+    }
+    .note-figure img { display: block; max-width: 100%; max-height: 145mm; margin: 0 auto; border-radius: 5px; }
+    .note-figure figcaption { margin-top: 8px; color: var(--muted); font-family: var(--font-ar-sans); font-size: .86rem; font-weight: 600; }
     .note-cover-page {
       min-height: 225mm;
       display: flex;
@@ -2511,7 +3794,7 @@ function buildStandalonePrintCss() {
       border-radius: 4px;
       text-align: center !important;
     }
-    .cover-basmalah { margin: 0 0 6px; font-size: 1.2rem; color: var(--muted); text-align: center !important; }
+    .cover-basmalah { margin: 0 0 22px; font-size: 1.2rem; color: var(--muted); text-align: center !important; }
     .cover-kicker { margin: 0 0 22px; font-family: var(--font-ar-sans); font-size: .74rem; font-weight: 700; letter-spacing: .14em; color: var(--muted); text-align: center !important; }
     .cover-title-block { margin: 6px 0 30px; text-align: center !important; }
     .cover-book-pill {
@@ -2593,15 +3876,398 @@ function printNotesCleanly() {
   }, 120);
 }
 
+// ============================================================================
+// Notes Text-to-Speech (Listen Player, Live Block Highlight & Selection Speak)
+// ============================================================================
+const TTS_FALLBACK_VOICES = [
+  { id: "ar-SA-HamedNeural", label_ar: "حامد (فصحى — رجل)", label_en: "Hamed (MSA Male)", lang: "ar" },
+  { id: "ar-SA-ZariyahNeural", label_ar: "زارية (فصحى — امرأة)", label_en: "Zariyah (MSA Female)", lang: "ar" },
+  { id: "ar-SY-LaithNeural", label_ar: "ليث (فصحى — رجل)", label_en: "Laith (MSA Male)", lang: "ar" },
+  { id: "ar-AE-HamdanNeural", label_ar: "حمدان (عربي — رجل)", label_en: "Hamdan (Arabic Male)", lang: "ar" },
+  { id: "ar-EG-ShakirNeural", label_ar: "شاكر (عربي — رجل)", label_en: "Shakir (Arabic Male)", lang: "ar" },
+  { id: "en-US-AndrewNeural", label_ar: "Andrew (إنجليزي — رجل)", label_en: "Andrew (English Male)", lang: "en" },
+  { id: "en-US-AvaNeural", label_ar: "Ava (إنجليزي — امرأة)", label_en: "Ava (English Female)", lang: "en" },
+];
+const TTS_SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+
+function getTtsVoicesList() {
+  const list = state.health?.tts?.voices;
+  return Array.isArray(list) && list.length ? list : TTS_FALLBACK_VOICES;
+}
+
+function getEffectiveTtsVoice(forText = "") {
+  if (state.ttsVoice) return state.ttsVoice;
+  const hasArabic = /[\u0600-\u06ff]/.test(forText);
+  const rtl = forText ? hasArabic : isRtlOutput(state.currentProject);
+  if (!rtl) return state.health?.tts?.defaultVoiceEn || "en-US-AndrewNeural";
+  return state.health?.tts?.defaultVoiceAr || "ar-SA-HamedNeural";
+}
+
+function populateTtsVoices() {
+  if (!els.ttsVoiceSelect) return;
+  const voices = getTtsVoicesList();
+  const isArUi = state.uiLang === "ar";
+  const selected = getEffectiveTtsVoice();
+  els.ttsVoiceSelect.innerHTML = voices
+    .map((v) => {
+      const label = isArUi ? (v.label_ar || v.label_en || v.id) : (v.label_en || v.label_ar || v.id);
+      return `<option value="${escapeHtml(v.id)}" ${v.id === selected ? "selected" : ""}>${escapeHtml(label)}</option>`;
+    })
+    .join("");
+  if (els.ttsSpeedBtn) els.ttsSpeedBtn.textContent = `${state.ttsRate}×`;
+}
+
+function extractBlockSpeechText(el) {
+  if (!el) return "";
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll(".timestamp-link, .sec-num, .qa-badge, .chain-arrow, button, script, style, svg").forEach((n) => n.remove());
+  // Add gentle pauses between tree branches, Q&A lines, and list items
+  clone.querySelectorAll(".qa-q").forEach((n) => { n.textContent = `سؤال: ${n.textContent.trim()}. `; });
+  clone.querySelectorAll(".qa-a").forEach((n) => { n.textContent = `الجواب: ${n.textContent.trim()}. `; });
+  clone.querySelectorAll("li, .tree-root, .tree-node, .comp-head, .ann-expr, .ann-part, p").forEach((n) => {
+    n.append(" . ");
+  });
+  return String(clone.textContent || "")
+    .replace(/[﴿﴾«»↓←→•▪▸◆◇◈✦]/g, " ")
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*[–—-]\s*\d{1,2}:\d{2}(?::\d{2})?)?\b/g, " ")
+    .replace(/\s*\.\s*(\.\s*)+/g, ". ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function collectSpeakableBlocks() {
+  if (!els.noteEditor) return [];
+  const selector = [
+    ".note-hero h1",
+    ".note-section-heading h2",
+    ".note-definitions",
+    ".note-tree",
+    ".note-numbered",
+    ".note-bullets",
+    ".note-evidence",
+    ".note-example",
+    ".note-qa",
+    ".note-chain",
+    ".note-comparison",
+    ".note-annotation",
+    ".note-para",
+    ".block-subhead",
+    ".note-callout",
+  ].join(", ");
+  const seen = new Set();
+  const items = [];
+  els.noteEditor.querySelectorAll(selector).forEach((el) => {
+    if (el.closest(".note-cover-page")) return;
+    // Avoid double-picking nested elements inside already-picked structured blocks
+    let parent = el.parentElement;
+    while (parent && parent !== els.noteEditor) {
+      if (seen.has(parent)) return;
+      parent = parent.parentElement;
+    }
+    const text = extractBlockSpeechText(el);
+    if (!text || text.length < 2) return;
+    seen.add(el);
+    items.push({ el, text });
+  });
+  if (!items.length) {
+    const fallbackText = extractBlockSpeechText(els.noteEditor);
+    if (fallbackText) items.push({ el: els.noteEditor, text: fallbackText });
+  }
+  return items;
+}
+
+function clearTtsHighlight() {
+  if (!els.noteEditor) return;
+  $$(".is-tts-speaking", els.noteEditor).forEach((el) => el.classList.remove("is-tts-speaking"));
+}
+
+function updateTtsPlayerUi({ loading = false } = {}) {
+  const active = state.ttsQueue.length > 0 && state.ttsIndex >= 0;
+  els.ttsPlayerBar?.classList.toggle("is-hidden", !active);
+  els.listenNotesBtn?.classList.toggle("is-active", active && state.ttsPlaying);
+  if (!active) return;
+
+  const curItem = state.ttsQueue[state.ttsIndex];
+  if (els.ttsPlayPauseBtn) {
+    els.ttsPlayPauseBtn.textContent = loading ? "…" : (state.ttsPlaying ? "❚❚" : "▶");
+  }
+  if (els.ttsPrevBtn) els.ttsPrevBtn.disabled = state.ttsSingleMode || state.ttsIndex <= 0;
+  if (els.ttsNextBtn) els.ttsNextBtn.disabled = state.ttsSingleMode || state.ttsIndex >= state.ttsQueue.length - 1;
+  if (els.ttsNowLabel) {
+    const preview = (curItem?.label || curItem?.text || "").replace(/\s+/g, " ").trim();
+    els.ttsNowLabel.textContent = loading ? t("ttsLoading") : (preview.slice(0, 90) || "—");
+  }
+  if (els.ttsProgressMeta) {
+    els.ttsProgressMeta.textContent = state.ttsSingleMode
+      ? t("ttsReadingSelection")
+      : `${state.ttsIndex + 1} / ${state.ttsQueue.length}`;
+  }
+  if (els.ttsSpeedBtn) els.ttsSpeedBtn.textContent = `${state.ttsRate}×`;
+}
+
+async function fetchTtsAudioUrl(text, voice) {
+  const v = voice || getEffectiveTtsVoice(text);
+  const lang = v.startsWith("en-") ? "en" : "ar";
+  const cacheKey = `${v}::${text}`;
+  if (state.ttsBlobCache.has(cacheKey)) {
+    return state.ttsBlobCache.get(cacheKey);
+  }
+  const resp = await fetch("/api/tts/speak", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, voice: v, language: lang }),
+  });
+  if (!resp.ok) {
+    const payload = await resp.json().catch(() => ({}));
+    const detail = typeof payload.detail === "string" ? payload.detail : t("requestFailed", resp.status);
+    throw new Error(detail);
+  }
+  const blob = await resp.blob();
+  const objUrl = URL.createObjectURL(blob);
+  state.ttsBlobCache.set(cacheKey, objUrl);
+  // Cap in-memory object URL cache at 40 entries
+  if (state.ttsBlobCache.size > 40) {
+    const firstKey = state.ttsBlobCache.keys().next().value;
+    const oldUrl = state.ttsBlobCache.get(firstKey);
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    state.ttsBlobCache.delete(firstKey);
+  }
+  return objUrl;
+}
+
+function prefetchTtsIndex(index, voice) {
+  if (index < 0 || index >= state.ttsQueue.length) return;
+  const item = state.ttsQueue[index];
+  if (!item?.text) return;
+  fetchTtsAudioUrl(item.text, voice).catch(() => {});
+}
+
+function pauseTts() {
+  if (state.ttsAudio) {
+    state.ttsAudio.pause();
+  }
+  state.ttsPlaying = false;
+  updateTtsPlayerUi();
+}
+
+function stopTts() {
+  state.ttsRunToken += 1;
+  if (state.ttsAudio) {
+    state.ttsAudio.onended = null;
+    state.ttsAudio.onerror = null;
+    state.ttsAudio.pause();
+    state.ttsAudio.src = "";
+    state.ttsAudio = null;
+  }
+  state.ttsQueue = [];
+  state.ttsIndex = -1;
+  state.ttsPlaying = false;
+  state.ttsSingleMode = false;
+  clearTtsHighlight();
+  els.ttsPlayerBar?.classList.add("is-hidden");
+  els.listenNotesBtn?.classList.remove("is-active");
+}
+
+async function playTtsIndex(index) {
+  if (index < 0 || index >= state.ttsQueue.length) {
+    stopTts();
+    return;
+  }
+  const token = ++state.ttsRunToken;
+  if (state.ttsAudio) {
+    state.ttsAudio.onended = null;
+    state.ttsAudio.onerror = null;
+    state.ttsAudio.pause();
+  }
+
+  // Pause source audio/video so lecture & TTS never clash
+  const mediaEl = $("#sourceMedia");
+  if (mediaEl && !mediaEl.paused) mediaEl.pause();
+
+  state.ttsIndex = index;
+  state.ttsPlaying = true;
+  const item = state.ttsQueue[index];
+  clearTtsHighlight();
+  if (item.el && els.noteEditor?.contains(item.el)) {
+    item.el.classList.add("is-tts-speaking");
+    item.el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  updateTtsPlayerUi({ loading: true });
+
+  const voice = getEffectiveTtsVoice(item.text);
+  try {
+    const audioUrl = await fetchTtsAudioUrl(item.text, voice);
+    if (token !== state.ttsRunToken) return;
+
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = state.ttsRate || 1;
+    state.ttsAudio = audio;
+
+    // Prefetch next block immediately for gapless playback
+    if (!state.ttsSingleMode && index + 1 < state.ttsQueue.length) {
+      prefetchTtsIndex(index + 1, voice);
+    }
+
+    audio.onended = () => {
+      if (token !== state.ttsRunToken) return;
+      if (!state.ttsSingleMode && state.ttsIndex + 1 < state.ttsQueue.length) {
+        playTtsIndex(state.ttsIndex + 1);
+      } else {
+        state.ttsPlaying = false;
+        updateTtsPlayerUi();
+      }
+    };
+    audio.onerror = () => {
+      if (token !== state.ttsRunToken) return;
+      state.ttsPlaying = false;
+      updateTtsPlayerUi();
+    };
+
+    updateTtsPlayerUi({ loading: false });
+    await audio.play();
+  } catch (error) {
+    if (token !== state.ttsRunToken) return;
+    state.ttsPlaying = false;
+    updateTtsPlayerUi({ loading: false });
+    showToast(error.message, "error", 5500);
+  }
+}
+
+function startNotesTts({ startEl = null } = {}) {
+  populateTtsVoices();
+  const blocks = collectSpeakableBlocks();
+  if (!blocks.length) {
+    showToast(t("ttsNoNotesToRead"), "error");
+    return;
+  }
+  let startIdx = 0;
+  if (startEl) {
+    if (startEl.classList.contains("note-section")) {
+      const found = blocks.findIndex((b) => startEl.contains(b.el));
+      if (found >= 0) startIdx = found;
+    } else {
+      const found = blocks.findIndex((b) => b.el === startEl || startEl.contains(b.el) || b.el.contains(startEl));
+      if (found >= 0) startIdx = found;
+    }
+  }
+  state.ttsSingleMode = false;
+  state.ttsQueue = blocks;
+  playTtsIndex(startIdx);
+}
+
+function speakSelectionText() {
+  const selected = selectionInsideEditor();
+  const text = selected?.text?.trim() || "";
+  if (!text) {
+    showToast(t("ttsSelectionEmpty"), "error");
+    return;
+  }
+  populateTtsVoices();
+  const anchorEl = resolveEditableBlock(selected.range.commonAncestorContainer);
+  state.ttsSingleMode = true;
+  state.ttsQueue = [{ el: anchorEl, text, label: text }];
+  playTtsIndex(0);
+}
+
+function toggleTtsPlayPause() {
+  if (!state.ttsQueue.length || state.ttsIndex < 0) {
+    startNotesTts();
+    return;
+  }
+  if (state.ttsPlaying && state.ttsAudio) {
+    pauseTts();
+  } else if (state.ttsAudio && state.ttsAudio.src) {
+    const mediaEl = $("#sourceMedia");
+    if (mediaEl && !mediaEl.paused) mediaEl.pause();
+    state.ttsAudio.playbackRate = state.ttsRate || 1;
+    state.ttsPlaying = true;
+    state.ttsAudio.play().catch(() => {});
+    updateTtsPlayerUi();
+  } else {
+    playTtsIndex(state.ttsIndex);
+  }
+}
+
+function stepTts(delta) {
+  if (!state.ttsQueue.length || state.ttsSingleMode) return;
+  const next = state.ttsIndex + delta;
+  if (next >= 0 && next < state.ttsQueue.length) {
+    playTtsIndex(next);
+  }
+}
+
+function cycleTtsSpeed() {
+  const idx = TTS_SPEEDS.indexOf(state.ttsRate);
+  const next = TTS_SPEEDS[(idx + 1) % TTS_SPEEDS.length];
+  state.ttsRate = next;
+  localStorage.setItem("tadween.ttsRate", String(next));
+  if (state.ttsAudio) state.ttsAudio.playbackRate = next;
+  if (els.ttsSpeedBtn) els.ttsSpeedBtn.textContent = `${next}×`;
+}
+
 function attachEvents() {
   $$('[data-ui-lang]', els.uiLangSwitch).forEach((button) => button.addEventListener("click", () => {
     if (button.dataset.uiLang !== state.uiLang) setUiLanguage(button.dataset.uiLang, { announce: true });
   }));
-  $$('[data-route]').forEach((button) => button.addEventListener("click", () => setRoute(button.dataset.route)));
+  $$('[data-route]').forEach((button) => button.addEventListener("click", () => {
+    if (button.dataset.route === "home") {
+      state.activeBatchId = null;
+      renderProjects();
+    }
+    setRoute(button.dataset.route);
+  }));
   $$('[data-pipeline]', els.globalPipelineSwitch).forEach((button) => button.addEventListener("click", () => setPipeline(button.dataset.pipeline)));
   $$('[data-pipeline]', els.projectPipelineSwitch).forEach((button) => button.addEventListener("click", () => setPipeline(button.dataset.pipeline, { project: true })));
 
   ["#newProjectButton", "#newProjectButtonSecondary", "#emptyCreateButton"].forEach((selector) => $(selector)?.addEventListener("click", openProjectModal));
+  ["#batchUploadButton", "#heroBatchButton"].forEach((selector) => $(selector)?.addEventListener("click", openBatchModal));
+  $("#closeBatchModal")?.addEventListener("click", () => { if (!state.batchUploadActive) closeModal(els.batchModalBackdrop); });
+  els.batchModalBackdrop?.addEventListener("click", (event) => { if (event.target === els.batchModalBackdrop && !state.batchUploadActive) closeModal(els.batchModalBackdrop); });
+  els.batchForm?.addEventListener("submit", submitBatchUpload);
+  els.batchOutputLanguage?.addEventListener("change", () => {
+    if (!els.batchCoverDua) return;
+    const cur = els.batchCoverDua.value.trim();
+    if (!cur || cur === DEFAULT_DUA_AR || cur === DEFAULT_DUA_EN) {
+      els.batchCoverDua.value = els.batchOutputLanguage.value === "en" ? DEFAULT_DUA_EN : DEFAULT_DUA_AR;
+    }
+  });
+  $$("[data-batch-pipeline]").forEach((button) => button.addEventListener("click", () => {
+    state.batchPipeline = button.dataset.batchPipeline;
+    $$("[data-batch-pipeline]").forEach((item) => item.classList.toggle("is-active", item === button));
+    updateBatchEstimateBadge();
+  }));
+  ["wheel", "touchmove"].forEach((ev) => {
+    els.sourceRail?.addEventListener(ev, () => {
+      if (state.autoFollowPlayback && state.activePlayingSegmentId) {
+        setAutoFollowPlayback(false);
+      }
+    }, { passive: true });
+  });
+  els.followPlaybackBtn?.addEventListener("click", () => {
+    setAutoFollowPlayback(true);
+    const activeCard = state.activePlayingSegmentId
+      ? $(`[data-segment-id="${state.activePlayingSegmentId}"]`, els.transcriptList)
+      : null;
+    if (activeCard) scrollTranscriptCardIntoRail(activeCard);
+  });
+  $("#pickBatchFolderBtn")?.addEventListener("click", () => els.batchFolderInput?.click());
+  $("#pickBatchFilesBtn")?.addEventListener("click", () => els.batchFilesInput?.click());
+  els.clearBatchFilesBtn?.addEventListener("click", () => { state.batchQueue = []; renderBatchQueuePreview(); });
+  els.batchFolderInput?.addEventListener("change", () => { if (els.batchFolderInput.files?.length) setBatchFiles(els.batchFolderInput.files); });
+  els.batchFilesInput?.addEventListener("change", () => { if (els.batchFilesInput.files?.length) setBatchFiles(els.batchFilesInput.files); });
+  els.batchDropzone?.addEventListener("dragover", (event) => { event.preventDefault(); els.batchDropzone.classList.add("is-dragover"); });
+  els.batchDropzone?.addEventListener("dragleave", () => els.batchDropzone.classList.remove("is-dragover"));
+  els.batchDropzone?.addEventListener("drop", async (event) => {
+    event.preventDefault();
+    els.batchDropzone.classList.remove("is-dragover");
+    const { files, folderName } = await extractDroppedFilesAndFolderName(event.dataTransfer);
+    setBatchFiles(files, { detectedFolderName: folderName });
+  });
+  $("#pickBatchRefsBtn")?.addEventListener("click", () => els.batchRefsInput?.click());
+  els.batchRefsInput?.addEventListener("change", () => {
+    state.batchRefs = [...(els.batchRefsInput.files || [])];
+    updateFilesList(state.batchRefs, els.batchRefsList);
+  });
   $("#closeProjectModal").addEventListener("click", () => closeModal(els.projectModalBackdrop));
   els.projectModalBackdrop.addEventListener("click", (event) => { if (event.target === els.projectModalBackdrop) closeModal(els.projectModalBackdrop); });
   els.projectForm.addEventListener("submit", createProject);
@@ -2640,9 +4306,9 @@ function attachEvents() {
     } catch (error) { showToast(error.message, "error"); }
   });
 
-  $("#refreshButton").addEventListener("click", async () => { await Promise.all([refreshHealth(), refreshProjects()]); if (state.currentProject) { await loadProjectData(); renderStudio(); } });
+  $("#refreshButton").addEventListener("click", async () => { await Promise.all([refreshHealth(), refreshProjects(), refreshBatches()]); if (state.currentProject) { await loadProjectData(); renderStudio(); } });
   els.projectSearch.addEventListener("input", renderProjects);
-  $("#backHomeButton").addEventListener("click", () => { saveDocument({ silent: true }); setRoute("home"); });
+  $("#backHomeButton").addEventListener("click", () => { stopTts(); saveDocument({ silent: true }); setRoute("home"); });
   els.transcriptSearch.addEventListener("input", renderTranscript);
 
   els.projectTitleInput.addEventListener("change", () => updateProject({ title: els.projectTitleInput.value.trim() || t("untitledProject") }));
@@ -2659,7 +4325,7 @@ function attachEvents() {
     try {
       await api(`/api/projects/${state.currentProject.id}`, { method: "DELETE" });
       state.currentProject = null; state.transcript = []; state.document = null;
-      await refreshProjects(); setRoute("home"); showToast(t("projectDeleted"));
+      await Promise.all([refreshProjects(), refreshBatches()]); setRoute("home"); showToast(t("projectDeleted"));
     } catch (error) { showToast(error.message, "error"); }
   });
 
@@ -2814,7 +4480,8 @@ function attachEvents() {
       const target = state.activeBlock;
       if (!target) return;
       const act = btn.dataset.blockAct;
-      if (act === "up") moveBlock(target, "up");
+      if (act === "speak") startNotesTts({ startEl: target });
+      else if (act === "up") moveBlock(target, "up");
       else if (act === "down") moveBlock(target, "down");
       else if (act === "duplicate") duplicateBlock(target);
       else if (act === "delete") deleteBlock(target);
@@ -2889,9 +4556,34 @@ function attachEvents() {
   $("#exportMenuButton").addEventListener("click", () => els.exportMenu.classList.toggle("is-hidden"));
   $$('[data-export]', els.exportMenu).forEach((button) => button.addEventListener("click", () => {
     if (!state.currentProject) return;
-    window.open(`/api/projects/${state.currentProject.id}/export/${button.dataset.export}`, "_blank");
+    const fmt = button.dataset.export;
+    const qs = fmt === "mp3" && state.ttsVoice ? `?voice=${encodeURIComponent(state.ttsVoice)}` : "";
+    if (fmt === "mp3") showToast(t("exportMp3Preparing"), "info", 4800);
+    window.open(`/api/projects/${state.currentProject.id}/export/${fmt}${qs}`, "_blank");
     els.exportMenu.classList.add("is-hidden");
   }));
+
+  // Notes TTS Player & Selection Read-Aloud bindings
+  els.listenNotesBtn?.addEventListener("click", () => {
+    if (state.ttsQueue.length && state.ttsIndex >= 0 && !state.ttsSingleMode) {
+      toggleTtsPlayPause();
+    } else {
+      startNotesTts();
+    }
+  });
+  els.listenSelectionBtn?.addEventListener("click", speakSelectionText);
+  els.ttsPlayPauseBtn?.addEventListener("click", toggleTtsPlayPause);
+  els.ttsPrevBtn?.addEventListener("click", () => stepTts(-1));
+  els.ttsNextBtn?.addEventListener("click", () => stepTts(1));
+  els.ttsSpeedBtn?.addEventListener("click", cycleTtsSpeed);
+  els.ttsStopBtn?.addEventListener("click", stopTts);
+  els.ttsVoiceSelect?.addEventListener("change", () => {
+    state.ttsVoice = els.ttsVoiceSelect.value;
+    localStorage.setItem("tadween.ttsVoice", state.ttsVoice);
+    if (state.ttsQueue.length && state.ttsIndex >= 0 && state.ttsPlaying) {
+      playTtsIndex(state.ttsIndex);
+    }
+  });
   $("#printPdfButton").addEventListener("click", printNotesCleanly);
 
   $$('[data-mobile-pane]').forEach((button) => button.addEventListener("click", () => setMobilePane(button.dataset.mobilePane)));
@@ -2913,6 +4605,7 @@ function attachEvents() {
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       [els.projectModalBackdrop, els.addSourceBackdrop, els.statusBackdrop, els.treeModalBackdrop].forEach(closeModal);
+      if (!state.batchUploadActive && els.batchModalBackdrop) closeModal(els.batchModalBackdrop);
       els.exportMenu.classList.add("is-hidden");
       els.insertBlockMenu?.classList.add("is-hidden");
       hideBlockOverlay();
@@ -2928,7 +4621,7 @@ async function init() {
   setUiLanguage(state.uiLang);
   setPipeline(state.pipeline);
   setRoute("home");
-  await Promise.all([refreshHealth(), refreshProjects(), refreshCoverTemplate()]);
+  await Promise.all([refreshHealth(), refreshProjects(), refreshCoverTemplate(), refreshBatches()]);
 }
 
 init().catch((error) => showToast(error.message, "error"));

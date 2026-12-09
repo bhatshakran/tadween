@@ -13,3 +13,7 @@ data/exports/*
 
 
 captionreader.env
+
+
+*data*
+backend/.DS_Store

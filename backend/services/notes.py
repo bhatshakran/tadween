@@ -3,7 +3,10 @@ from __future__ import annotations
 import html
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from difflib import SequenceMatcher
+import threading
+import time
 from typing import Any, Callable
 
 import bleach
@@ -16,12 +19,14 @@ ProgressCallback = Callable[[float, str, str], None]
 STYLE_GUIDANCE = {
     "detailed": {
         "en": (
-            "Create faithful, complete, chronological lecture notes covering every point, condition, "
-            "definition, classification, proof, quote, and example the teacher actually taught — nothing added, nothing omitted."
+            "Act as an exhaustive scholarly scribe (تقييد علمي مستوعب), NOT a summarizer. Preserve EVERY single ruling, "
+            "condition, exception, definition, classification, matn passage, Quranic verse, hadith, scholar quote, "
+            "khilaf (both rajih and marjuh views), textual variant, analogy, and concrete example spoken by the teacher "
+            "in exact chronological order — do NOT condense, merge away, or compress details, and NEVER import external points not spoken by the teacher."
         ),
         "ar": (
-            "أنشئ ملاحظات درس كاملة ومنظمة وفق التسلسل الزمني للدرس تمامًا: احفظ كل شرط وقاعدة وتعريف وتقسيم ودليل ونقل ومثال ذكره المعلم، "
-            "من غير زيادة من خارج النص ومن غير إخلال بالمادة العلمية."
+            "اعمل كمقيّد علمي مستوعب لا كمختصر: احفظ بتفصيل كامل ووفق التسلسل الزمني كل متن يُقرأ، وكل شرط وقاعدة واستثناء وتعريف وتقسيم ودليل (آية أو حديث أو إجماع أو أثر) وخلاف فقهي (الراجح والمرجوح والتعليل) ونسخة ومثال تطبيقي ذكره المعلم، "
+            "دون أي اختصار مخلّ أو دمج يُذهب التفاصيل، ودون أي زيادة من خارج ما نطق به المعلم."
         ),
     },
     "concise": {
@@ -183,6 +188,7 @@ ALLOWED_TAGS = [
     "h1", "h2", "h3", "h4", "p", "strong", "em", "u", "s", "ul", "ol", "li", "blockquote", "cite",
     "table", "thead", "tbody", "tr", "th", "td", "hr", "br", "span", "mark", "code", "pre", "a",
     "div", "section", "aside", "header", "footer", "button", "article", "dl", "dt", "dd",
+    "figure", "figcaption", "img",
 ]
 ALLOWED_ATTRIBUTES = {
     "a": ["href", "target", "rel", "class", "data-start", "data-end"],
@@ -212,11 +218,40 @@ ALLOWED_ATTRIBUTES = {
     "dl": ["class", "dir", "lang"],
     "dt": ["class", "dir", "lang"],
     "dd": ["class", "dir", "lang", "data-cover-field", "data-placeholder", "data-empty"],
+    "figure": ["class", "dir", "lang"],
+    "figcaption": ["class", "dir", "lang"],
+    "img": ["src", "alt", "class", "width", "height"],
 }
 
 
 def sanitize_html(value: str) -> str:
-    return bleach.clean(value or "", tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRIBUTES, protocols=["http", "https"], strip=True)
+    return bleach.clean(
+        value or "",
+        tags=ALLOWED_TAGS,
+        attributes=ALLOWED_ATTRIBUTES,
+        protocols=["http", "https", "data"],
+        strip=True,
+    )
+
+
+def strip_cover_page_html(html_value: str) -> str:
+    """Remove any <section class="note-cover-page" ...>...</section> block cleanly."""
+    raw = str(html_value or "")
+    m = re.search(r'<section\b[^>]*class="[^"]*\bnote-cover-page\b[^"]*"[^>]*>', raw, flags=re.I)
+    if not m:
+        return raw
+    start = m.start()
+    depth = 0
+    for tag_m in re.finditer(r'</?section\b[^>]*>', raw[start:], flags=re.I):
+        tag_str = tag_m.group(0)
+        if tag_str.startswith("</"):
+            depth -= 1
+            if depth <= 0:
+                end = start + tag_m.end()
+                return (raw[:start] + raw[end:]).strip()
+        else:
+            depth += 1
+    return raw
 
 
 def resolve_output_language(output_language: str, source_language: str = "ar") -> str:
@@ -601,7 +636,7 @@ def _build_document_schema_prompt(profile: dict[str, Any], style: str, *, compac
           "branches": [
             {{
               "label": "branch title (e.g., 'لغةً', 'شرعاً', 'اصطلاحاً', 'أحكامه', 'بناؤه', 'تأويل سائغ')",
-              "note": "brief detail ONLY if spoken, else ''",
+              "note": "full spoken explanation/ruling ONLY if stated by the teacher, else ''",
               "children": [
                 {{"label": "sub-branch ONLY if spoken", "note": ""}}
               ]
@@ -660,7 +695,7 @@ def _build_document_schema_prompt(profile: dict[str, Any], style: str, *, compac
         }},
         {{
           "type": "paragraph",
-          "text": "short prose ONLY when a spoken explanation does not fit cleanly into the structured block types above"
+          "text": "full, clear explanation preserving every nuance, exception, reasoning, and concrete example spoken by the teacher whenever it does not fit a tree/list/evidence block"
         }}
       ]
     }}
@@ -733,8 +768,8 @@ def _strict_grounding_rules(style: str, pipeline: str = "cloud", has_rag: bool =
 1. IGNORE ALL OFF-TOPIC CHATTER, LOGISTICS & CLOSING DUAS:
    - COMPLETELY SKIP any teacher-student discussion outside the actual lesson: scheduling, deciding what book to study next, checking whether the student studies elsewhere, page numbers, checking where the last class stopped, greetings, rhetorical fillers ("يا أخي"، "طيب"، "يعني"، "كيف يعني؟"، "فهو ماذا؟"، "صح؟"، "واضح؟"), and closing prayers ("وتم الكتاب والحمد لله..."، "نسأل الله..."، "وإن أصبت فمن الله..."، "سبحانك اللهم وبحمدك").
    - NEVER include pre-lesson logistics in the document title or as a section.
-2. OPENING MATN, ROADMAP (`مسائل الدرس`) & NO REPETITION:
-   - **Opening Matn:** If the lesson begins by reading the author's matn/text aloud (`قال المصنف رحمه الله...` or verses of a matn poem), include the matn verbatim ONCE at the start as an `evidence` block (`"source_type": "scholar"` or `"poetry"`, e.g. `"attribution": "المتن — قال المصنف رحمه الله"`). Do NOT duplicate the bare reading's proofs/definitions separately—explain each part once in its chronological section.
+2. PROGRESSIVE MATN PRESERVATION, ROADMAP (`مسائل الدرس`) & NO REPETITION:
+   - **Matn at Every Transition:** Whenever the student or teacher reads a matn passage aloud — whether at the start of the lesson OR at the start of each new condition/chapter (`الشرط الأول: الإسلام...`, `الثاني: العقل...`, `الثالث: التمييز...`) — include that matn passage verbatim at the top of its section as an `evidence` block (`"source_type": "scholar"` or `"poetry"`, e.g. `"attribution": "المتن — قال المصنف رحمه الله"`). Do NOT duplicate the bare reading's proofs/definitions separately—explain each part once in its chronological section.
    - **Upfront Roadmap (`kind: "roadmap"`):** Whenever the teacher enumerates the lesson's issues/agenda at the beginning (e.g., `وفي هذا الناقض/الباب عدة مسائل: أولاً... ثانياً...`), ALWAYS open with a dedicated `"kind": "roadmap"` section (e.g., `"مسائل الدرس"` or `"مسائل الناقض"`) containing a `numbered` block of every listed issue in exact spoken order (and include the opening Matn block right above or inside this opening section if read right before it).
    - Follow the exact chronological sequence of the teacher's explanation, creating a new section for every major topic, issue, or principle—do NOT merge distinct roadmap issues unless the teacher genuinely explains them as one unit.
 3. STRICT TREE DISCIPLINE (NO EMPTY OR 1-BRANCH CHARTS):
@@ -756,7 +791,15 @@ def _strict_grounding_rules(style: str, pipeline: str = "cloud", has_rag: bool =
 7. RECOGNIZE LESSON PATTERNS AUTOMATICALLY:
    - **Grammar (النحو):** `tree` for `لغةً / اصطلاحاً`, divisions, and `أخرج به`; `chain` (`↓`) for step-by-step derivations; `annotation` for word/vowel breakdowns; `comparison` for side-by-side contrasts.
    - **Aqidah / Fiqh (العقيدة والفقه):** `tree` for `لغةً / شرعاً` or multi-branch classifications; `definition` (`المصطلح: الشرح`) for single definitions; `"kind": "principle"` for `أصل / قاعدة`; `"kind": "masalah"` for sub-issues; `numbered` for enumerated proofs/conditions/heads.
-8. ZERO REDUNDANCY & CLEAN TIMESTAMPS:
+8. EXHAUSTIVE ZERO-CONDENSATION SCRIBE MODE & STRICT ANTI-HALLUCINATION:
+   - **Do NOT summarize or compress:** You are writing complete study notes (`تقييد علمي مستوعب`), NOT a short summary. Maintain identical exhaustive granularity from the first second of the transcript chunk to the very last second—NEVER skip or condense the final minutes.
+   - **Capture Every Ruling, Exception, Example & Variant:**
+     * Explicitly state EVERY general rule and EVERY exception (`استثناء`, e.g., that Islam/Aql/Tamyiz apply to all acts of worship, with ONLY Hajj & Umrah excepted from Tamyiz; never drop the rule that a cited hadith is proving!).
+     * Preserve EVERY concrete example, hypothetical case, and vivid analogy spoken by the teacher (e.g., choking/fainting from late 'Asr past Maghrib or Fajr to Maghrib; throwing dust into the air; touching private parts; etc.) as `example` or bullet items.
+     * Preserve EVERY textual variant (`وفي نسخة...`), EVERY scholarly *khilaf* (`ردة الصبي` — both the *marjuh* and *sawab* views, `المذهب` vs. `الراجح`), EVERY legal rationale (`التعليل`), EVERY named scholar/madhhab narration, and EVERY hadith/verse mentioned right up to the closing sentence.
+   - **ZERO External Imports / Hallucinations:** NEVER add extra textbook conditions, extra signs (e.g., do NOT add extra signs of puberty or extra fiqh rulings from memory), or extra proofs that the teacher did NOT actually speak in this transcript.
+   - When the teacher builds on conditions already covered in a prior lesson, explicitly note the prior conditions in 1 line so the numbering matches the Matn.
+9. ZERO REDUNDANCY & CLEAN TIMESTAMPS:
    - Put each fact ONCE in its single best-fitting block (except when an opening Matn or dedicated `أدلة` section explicitly enumerates a proof).
    - Every `source_start`, `source_end`, and `timestamp` MUST be a single valid `MM:SS` or `HH:MM:SS` value from the transcript (never concatenated ranges). Use `""` if unknown.{rag_rule}
 {extra_rule}""".strip()
@@ -905,16 +948,17 @@ def _norm_dedupe_key(text: str) -> str:
     return quran_verifier.normalize_arabic(text)
 
 
-def _is_near_duplicate(norm_text: str, seen_norms: list[str], *, threshold: float = 0.85) -> bool:
-    if not norm_text or len(norm_text) < 14:
+def _is_near_duplicate(norm_text: str, seen_norms: list[str], *, threshold: float = 0.91) -> bool:
+    if not norm_text or len(norm_text) < 18:
         return False
     for prev in seen_norms:
         if norm_text == prev:
             return True
-        if len(norm_text) >= 24 and len(prev) >= 24:
-            if norm_text in prev or prev in norm_text:
-                return True
-            if abs(len(norm_text) - len(prev)) <= max(len(norm_text), len(prev)) * 0.35:
+        if len(norm_text) >= 36 and len(prev) >= 36:
+            # Only treat substring containment as duplicate when lengths are nearly identical (prevents dropping short clarifying rulings)
+            if abs(len(norm_text) - len(prev)) <= max(len(norm_text), len(prev)) * 0.22:
+                if norm_text in prev or prev in norm_text:
+                    return True
                 if SequenceMatcher(None, norm_text, prev).ratio() >= threshold:
                     return True
     return False
@@ -1162,7 +1206,7 @@ def _postprocess_structured_notes(data: dict[str, Any]) -> dict[str, Any]:
                     full_norm = _norm_dedupe_key(f"{b.get('term', '')} {b.get('text', '')}")
                 else:
                     full_norm = text_norm
-                if full_norm and _is_near_duplicate(full_norm, seen_body_norms, threshold=0.86):
+                if full_norm and _is_near_duplicate(full_norm, seen_body_norms, threshold=0.92):
                     continue
                 if full_norm:
                     seen_body_norms.append(full_norm)
@@ -1294,6 +1338,7 @@ def summarize_group(
     source_language: str,
     output_language: str,
     previous_heading: str = "",
+    on_stream_progress: Callable[[int, float], None] | None = None,
 ) -> dict[str, Any]:
     """Faithfully extract chronological structured blocks from one transcript chunk."""
     source = _transcript_text(group)
@@ -1314,8 +1359,8 @@ def summarize_group(
         else ""
     )
     prompt = f"""
-You are Tadween's source-faithful Arabic & bilingual study-note architect.
-Convert part {index} of {total} of the transcript below into crisp, chronological schematic study notes WITHOUT summarizing away details or adding outside content.
+You are Tadween's exhaustive, source-faithful Arabic & bilingual scholarly scribe (مقيّد علمي مستوعب).
+Convert part {index} of {total} of the transcript below into comprehensive, chronological schematic study notes (مشجّرات / تدوين علمي) capturing EVERY single point, matn quote, ruling, exception, khilaf, proof, scholar citation, and concrete example spoken in this part—do NOT condense or summarize away details, and NEVER import outside information not spoken by the teacher.
 
 Source language: {source_language_description(source_language)}
 Output profile: {profile['name']}
@@ -1337,6 +1382,7 @@ TRANSCRIPT (Part {index} of {total}):
         project_id=project_id,
         operation=f"notes_section_{index}",
         fallback_title=fallback_title,
+        on_stream_progress=on_stream_progress,
     )
     if data and _count_content_blocks(data) > 0:
         print(
@@ -1372,9 +1418,10 @@ def _synthesize_title_from_headings(
     project_id: str,
     project_title: str,
     profile: dict[str, Any],
+    pipeline: str = "local",
 ) -> str:
-    """Tiny ~150-token local call to pick a clean overall lecture title from extracted section headings."""
-    clean_headings = [h.strip() for h in headings if h and h.strip()][:16]
+    """Tiny ~150-token call to pick a clean overall lecture title from extracted section headings."""
+    clean_headings = [h.strip() for h in headings if h and h.strip()][:20]
     if not clean_headings:
         return project_title or profile["labels"]["untitled"]
     if len(clean_headings) == 1:
@@ -1385,11 +1432,12 @@ def _synthesize_title_from_headings(
         "Sections:\n- " + "\n- ".join(clean_headings)
     )
     try:
-        raw = local_service.generate_text(
+        raw = _generate(
+            pipeline,
             prompt,
-            project_id=project_id,
-            operation="notes_title",
-            model=settings.local_edit_model or settings.local_notes_model,
+            project_id,
+            "notes_title",
+            edit=True,
             json_mode=True,
         )
         parsed = _json_from_text(raw)
@@ -1511,8 +1559,8 @@ def synthesize_notes(
             else ""
         )
         prompt = f"""
-You are Tadween's source-faithful Arabic & bilingual study-note architect.
-Convert the raw transcript below into crisp, textbook-style study notes modeled after traditional Arabic schematic notebooks (مشجّرات / تدوين علمي) — clean, scannable, strictly chronological, and 100% locked to what the teacher actually taught.
+You are Tadween's exhaustive, source-faithful Arabic & bilingual scholarly scribe (مقيّد علمي مستوعب).
+Convert the raw transcript below into comprehensive, textbook-style study notes modeled after traditional Arabic schematic notebooks (مشجّرات / تدوين علمي) — thorough, strictly chronological, preserving EVERY single ruling, matn quote, exception, khilaf, proof, and concrete example without condensing, and 100% locked to what the teacher actually taught (zero outside additions).
 
 Project title hint: {project_title}
 Source language profile: {source_language_description(source_language)}.
@@ -1591,131 +1639,200 @@ TRANSCRIPT:
         return final_doc
 
     # Multi-part recordings: extract each part faithfully in chronological order
-    part_docs: list[dict[str, Any]] = []
-    last_heading = ""
-    for index, group in enumerate(groups, start=1):
-        if callback:
-            stage = "بناء أقسام الملاحظات" if profile["lang"] == "ar" else "Extracting lecture sections"
-            message = f"تنظيم الجزء {index} من {len(groups)}" if profile["lang"] == "ar" else f"Structuring source part {index} of {len(groups)}"
-            callback(0.08 + 0.72 * (index - 1) / max(1, len(groups)), stage, message)
-        part = summarize_group(
-            group,
-            project_id=project_id,
-            pipeline=pipeline,
-            style=style,
-            index=index,
-            total=len(groups),
-            source_language=source_language,
-            output_language=output_language,
-            previous_heading=last_heading,
-        )
-        part_docs.append(part)
-        secs = part.get("sections") or []
-        if secs and isinstance(secs[-1], dict) and secs[-1].get("title"):
-            last_heading = str(secs[-1]["title"]).strip()
-        if on_partial and _count_content_blocks(part) > 0:
-            try:
-                partial_sections = [
-                    s for d in part_docs for s in (d.get("sections") or []) if isinstance(s, dict)
-                ]
-                if partial_sections:
-                    partial_title = (
-                        str(part_docs[0].get("title") or "").strip()
-                        if part_docs and str(part_docs[0].get("title") or "").strip()
-                        else project_title
-                    )
-                    partial_doc = _postprocess_structured_notes(
-                        {
-                            "document_language": profile["lang"],
-                            "document_direction": profile["dir"],
-                            "lesson_label": str(part_docs[0].get("lesson_label") or "") if part_docs else "",
-                            "title": partial_title,
-                            "sections": partial_sections,
-                        }
-                    )
-                    on_partial(partial_doc)
-            except Exception as exc:
-                print(f"[Tadween Notes] Partial flush skipped after part {index}/{len(groups)}: {exc}", flush=True)
+    # Cloud pipeline runs chunks concurrently (pure remote network I/O = 0% local Mac heat, ~2.5x faster);
+    # Local pipeline runs strictly sequentially so Ollama never spikes CPU/GPU thermals.
+    cloud_parallel = pipeline == "cloud" and int(settings.cloud_chunk_concurrency or 1) > 1 and len(groups) > 1
 
-    # Local pipeline: merge chunks deterministically in Python so we NEVER overflow 8K/12K num_ctx!
-    if pipeline == "local":
-        if callback:
-            stage = "توحيد الوثيقة" if profile["lang"] == "ar" else "Unifying sections"
-            message = "دمج الأجزاء والتحقق من الآيات القرآنية" if profile["lang"] == "ar" else "Merging parts and verifying Quranic verses"
-            callback(0.86, stage, message)
-        raw_merged = _merge_local_parts(
-            part_docs,
-            project_id=project_id,
-            project_title=project_title,
-            profile=profile,
-            compute_title=False,
-        )
-        final_doc = _postprocess_structured_notes(raw_merged)
-        final_headings = [
-            str(s.get("title") or "").strip()
-            for s in (final_doc.get("sections") or [])
-            if isinstance(s, dict) and s.get("title")
-        ]
-        final_doc["title"] = _synthesize_title_from_headings(
-            final_headings,
-            project_id=project_id,
-            project_title=project_title,
-            profile=profile,
-        )
-        if _count_content_blocks(final_doc) == 0:
-            raise RuntimeError(
-                "Local model did not return structured note sections for this recording. Check Terminal logs for Ollama output."
-            )
+    if cloud_parallel:
+        workers = min(int(settings.cloud_chunk_concurrency), len(groups))
         print(
-            f"[Tadween Notes] Completed local multi-part merge: {len(final_doc.get('sections') or [])} sections, {_count_content_blocks(final_doc)} blocks",
+            f"[Tadween Notes] Cloud parallel chunk mode: {len(groups)} chunks across {workers} concurrent requests",
             flush=True,
         )
-        return final_doc
+        part_docs_opt: list[dict[str, Any] | None] = [None] * len(groups)
+        chunk_fracs = [0.0] * len(groups)
+        completed_parts = 0
+        progress_lock = threading.Lock()
+        last_cb_ts = 0.0
 
-    # Cloud pipeline: unify multi-part extractions with large-context editor
+        if callback:
+            stage = "بناء أقسام الملاحظات" if profile["lang"] == "ar" else "Extracting lecture sections"
+            message = (
+                f"معالجة {len(groups)} أجزاء بالتوازي عبر السحابة…"
+                if profile["lang"] == "ar"
+                else f"Processing {len(groups)} parts in parallel in the cloud…"
+            )
+            callback(0.10, stage, message)
+
+        def _emit_parallel_progress(*, force: bool = False) -> None:
+            nonlocal last_cb_ts
+            if not callback:
+                return
+            now = time.monotonic()
+            if not force and (now - last_cb_ts) < 0.8:
+                return
+            last_cb_ts = now
+            avg = sum(chunk_fracs) / max(1, len(groups))
+            pct = 0.08 + 0.78 * min(1.0, avg)
+            st = "بناء أقسام الملاحظات" if profile["lang"] == "ar" else "Extracting lecture sections"
+            msg = (
+                f"اكتمال {completed_parts} من {len(groups)} أجزاء بالتوازي…"
+                if profile["lang"] == "ar"
+                else f"Completed {completed_parts} of {len(groups)} parts in parallel…"
+            )
+            callback(pct, st, msg)
+
+        def _run_chunk(idx_1based: int, grp: list[dict[str, Any]]) -> tuple[int, dict[str, Any]]:
+            clen = max(3000.0, float(sum(len(str(s.get("text") or "")) for s in grp)))
+
+            def _on_c_stream(chars_so_far: int, _elapsed_s: float) -> None:
+                with progress_lock:
+                    chunk_fracs[idx_1based - 1] = min(0.95, chars_so_far / max(3000.0, clen * 1.1))
+                    _emit_parallel_progress(force=False)
+
+            doc_part = summarize_group(
+                grp,
+                project_id=project_id,
+                pipeline=pipeline,
+                style=style,
+                index=idx_1based,
+                total=len(groups),
+                source_language=source_language,
+                output_language=output_language,
+                previous_heading="",
+                on_stream_progress=_on_c_stream,
+            )
+            return idx_1based, doc_part
+
+        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="tadween-chunk") as pool:
+            futs = [pool.submit(_run_chunk, idx, grp) for idx, grp in enumerate(groups, start=1)]
+            for fut in as_completed(futs):
+                idx_1based, part = fut.result()
+                with progress_lock:
+                    part_docs_opt[idx_1based - 1] = part
+                    chunk_fracs[idx_1based - 1] = 1.0
+                    completed_parts += 1
+                    _emit_parallel_progress(force=True)
+                    if on_partial and _count_content_blocks(part) > 0:
+                        try:
+                            ready_docs = [d for d in part_docs_opt if isinstance(d, dict)]
+                            partial_sections = [
+                                s for d in ready_docs for s in (d.get("sections") or []) if isinstance(s, dict)
+                            ]
+                            if partial_sections:
+                                first_title = str((part_docs_opt[0] or {}).get("title") or "").strip()
+                                partial_doc = _postprocess_structured_notes(
+                                    {
+                                        "document_language": profile["lang"],
+                                        "document_direction": profile["dir"],
+                                        "lesson_label": str((part_docs_opt[0] or {}).get("lesson_label") or ""),
+                                        "title": first_title or project_title,
+                                        "sections": partial_sections,
+                                    }
+                                )
+                                on_partial(partial_doc)
+                        except Exception as exc:
+                            print(f"[Tadween Notes] Partial flush skipped after parallel part {idx_1based}/{len(groups)}: {exc}", flush=True)
+
+        part_docs = [d for d in part_docs_opt if isinstance(d, dict)]
+    else:
+        part_docs = []
+        last_heading = ""
+        for index, group in enumerate(groups, start=1):
+            if callback:
+                stage = "بناء أقسام الملاحظات" if profile["lang"] == "ar" else "Extracting lecture sections"
+                message = f"تنظيم الجزء {index} من {len(groups)}" if profile["lang"] == "ar" else f"Structuring source part {index} of {len(groups)}"
+                callback(0.08 + 0.72 * (index - 1) / max(1, len(groups)), stage, message)
+            chunk_src_len = max(3000.0, float(sum(len(str(s.get("text") or "")) for s in group)))
+            base_pct = 0.08 + 0.78 * (index - 1) / max(1, len(groups))
+            span_pct = 0.78 / max(1, len(groups))
+
+            def _on_part_stream(chars_so_far: int, elapsed_s: float, _idx: int = index, _base: float = base_pct, _span: float = span_pct, _clen: float = chunk_src_len) -> None:
+                if not callback:
+                    return
+                frac = min(0.95, chars_so_far / max(3000.0, _clen * 1.1))
+                st = "بناء أقسام الملاحظات" if profile["lang"] == "ar" else "Extracting lecture sections"
+                msg = (
+                    f"الجزء {_idx} من {len(groups)}… {chars_so_far:,} حرف ({int(elapsed_s)} ث)"
+                    if profile["lang"] == "ar"
+                    else f"Part {_idx} of {len(groups)}… {chars_so_far:,} chars ({int(elapsed_s)}s)"
+                )
+                callback(_base + _span * frac, st, msg)
+
+            part = summarize_group(
+                group,
+                project_id=project_id,
+                pipeline=pipeline,
+                style=style,
+                index=index,
+                total=len(groups),
+                source_language=source_language,
+                output_language=output_language,
+                previous_heading=last_heading,
+                on_stream_progress=_on_part_stream if pipeline == "cloud" else None,
+            )
+            part_docs.append(part)
+            secs = part.get("sections") or []
+            if secs and isinstance(secs[-1], dict) and secs[-1].get("title"):
+                last_heading = str(secs[-1]["title"]).strip()
+            if on_partial and _count_content_blocks(part) > 0:
+                try:
+                    partial_sections = [
+                        s for d in part_docs for s in (d.get("sections") or []) if isinstance(s, dict)
+                    ]
+                    if partial_sections:
+                        partial_title = (
+                            str(part_docs[0].get("title") or "").strip()
+                            if part_docs and str(part_docs[0].get("title") or "").strip()
+                            else project_title
+                        )
+                        partial_doc = _postprocess_structured_notes(
+                            {
+                                "document_language": profile["lang"],
+                                "document_direction": profile["dir"],
+                                "lesson_label": str(part_docs[0].get("lesson_label") or "") if part_docs else "",
+                                "title": partial_title,
+                                "sections": partial_sections,
+                            }
+                        )
+                        on_partial(partial_doc)
+                except Exception as exc:
+                    print(f"[Tadween Notes] Partial flush skipped after part {index}/{len(groups)}: {exc}", flush=True)
+
+    # Deterministic lossless merge for BOTH local and cloud pipelines:
+    # Concatenates every chunk's extracted sections in exact order WITHOUT a re-summarizing LLM merge pass!
     if callback:
         stage = "توحيد الوثيقة" if profile["lang"] == "ar" else "Unifying sections"
-        message = "دمج الأجزاء بنفس التسلسل الزمني دون حذف التفاصيل" if profile["lang"] == "ar" else "Merging extracted parts in exact chronological order"
-        callback(0.82, stage, message)
-
-    prompt = f"""
-You are Tadween's source-faithful document editor. Merge the chronologically extracted lecture parts below into one clean, non-redundant notes document WITHOUT changing the lecture sequence, dropping teacher details, or inventing external content.
-
-Project title hint: {project_title}
-Source language profile: {source_language_description(source_language)}.
-Output profile: {profile['name']}.
-Output instruction: {profile['instruction']}
-Document style: {guidance}
-
-Return ONLY valid JSON using these exact English JSON keys:
-{schema_prompt}
-
-{rules}
-
-EXTRACTED LECTURE PARTS (IN ORDER):
-{json.dumps(part_docs, ensure_ascii=False)}
-""".strip()
-    result, _ = _generate_structured_json(
-        pipeline=pipeline,
-        prompt=prompt,
+        message = "دمج الأجزاء دون اختصار والتحقق من الآيات القرآنية" if profile["lang"] == "ar" else "Merging parts losslessly and verifying Quranic verses"
+        callback(0.88, stage, message)
+    raw_merged = _merge_local_parts(
+        part_docs,
         project_id=project_id,
-        operation="notes_synthesis",
-        fallback_title=project_title,
+        project_title=project_title,
+        profile=profile,
+        compute_title=False,
     )
-    if result is None or _count_content_blocks(result) == 0:
-        merged_sections = [sec for doc in part_docs for sec in (doc.get("sections") or []) if isinstance(sec, dict)]
-        result = {
-            "document_language": profile["lang"],
-            "document_direction": profile["dir"],
-            "lesson_label": "",
-            "title": project_title,
-            "sections": merged_sections,
-        }
-    result.setdefault("document_language", profile["lang"])
-    result.setdefault("document_direction", profile["dir"])
-    final_doc = _postprocess_structured_notes(result)
+    final_doc = _postprocess_structured_notes(raw_merged)
+    final_headings = [
+        str(s.get("title") or "").strip()
+        for s in (final_doc.get("sections") or [])
+        if isinstance(s, dict) and s.get("title")
+    ]
+    final_doc["title"] = _synthesize_title_from_headings(
+        final_headings,
+        project_id=project_id,
+        project_title=project_title,
+        profile=profile,
+        pipeline=pipeline,
+    )
     if _count_content_blocks(final_doc) == 0:
-        raise RuntimeError("No structured notes could be generated from this transcript.")
+        raise RuntimeError(
+            "No structured note sections could be generated from this transcript. Check Terminal logs for model output."
+        )
+    print(
+        f"[Tadween Notes] Completed lossless {pipeline} multi-part merge: {len(final_doc.get('sections') or [])} sections, {_count_content_blocks(final_doc)} blocks",
+        flush=True,
+    )
     return final_doc
 
 
@@ -2274,7 +2391,6 @@ def render_cover_html(
         f'<section class="note-cover-page" data-cover-page="true"{root_attrs}>'
         f'<div class="cover-frame">'
         f'<p class="cover-basmalah" dir="rtl" lang="ar">{lbl["basmalah"]}</p>'
-        f'<p class="cover-kicker">{html.escape(lbl["kicker"])}</p>'
         f'<div class="cover-title-block">'
         f'<p class="cover-book-pill" data-cover-field="book_lesson" data-placeholder="{html.escape(lbl["ph_book"])}"{book_pill_empty}>{html.escape(book_lesson)}</p>'
         f'<h1 class="cover-topic" data-cover-field="topic" data-placeholder="{html.escape(lbl["ph_topic"])}">{html.escape(topic)}</h1>'
@@ -2286,7 +2402,6 @@ def render_cover_html(
         f'{_row("compiled_by", lbl["compiled_by"], compiled_by, lbl["ph_compiled"])}'
         f'</dl>'
         f'<div class="cover-dua-box"{dua_empty}>'
-        f'<span class="cover-dua-label">{html.escape(lbl["dua"])}</span>'
         f'<p class="cover-dua-text" data-cover-field="dua" data-placeholder="{html.escape(lbl["ph_dua"])}">{html.escape(dua)}</p>'
         f'</div>'
         f'</div>'
@@ -2326,8 +2441,6 @@ def structured_to_document(
     parts.append(f'<header class="note-hero"{root_attrs}>')
     if lesson_label:
         parts.append(f'<div class="lesson-pill">{html.escape(lesson_label)}</div>')
-    else:
-        parts.append(f'<p class="note-kicker">{html.escape(labels["kicker"])}</p>')
     parts.append(f'<h1 class="note-title-double">{html.escape(title)}</h1>')
     if subtitle:
         parts.append(f'<p class="note-subtitle">{html.escape(subtitle)}</p>')

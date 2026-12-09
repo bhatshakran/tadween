@@ -13,24 +13,81 @@ from typing import Any
 
 from ..config import settings
 from .. import db
-from . import llm_service, local_service, media, notes, openai_service
+from . import batch_service, llm_service, local_service, media, notes, openai_service, pdf_service
 
-_JOB_QUEUE: queue.Queue[str] = queue.Queue()
-_WORKER: threading.Thread | None = None
+_LOCAL_QUEUE: queue.Queue[str] = queue.Queue()
+_CLOUD_QUEUE: queue.Queue[str] = queue.Queue()
+_ENQUEUED_LOCK = threading.Lock()
+_ENQUEUED_IDS: set[str] = set()
+_LOCAL_WORKER: threading.Thread | None = None
+_CLOUD_WORKERS: list[threading.Thread] = []
 _STOP = threading.Event()
+_ASR_WARM = False
+_LAST_LOCAL_ASR_END = 0.0
+
+
+class _BatchPaused(Exception):
+    """Raised cooperatively when the user pauses a batch between safe checkpoints."""
+
+
+def _is_cloud_io_job(job: dict[str, Any] | None) -> bool:
+    """Route pure network/lightweight jobs to the parallel cloud pool; keep local GPU/CPU compute on the single local worker."""
+    if not isinstance(job, dict):
+        return False
+    kind = str(job.get("kind") or "")
+    pipeline = str(job.get("pipeline") or "cloud").lower()
+    if kind == "render_pdf":
+        # Headless Chrome is serialized internally by pdf_service._PDF_RENDER_LOCK so it never blocks local ASR
+        return True
+    if kind == "generate_notes":
+        return pipeline == "cloud"
+    if kind == "process_source":
+        if pipeline != "cloud":
+            return False
+        source = db.get_source(str(job.get("source_id") or "")) if job.get("source_id") else None
+        if source and str(source.get("kind") or "") == "image":
+            return True
+        # Hybrid mode (cloud_asr_mode="local") uses local Sirocco ASR -> must run on the single local worker
+        return not llm_service.use_local_asr_for_cloud()
+    return False
 
 
 def enqueue(job_id: str) -> None:
-    _JOB_QUEUE.put(job_id)
+    jid = str(job_id or "").strip()
+    if not jid:
+        return
+    with _ENQUEUED_LOCK:
+        if jid in _ENQUEUED_IDS:
+            return
+        _ENQUEUED_IDS.add(jid)
+    job = db.get_job(jid)
+    if _is_cloud_io_job(job):
+        _CLOUD_QUEUE.put(jid)
+    else:
+        _LOCAL_QUEUE.put(jid)
 
 
 def start_worker() -> None:
-    global _WORKER
-    if _WORKER and _WORKER.is_alive():
-        return
+    global _LOCAL_WORKER, _CLOUD_WORKERS
     _STOP.clear()
-    _WORKER = threading.Thread(target=_worker_loop, name="tadween-worker", daemon=True)
-    _WORKER.start()
+    if not (_LOCAL_WORKER and _LOCAL_WORKER.is_alive()):
+        _LOCAL_WORKER = threading.Thread(target=_local_worker_loop, name="tadween-local-worker", daemon=True)
+        _LOCAL_WORKER.start()
+
+    target_cloud = max(1, int(settings.cloud_worker_concurrency or 2))
+    alive_cloud = [t for t in _CLOUD_WORKERS if t.is_alive()]
+    while len(alive_cloud) < target_cloud:
+        idx = len(alive_cloud) + 1
+        t = threading.Thread(
+            target=_cloud_worker_loop,
+            args=(idx,),
+            name=f"tadween-cloud-worker-{idx}",
+            daemon=True,
+        )
+        t.start()
+        alive_cloud.append(t)
+    _CLOUD_WORKERS = alive_cloud
+
     for job_id in db.recover_interrupted_jobs():
         enqueue(job_id)
 
@@ -43,32 +100,79 @@ def _progress(job_id: str, progress: float, stage: str, message: str = "") -> No
     db.update_job(job_id, progress=max(0.0, min(1.0, progress)), stage=stage, message=message)
 
 
-def _worker_loop() -> None:
+def _execute_job_safely(job_id: str) -> None:
+    try:
+        _run(job_id)
+    except _BatchPaused:
+        print(f"[Tadween Job PAUSED] id={job_id} — checkpoint preserved for resume", flush=True)
+        db.update_job(
+            job_id,
+            status="queued",
+            stage="متوقف مؤقتًا",
+            message="تم حفظ التقدم — جاهز للاستئناف",
+            error="",
+        )
+    except Exception as exc:  # pragma: no cover - exercised through integration tests
+        tb = traceback.format_exc(limit=4)
+        print(f"[Tadween Job FAILED] id={job_id}: {exc}\n{tb}", flush=True)
+        db.update_job(
+            job_id,
+            status="failed",
+            stage="فشلت المعالجة",
+            error=str(exc),
+            message=tb,
+            progress=1.0,
+        )
+    finally:
+        with _ENQUEUED_LOCK:
+            _ENQUEUED_IDS.discard(job_id)
+
+
+def _local_worker_loop() -> None:
+    global _ASR_WARM
     while not _STOP.is_set():
         try:
-            job_id = _JOB_QUEUE.get(timeout=0.5)
+            job_id = _LOCAL_QUEUE.get(timeout=0.5)
+        except queue.Empty:
+            # Auto-unload warm ASR weights once the local queue is completely idle so RAM/GPU stay cool
+            if _ASR_WARM and settings.local_unload_asr:
+                try:
+                    local_service.unload_asr_models()
+                except Exception:
+                    pass
+                _ASR_WARM = False
+            continue
+        try:
+            _execute_job_safely(job_id)
+        finally:
+            _LOCAL_QUEUE.task_done()
+
+
+def _cloud_worker_loop(_worker_idx: int) -> None:
+    while not _STOP.is_set():
+        try:
+            job_id = _CLOUD_QUEUE.get(timeout=0.5)
         except queue.Empty:
             continue
         try:
-            _run(job_id)
-        except Exception as exc:  # pragma: no cover - exercised through integration tests
-            tb = traceback.format_exc(limit=4)
-            print(f"[Tadween Job FAILED] id={job_id}: {exc}\n{tb}", flush=True)
-            db.update_job(
-                job_id,
-                status="failed",
-                stage="فشلت المعالجة",
-                error=str(exc),
-                message=tb,
-                progress=1.0,
-            )
+            _execute_job_safely(job_id)
         finally:
-            _JOB_QUEUE.task_done()
+            _CLOUD_QUEUE.task_done()
 
 
 def _run(job_id: str) -> None:
     job = db.get_job(job_id)
     if not job or job["status"] not in {"queued", "running"}:
+        return
+    project_id = str(job.get("project_id") or "")
+    if project_id and batch_service.is_project_batch_paused(project_id):
+        db.update_job(
+            job_id,
+            status="queued",
+            stage="متوقف مؤقتًا",
+            message="الدفعة متوقفة مؤقتًا",
+            error="",
+        )
         return
     db.update_job(job_id, status="running", stage="بدء المعالجة", progress=0.01, error="")
     kind = str(job["kind"])
@@ -78,6 +182,8 @@ def _run(job_id: str) -> None:
         _proofread_transcript(job)
     elif kind == "generate_notes":
         _generate_notes(job)
+    elif kind == "render_pdf":
+        _render_project_pdf_job(job)
     else:
         raise RuntimeError(f"نوع المهمة غير مدعوم: {kind}")
     db.update_job(job_id, status="completed", progress=1.0, stage="اكتملت المعالجة", message="جاهز")
@@ -102,8 +208,39 @@ def _process_source(job: dict[str, Any]) -> None:
     else:
         raise RuntimeError(f"نوع المصدر غير مدعوم: {source['kind']}")
 
+    batch_ctx = batch_service.find_batch_item(project_id)
     notes_job = db.create_job(project_id, None, "generate_notes", pipeline, {"trigger": "source_processed"})
-    enqueue(str(notes_job["id"]))
+
+    if batch_ctx is not None and batch_service.is_project_batch_paused(project_id):
+        db.update_job(
+            str(notes_job["id"]),
+            status="queued",
+            stage="متوقف مؤقتًا",
+            message="اكتمل التفريغ — بانتظار الاستئناف لصياغة الملاحظات",
+            error="",
+        )
+        return
+
+    if batch_ctx is not None and pipeline == "local":
+        # Local-only pipeline: finish Ollama notes inline after ASR unloaded so ASR & Ollama never fight for RAM/thermals
+        db.update_job(str(notes_job["id"]), status="running", stage="صياغة الملاحظات", progress=0.05, error="")
+        try:
+            _generate_notes(notes_job)
+            db.update_job(str(notes_job["id"]), status="completed", progress=1.0, stage="اكتملت المعالجة", message="جاهز")
+        except Exception as exc:
+            db.update_job(
+                str(notes_job["id"]),
+                status="failed",
+                stage="فشلت المعالجة",
+                error=str(exc),
+                message=str(exc),
+                progress=1.0,
+            )
+            raise
+    else:
+        # Cloud / Hybrid pipeline: hand off immediately to the parallel Cloud I/O worker pool so Lecture 1's Gemini
+        # notes + PDF run concurrently while the Local worker cools briefly and starts Lecture 2's ASR!
+        enqueue(str(notes_job["id"]))
 
 
 def _source_signature(source_path: Path, pipeline: str) -> dict[str, Any]:
@@ -181,12 +318,34 @@ def _save_media_checkpoint(
     os.replace(tmp_path, cp_path)
 
 
+def _thermal_cooldown_before_asr(job_id: str, project_id: str) -> None:
+    """Give a fanless MacBook Air a brief thermal breather between consecutive local ASR lectures while Cloud workers stay busy."""
+    cooldown = float(settings.asr_cooldown_seconds or 0.0)
+    if cooldown <= 0.0 or _LAST_LOCAL_ASR_END <= 0.0:
+        return
+    remaining = cooldown - (time.monotonic() - _LAST_LOCAL_ASR_END)
+    if remaining <= 0.5:
+        return
+    deadline = time.monotonic() + remaining
+    while not _STOP.is_set():
+        if batch_service.is_project_batch_paused(project_id):
+            raise _BatchPaused()
+        left = deadline - time.monotonic()
+        if left <= 0:
+            break
+        _progress(job_id, 0.02, "تبريد مؤقت للجهاز", f"استراحة حرارية ({int(left) + 1} ث) قبل بدء التفريغ")
+        time.sleep(min(0.5, left))
+
+
 def _process_media(job_id: str, project: dict[str, Any], source: dict[str, Any], pipeline: str) -> None:
+    global _ASR_WARM, _LAST_LOCAL_ASR_END
     project_id = str(project["id"])
     source_id = str(source["id"])
     source_path = Path(source["stored_path"])
     work_dir = settings.data_dir / "chunks" / source_id
     use_local_asr = pipeline == "local" or llm_service.use_local_asr_for_cloud()
+    if use_local_asr:
+        _thermal_cooldown_before_asr(job_id, project_id)
     asr_tag = "local-asr" if use_local_asr else "openai-asr"
     signature = _source_signature(source_path, f"{pipeline}:{asr_tag}")
 
@@ -241,6 +400,8 @@ def _process_media(job_id: str, project: dict[str, Any], source: dict[str, Any],
         for index, chunk in enumerate(chunks):
             if index < completed_chunks:
                 continue
+            if batch_service.is_project_batch_paused(project_id):
+                raise _BatchPaused()
 
             start, end = media.chunk_bounds(index, duration, total)
             progress = 0.12 + 0.76 * index / max(1, total)
@@ -322,9 +483,21 @@ def _process_media(job_id: str, project: dict[str, Any], source: dict[str, Any],
             )
             print(f"[Tadween] Checkpointed chunk {index + 1}/{total} ({len(segments)} segments saved)", flush=True)
     finally:
-        # Release local ASR weights ONCE after all chunks finish (or on error/interrupt)
-        if use_local_asr and settings.local_unload_asr:
-            local_service.unload_asr_models()
+        if use_local_asr:
+            _LAST_LOCAL_ASR_END = time.monotonic()
+            # Keep ASR weights warm while another local lecture is already queued in Hybrid mode (avoids wasteful
+            # cold reloads & heat spikes); unload immediately for Local-only Ollama mode, pause, or idle queue.
+            keep_warm = (
+                pipeline == "cloud"
+                and not _LOCAL_QUEUE.empty()
+                and not batch_service.is_project_batch_paused(project_id)
+                and not _STOP.is_set()
+            )
+            if keep_warm:
+                _ASR_WARM = True
+            elif settings.local_unload_asr:
+                local_service.unload_asr_models()
+                _ASR_WARM = False
 
     if not segments:
         raise RuntimeError("لم يُرجع محرك التفريغ أي كلام قابل للقراءة.")
@@ -430,7 +603,73 @@ def _generate_notes(job: dict[str, Any]) -> None:
         cover=saved_cover,
     )
     db.upsert_document(project_id, title, html_value, plain, outline, generated_by, create_version=True)
-    _progress(job_id, 0.97, "الملاحظات جاهزة", "تم حفظ المستند القابل للتحرير")
+    _maybe_export_batch_pdf(
+        job_id=job_id,
+        project_id=project_id,
+        title=title,
+        html_value=html_value,
+        output_language=out_lang,
+        source_language=src_lang,
+    )
+    _progress(job_id, 0.98, "الملاحظات جاهزة", "تم حفظ المستند القابل للتحرير")
+
+
+def _maybe_export_batch_pdf(
+    *,
+    job_id: str,
+    project_id: str,
+    title: str,
+    html_value: str,
+    output_language: str,
+    source_language: str,
+    force: bool = False,
+) -> Path | None:
+    batch_ctx = batch_service.find_batch_item(project_id)
+    if batch_ctx is None:
+        return None
+    batch, _item = batch_ctx
+    if not force and not batch.get("auto_pdf", True):
+        return None
+    target_pdf = batch_service.target_pdf_path_for_project(project_id, fallback_title=title)
+    if target_pdf is None:
+        return None
+    _progress(job_id, 0.94, "توليد ملف PDF", f"حفظ {target_pdf.name}")
+    try:
+        pdf_service.render_document_pdf(
+            html_value,
+            title=title,
+            output_path=target_pdf,
+            output_language=output_language,
+            source_language=source_language,
+        )
+        batch_service.set_item_pdf(project_id, str(target_pdf), pdf_error="")
+        return target_pdf
+    except Exception as exc:
+        print(f"[Tadween PDF Warning] project={project_id}: {exc}", flush=True)
+        batch_service.set_item_pdf(project_id, "", pdf_error=str(exc))
+        if force:
+            raise
+        return None
+
+
+def _render_project_pdf_job(job: dict[str, Any]) -> None:
+    job_id = str(job["id"])
+    project_id = str(job["project_id"])
+    project = db.get_project(project_id)
+    if not project:
+        raise RuntimeError("لم يُعثر على المشروع.")
+    doc = db.get_document(project_id)
+    if not doc or not str(doc.get("html") or "").strip():
+        raise RuntimeError("لا توجد ملاحظات جاهزة لتصديرها إلى PDF بعد.")
+    _maybe_export_batch_pdf(
+        job_id=job_id,
+        project_id=project_id,
+        title=str(doc.get("title") or project.get("title") or "notes"),
+        html_value=str(doc.get("html") or ""),
+        output_language=str(project.get("output_language") or "ar"),
+        source_language=str(project.get("source_language") or "ar"),
+        force=True,
+    )
 
 
 def _proofread_transcript(job: dict[str, Any]) -> None:

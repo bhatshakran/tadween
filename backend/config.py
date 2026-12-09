@@ -43,9 +43,14 @@ class Settings:
     cloud_vision_model: str = _env("TADWEEN_CLOUD_VISION_MODEL", "gemini/gemini-3.8-flash")
     cloud_notes_model: str = _env("TADWEEN_CLOUD_NOTES_MODEL", "gemini/gemini-3.8-flash")
     cloud_edit_model: str = _env("TADWEEN_CLOUD_EDIT_MODEL", "gemini/gemini-3.8-flash")
-    cloud_max_tokens: int = int(_env("TADWEEN_CLOUD_MAX_TOKENS", "16384") or "16384")
+    cloud_max_tokens: int = int(_env("TADWEEN_CLOUD_MAX_TOKENS", "65536") or "65536")
     cloud_reasoning_effort: str = _env("TADWEEN_CLOUD_REASONING_EFFORT", "low").lower()
     cloud_stream: bool = _env("TADWEEN_CLOUD_STREAM", "1").lower() not in {"0", "false", "no"}
+    # Parallel cloud I/O workers (0% local GPU/CPU heat; local ASR stays strictly 1 worker)
+    cloud_worker_concurrency: int = max(1, int(_env("TADWEEN_CLOUD_WORKERS", "2") or "2"))
+    cloud_chunk_concurrency: int = max(1, int(_env("TADWEEN_CLOUD_CHUNK_CONCURRENCY", "3") or "3"))
+    # Thermal breather (seconds) between consecutive local ASR lectures on fanless Macs
+    asr_cooldown_seconds: float = max(0.0, float(_env("TADWEEN_ASR_COOLDOWN_SECONDS", "8") or "8"))
 
     local_whisper_model: str = _env("TADWEEN_LOCAL_WHISPER_MODEL", "AI71ai/Sirocco-ASR-v1")
     local_whisper_device: str = _env("TADWEEN_LOCAL_WHISPER_DEVICE", "auto")
@@ -65,9 +70,16 @@ class Settings:
     local_quran_verify: bool = _env("TADWEEN_LOCAL_QURAN_VERIFY", "1").lower() not in {"0", "false", "no"}
 
     ffmpeg_path: str = _env("FFMPEG_PATH")
+    chrome_path: str = _env("TADWEEN_CHROME_PATH")
+    auto_export_pdf: bool = _env("TADWEEN_AUTO_EXPORT_PDF", "1").lower() not in {"0", "false", "no"}
+    # Text-to-Speech (Arabic MSA & English study audio — edge-tts default = 0% local heat)
+    tts_engine: str = _env("TADWEEN_TTS_ENGINE", "edge").lower()
+    tts_voice_ar: str = _env("TADWEEN_TTS_VOICE_AR", "ar-SA-HamedNeural")
+    tts_voice_en: str = _env("TADWEEN_TTS_VOICE_EN", "en-US-AndrewNeural")
+    tts_rate: str = _env("TADWEEN_TTS_RATE", "+0%")
     segment_seconds: int = int(_env("TADWEEN_SEGMENT_SECONDS", "600") or "600")
-    # 120,000 chars fits a full 60-90 min Arabic lecture in ONE single cloud pass on 1M-ctx models
-    notes_chunk_chars: int = int(_env("TADWEEN_NOTES_CHUNK_CHARS", "120000") or "120000")
+    # 7,000 chars (~10-12 min of dense Arabic lecture per pass) prevents LLM self-compression; parts merge deterministically without re-summarizing
+    notes_chunk_chars: int = int(_env("TADWEEN_NOTES_CHUNK_CHARS", "7000") or "7000")
     local_notes_chunk_chars: int = int(_env("TADWEEN_LOCAL_NOTES_CHUNK_CHARS", "4800") or "4800")
     retain_intermediate_audio: bool = _env("TADWEEN_RETAIN_INTERMEDIATE_AUDIO", "0").lower() in {"1", "true", "yes"}
 
@@ -93,7 +105,9 @@ class Settings:
             self.data_dir / "uploads",
             self.data_dir / "chunks",
             self.data_dir / "exports",
+            self.data_dir / "batches",
             self.data_dir / "cache",
+            self.data_dir / "cache" / "tts",
         ):
             path.mkdir(parents=True, exist_ok=True)
         self.database_path.parent.mkdir(parents=True, exist_ok=True)
