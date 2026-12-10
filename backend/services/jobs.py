@@ -13,7 +13,7 @@ from typing import Any
 
 from ..config import settings
 from .. import db
-from . import batch_service, llm_service, local_service, media, notes, openai_service, pdf_service
+from . import batch_service, llm_service, local_service, media, notes, openai_service, pdf_service, tts_service
 
 _LOCAL_QUEUE: queue.Queue[str] = queue.Queue()
 _CLOUD_QUEUE: queue.Queue[str] = queue.Queue()
@@ -345,6 +345,7 @@ def _process_media(job_id: str, project: dict[str, Any], source: dict[str, Any],
     work_dir = settings.data_dir / "chunks" / source_id
     use_local_asr = pipeline == "local" or llm_service.use_local_asr_for_cloud()
     if use_local_asr:
+        tts_service.unload_silma_model()
         _thermal_cooldown_before_asr(job_id, project_id)
     asr_tag = "local-asr" if use_local_asr else "openai-asr"
     signature = _source_signature(source_path, f"{pipeline}:{asr_tag}")

@@ -116,6 +116,7 @@
                   <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                   <input id="projectSearch" type="search" placeholder="ابحث عن مشروع" data-i18n-placeholder="findProject" />
                 </label>
+                <button class="ghost-btn folder-create-btn" id="newFolderButton">＋ <span data-i18n="newFolderBtn">مجلد جديد</span></button>
                 <button class="ghost-btn batch-trigger-btn" id="batchUploadButton" data-i18n="batchUploadBtn">رفع دفعة</button>
                 <button class="ghost-btn" id="newProjectButtonSecondary" data-i18n="newProject">مشروع جديد</button>
               </div>
@@ -591,6 +592,41 @@
 
         <button class="primary-cta modal-submit" id="batchSubmitButton" type="submit">
           <span data-i18n="batchStartSubmit">ابدأ رفع ومعالجة الدفعة</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <div id="folderModalBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+    <section class="project-modal folder-modal" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+      <button class="modal-close" id="closeFolderModal" data-i18n-aria="close" aria-label="إغلاق">×</button>
+      <div class="modal-intro">
+        <p class="eyebrow" id="folderModalEyebrow" data-i18n="newFolderEyebrow">مجلد / سلسلة</p>
+        <h2 id="folderModalTitle" data-i18n="newFolderHeading">أنشئ مجلدًا لسلسلة دروس.</h2>
+        <p id="folderModalCopy" data-i18n="newFolderCopy">اختر اسم المجلد ثم اسحب المشاريع وأفلتها داخله، أو حدّد المشاريع الموجودة لإضافتها فورًا.</p>
+      </div>
+      <form id="folderForm">
+        <label class="field-label" id="folderNameField">
+          <span data-i18n="folderNameLabel">اسم المجلد / السلسلة</span>
+          <input id="folderNameInput" data-i18n-placeholder="folderNamePh" placeholder="مثال: شرح الأرجوزة المئية" />
+        </label>
+
+        <div id="folderPickerWrap" class="folder-picker-wrap">
+          <div class="folder-picker-head">
+            <span id="folderPickerLabel" data-i18n="folderPickProjectsLabel">أضف مشاريع موجودة (اختياري)</span>
+            <button type="button" class="ghost-btn ghost-btn-sm" id="folderSelectAllBtn" data-i18n="folderSelectAll">تحديد الكل</button>
+          </div>
+          <label class="search-field folder-picker-search">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input id="folderProjectSearch" type="search" data-i18n-placeholder="findProject" placeholder="ابحث عن مشروع" />
+          </label>
+          <div id="folderProjectsList" class="folder-projects-list"></div>
+          <p id="folderProjectsEmpty" class="folder-picker-empty is-hidden" data-i18n="folderNoStandaloneProjects">لا توجد مشاريع مستقلة متاحة حاليًا — يمكنك إنشاء المجلد فارغًا ثم سحب المشاريع إليه لاحقًا.</p>
+        </div>
+
+        <button class="primary-cta modal-submit" id="folderSubmitButton" type="submit">
+          <span id="folderSubmitLabel" data-i18n="createFolderSubmit">إنشاء المجلد</span>
           <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
       </form>

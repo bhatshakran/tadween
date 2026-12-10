@@ -2754,8 +2754,9 @@ html[dir="rtl"] .batch-folder-back svg {
   bottom: 16px;
   transform: translateX(-50%);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   width: min(740px, calc(100% - 28px));
   padding: 9px 12px;
   border: 1px solid var(--line-strong);
@@ -2807,8 +2808,8 @@ html[dir="rtl"] .batch-folder-back svg {
   color: var(--rose);
 }
 .tts-player-info {
-  min-width: 0;
-  flex: 1 1 auto;
+  min-width: 110px;
+  flex: 1 1 140px;
 }
 .tts-player-info strong {
   display: block;
@@ -2882,6 +2883,242 @@ html[dir="rtl"] .batch-folder-back svg {
   .tts-voice-select {
     max-width: 130px;
   }
+}
+
+/* ==========================================================================
+   Manual Folders, Drag-and-Drop Project Cards & In-Folder Reordering
+   ========================================================================== */
+.folder-create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
+  color: var(--blue);
+}
+.folder-create-btn:hover {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 12%, var(--panel-2));
+  color: var(--ink);
+}
+
+.project-card[draggable="true"] {
+  cursor: grab;
+}
+.project-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+.project-card.is-dragging {
+  opacity: .42;
+  transform: scale(.98);
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+/* Folder drop-zone visual feedback when dragging a project over it */
+.project-card.folder-card.is-drop-target {
+  border: 2px dashed var(--accent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, var(--panel-2)), color-mix(in srgb, var(--accent) 8%, var(--panel))) !important;
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 20px 55px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.folder-drop-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: none;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.project-card.folder-card.is-drop-target .folder-drop-hint {
+  display: grid;
+}
+.folder-drop-hint span {
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 760;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+}
+
+/* Drag-to-reorder highlight inside an open folder */
+.project-card.is-reorder-target {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 45%, transparent), 0 14px 36px rgba(0, 0, 0, .24);
+  transform: translateY(-2px);
+}
+
+.card-action-btn {
+  position: relative;
+  z-index: 6;
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--faint);
+  font-size: .8rem;
+  cursor: pointer;
+  opacity: .75;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+.project-card:hover .card-action-btn,
+.card-action-btn:focus-visible {
+  opacity: 1;
+  border-color: var(--line);
+  background: var(--panel-3);
+  color: var(--muted);
+}
+.card-action-btn:hover {
+  border-color: color-mix(in srgb, var(--blue) 52%, transparent) !important;
+  background: color-mix(in srgb, var(--blue) 14%, var(--panel-3)) !important;
+  color: var(--blue) !important;
+  opacity: 1;
+}
+
+.folder-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.folder-rename-btn {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: .74rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.folder-rename-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.folder-reorder-hint {
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: .67rem;
+}
+
+/* New Folder / Add Existing Projects Modal */
+.folder-modal {
+  width: min(560px, 100%);
+}
+.folder-picker-wrap {
+  margin-top: 18px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.folder-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.folder-picker-search {
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  margin-bottom: 10px;
+}
+.folder-projects-list {
+  display: grid;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+.folder-pick-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease;
+}
+.folder-pick-row:hover {
+  border-color: var(--line-strong);
+}
+.folder-pick-row:has(input:checked) {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel-2));
+}
+.folder-pick-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.folder-pick-meta {
+  min-width: 0;
+}
+.folder-pick-meta strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .78rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.folder-pick-meta small {
+  display: block;
+  margin-top: 2px;
+  font-size: .64rem;
+  color: var(--muted);
+}
+.folder-picker-empty {
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.55;
+  text-align: center;
+}
+.empty-folder-box {
+  grid-column: 1 / -1;
+  display: grid;
+  min-height: 220px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+}
+.empty-folder-box h4 {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+.empty-folder-box p {
+  margin: 0 0 8px;
+  font-size: .78rem;
 }
 
 /* ==========================================================================

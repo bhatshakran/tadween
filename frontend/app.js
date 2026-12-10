@@ -356,6 +356,39 @@ const I18N = {
     exportMp3Preparing: "جارٍ تجهيز الملف الصوتي (MP3) للملاحظات…",
     batchAudioZipBtn: "ملفات الصوت (ZIP)",
     batchAudioZipPreparing: "جارٍ تجهيز سلسلة الملفات الصوتية (MP3 ZIP)…",
+    newFolderBtn: "مجلد جديد",
+    newFolderEyebrow: "مجلد / سلسلة",
+    newFolderHeading: "أنشئ مجلدًا لسلسلة دروس.",
+    newFolderCopy: "اختر اسم المجلد ثم اسحب المشاريع وأفلتها داخله، أو حدّد المشاريع الموجودة لإضافتها فورًا.",
+    addProjectsModalHeading: "أضف مشاريع إلى المجلد.",
+    addProjectsModalCopy: "اختر المشاريع المستقلة التي تريد نقلها إلى هذا المجلد (تبقى ملاحظاتها وتفريغها كما هي).",
+    folderNameLabel: "اسم المجلد / السلسلة",
+    folderNamePh: "مثال: شرح الأرجوزة المئية",
+    folderPickProjectsLabel: "أضف مشاريع موجودة (اختياري)",
+    folderPickProjectsRequired: "اختر المشاريع المراد إضافتها",
+    folderSelectAll: "تحديد الكل",
+    folderClearSelection: "إلغاء التحديد",
+    folderNoStandaloneProjects: "لا توجد مشاريع مستقلة متاحة حاليًا — يمكنك إنشاء المجلد فارغًا ثم سحب المشاريع إليه لاحقًا.",
+    createFolderSubmit: "إنشاء المجلد",
+    addSelectedToFolderSubmit: (n) => (n > 0 ? `إضافة (${n}) إلى المجلد` : "إضافة إلى المجلد"),
+    folderStatusEmpty: "مجلد فارغ",
+    folderDragHereHint: "اسحب المشاريع وأفلتها هنا لإضافتها إلى هذه السلسلة.",
+    folderDropToAdd: "أفلت هنا للإضافة إلى المجلد",
+    folderAddProjectsBtn: "إضافة مشاريع",
+    folderRenameTitle: "إعادة تسمية المجلد",
+    folderRenamePrompt: "أدخل الاسم الجديد للمجلد:",
+    folderRenamedToast: "تم تحديث اسم المجلد.",
+    folderCreatedToast: (name) => `تم إنشاء مجلد «${name}» — اسحب المشاريع وأفلتها داخله.`,
+    folderProjectAddedToast: (proj, folder) => `تمت إضافة «${proj}» إلى مجلد «${folder}».`,
+    folderProjectsAddedToast: (n, folder) => `تمت إضافة ${n} مشاريع إلى مجلد «${folder}».`,
+    folderDetachTitle: "إخراج من المجلد (دون حذف)",
+    folderDetachedToast: (title) => `تم إخراج «${title}» إلى المكتبة الرئيسية.`,
+    folderReorderedToast: "تم تحديث ترتيب الدروس في المجلد.",
+    folderReorderHint: "يمكنك سحب أي درس وإفلاته فوق درس آخر لإعادة الترتيب.",
+    folderEmptyTitle: "هذا المجلد فارغ حاليًا.",
+    folderEmptyCopy: "أضف مشاريعك الموجودة هنا، أو عد إلى المكتبة واسحب بطاقات المشاريع وأفلتها فوق هذا المجلد.",
+    folderSelectAtLeastOne: "اختر مشروعًا واحدًا على الأقل لإضافته.",
+    folderEnterNameFirst: "اكتب اسم المجلد أولًا.",
     deleteCardAria: "حذف",
     languageSwitched: "تم التبديل إلى العربية.",
   },
@@ -716,6 +749,39 @@ const I18N = {
     exportMp3Preparing: "Preparing MP3 audio study guide…",
     batchAudioZipBtn: "Audio Series (ZIP)",
     batchAudioZipPreparing: "Preparing batch MP3 audio archive…",
+    newFolderBtn: "New folder",
+    newFolderEyebrow: "FOLDER / SERIES",
+    newFolderHeading: "Create a lecture series folder.",
+    newFolderCopy: "Name the folder then drag & drop projects onto it, or select existing projects to group right away.",
+    addProjectsModalHeading: "Add projects to folder.",
+    addProjectsModalCopy: "Choose existing standalone projects to move into this folder (their notes and transcripts stay intact).",
+    folderNameLabel: "Folder / Series name",
+    folderNamePh: "e.g., Sharh al-Urjuzah al-Mi'iyyah",
+    folderPickProjectsLabel: "Include existing projects (optional)",
+    folderPickProjectsRequired: "Choose projects to add",
+    folderSelectAll: "Select all",
+    folderClearSelection: "Clear selection",
+    folderNoStandaloneProjects: "No standalone projects available right now — you can create an empty folder and drag projects into it anytime.",
+    createFolderSubmit: "Create folder",
+    addSelectedToFolderSubmit: (n) => (n > 0 ? `Add (${n}) to folder` : "Add to folder"),
+    folderStatusEmpty: "Empty folder",
+    folderDragHereHint: "Drag & drop project cards here to group them into this series.",
+    folderDropToAdd: "Drop to add to folder",
+    folderAddProjectsBtn: "Add projects",
+    folderRenameTitle: "Rename folder",
+    folderRenamePrompt: "Enter the new folder name:",
+    folderRenamedToast: "Folder renamed.",
+    folderCreatedToast: (name) => `Created folder "${name}" — drag & drop projects onto it.`,
+    folderProjectAddedToast: (proj, folder) => `Moved "${proj}" into "${folder}".`,
+    folderProjectsAddedToast: (n, folder) => `Added ${n} ${n === 1 ? "project" : "projects"} to "${folder}".`,
+    folderDetachTitle: "Remove from folder (keep project)",
+    folderDetachedToast: (title) => `Moved "${title}" back to the main library.`,
+    folderReorderedToast: "Updated lesson order.",
+    folderReorderHint: "Drag and drop cards onto each other to reorder the series.",
+    folderEmptyTitle: "This folder is empty.",
+    folderEmptyCopy: "Add existing projects below, or go back to the library and drag project cards onto this folder.",
+    folderSelectAtLeastOne: "Select at least one project to add.",
+    folderEnterNameFirst: "Enter a folder name first.",
     deleteCardAria: "Delete",
     languageSwitched: "Switched to English.",
   },
@@ -850,6 +916,11 @@ const state = {
   ttsBlobCache: new Map(),
   ttsRunToken: 0,
   ttsSingleMode: false,
+  folderModalMode: "create",
+  folderModalTargetId: null,
+  folderSelectedIds: new Set(),
+  draggingProjectId: null,
+  draggingReorderId: null,
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -1073,6 +1144,19 @@ const els = {
   batchUploadPct: $("#batchUploadPct"),
   batchUploadBar: $("#batchUploadBar"),
   batchSubmitButton: $("#batchSubmitButton"),
+  folderModalBackdrop: $("#folderModalBackdrop"),
+  folderForm: $("#folderForm"),
+  folderModalTitle: $("#folderModalTitle"),
+  folderModalCopy: $("#folderModalCopy"),
+  folderNameField: $("#folderNameField"),
+  folderNameInput: $("#folderNameInput"),
+  folderPickerLabel: $("#folderPickerLabel"),
+  folderSelectAllBtn: $("#folderSelectAllBtn"),
+  folderProjectSearch: $("#folderProjectSearch"),
+  folderProjectsList: $("#folderProjectsList"),
+  folderProjectsEmpty: $("#folderProjectsEmpty"),
+  folderSubmitButton: $("#folderSubmitButton"),
+  folderSubmitLabel: $("#folderSubmitLabel"),
 };
 
 function hintsForSourceLanguage(value) {
@@ -1342,9 +1426,11 @@ function renderProjects() {
     const items = Array.isArray(batch.items) ? batch.items : [];
     const totalCount = Number(batch.total_count || items.length);
     const activeItem = items.find((it) => it.status === "running");
-    const subCopy = activeItem
-      ? `${t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0))} · ${activeItem.lesson_title}`
-      : t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0));
+    const subCopy = totalCount === 0
+      ? t("folderDragHereHint")
+      : (activeItem
+          ? `${t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0))} · ${activeItem.lesson_title}`
+          : t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0)));
     const pauseOrResumeBtn = batch.status === "paused"
       ? `<button type="button" class="card-quick-btn is-resume" data-folder-resume="${escapeHtml(batch.id)}">▶ ${escapeHtml(t("batchResumeBtn"))}</button>`
       : (batch.status === "running"
@@ -1357,15 +1443,17 @@ function renderProjects() {
       ? "is-paused-card"
       : (batch.status === "running" ? "is-running-card" : (batch.status === "failed" ? "is-failed-card" : ""));
 
+    const statusMeta = totalCount === 0 ? badge.label : `${badge.label} · ${pct}%`;
     return `
-      <article class="project-card folder-card ${statusClass}" data-open-batch="${escapeHtml(batch.id)}" tabindex="0" dir="auto">
+      <article class="project-card folder-card ${statusClass}" data-open-batch="${escapeHtml(batch.id)}" data-batch-name="${escapeHtml(batch.name)}" tabindex="0" dir="auto">
+        <div class="folder-drop-hint"><span>${escapeHtml(t("folderDropToAdd"))}</span></div>
         <div class="project-card-top">
           <div class="folder-tag-wrap">
             <span class="folder-glyph">${FOLDER_SVG}</span>
             <span class="folder-count-tag">${escapeHtml(t("batchFolderLessonsCount", totalCount))}</span>
           </div>
           <div class="project-card-top-right">
-            <span class="project-status"><i></i>${escapeHtml(badge.label)} · ${pct}%</span>
+            <span class="project-status"><i></i>${escapeHtml(statusMeta)}</span>
             <button type="button" class="card-delete-btn" data-del-batch="${escapeHtml(batch.id)}" title="${escapeHtml(t("batchDeleteFolder"))}" aria-label="${escapeHtml(t("batchDeleteFolder"))}">${TRASH_SVG}</button>
           </div>
         </div>
@@ -1396,7 +1484,7 @@ function renderProjects() {
     const styleLabel = t(STYLE_KEYS[project.notes_style] || project.notes_style);
     const outLangLabel = t(OUTPUT_LANG_KEYS[project.output_language] || "outAr");
     return `
-      <article class="project-card" data-project-id="${project.id}" tabindex="0" dir="auto">
+      <article class="project-card" draggable="true" data-project-id="${project.id}" data-project-title="${escapeHtml(project.title)}" tabindex="0" dir="auto">
         <div class="project-card-top">
           <span class="pipeline-tag ${project.pipeline === "local" ? "local" : ""}">${project.pipeline === "local" ? t("local") : t("precision")}</span>
           <div class="project-card-top-right">
@@ -1416,8 +1504,10 @@ function renderProjects() {
   els.projectsGrid.innerHTML = folderCardsHtml + standaloneCardsHtml;
 
   $$("[data-open-batch]", els.projectsGrid).forEach((card) => {
+    const batchId = card.dataset.openBatch;
+    const batchName = card.dataset.batchName || "";
     const openFolder = () => {
-      state.activeBatchId = card.dataset.openBatch;
+      state.activeBatchId = batchId;
       renderProjects();
     };
     card.addEventListener("click", openFolder);
@@ -1426,6 +1516,29 @@ function renderProjects() {
         event.preventDefault();
         openFolder();
       }
+    });
+    card.addEventListener("dragover", (event) => {
+      if (!state.draggingProjectId && !event.dataTransfer?.types?.includes("text/plain")) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+      card.classList.add("is-drop-target");
+    });
+    card.addEventListener("dragleave", (event) => {
+      if (!event.relatedTarget || !card.contains(event.relatedTarget)) {
+        card.classList.remove("is-drop-target");
+      }
+    });
+    card.addEventListener("drop", async (event) => {
+      event.preventDefault();
+      card.classList.remove("is-drop-target");
+      const pid = state.draggingProjectId || event.dataTransfer?.getData("text/plain") || "";
+      if (!pid) return;
+      const proj = state.projects.find((p) => p.id === pid);
+      state.draggingProjectId = null;
+      await attachProjectsToFolder(batchId, [pid], {
+        projectTitle: proj?.title || "",
+        folderName: batchName,
+      });
     });
   });
 
@@ -1458,13 +1571,27 @@ function renderProjects() {
   });
 
   $$("[data-project-id]", els.projectsGrid).forEach((card) => {
-    const open = () => openProject(card.dataset.projectId);
+    const pid = card.dataset.projectId;
+    const open = () => openProject(pid);
     card.addEventListener("click", open);
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         open();
       }
+    });
+    card.addEventListener("dragstart", (event) => {
+      state.draggingProjectId = pid;
+      card.classList.add("is-dragging");
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", pid);
+      }
+    });
+    card.addEventListener("dragend", () => {
+      state.draggingProjectId = null;
+      card.classList.remove("is-dragging");
+      $$(".is-drop-target", els.projectsGrid).forEach((el) => el.classList.remove("is-drop-target"));
     });
   });
 
@@ -1495,17 +1622,21 @@ function renderOpenBatchFolder(batch, query = "") {
           <div class="batch-folder-title-col" dir="auto">
             <div class="batch-card-badges">
               <span class="pipeline-tag ${batch.pipeline === "local" ? "local" : ""}">${batch.pipeline === "local" ? t("local") : t("precision")}</span>
-              <span class="batch-item-badge ${badge.cls}">${escapeHtml(badge.label)} · ${pct}%</span>
+              <span class="batch-item-badge ${badge.cls}">${escapeHtml(badge.label)}${totalCount > 0 ? ` · ${pct}%` : ""}</span>
             </div>
-            <h3>${escapeHtml(batch.name)}</h3>
+            <div class="folder-title-row">
+              <h3>${escapeHtml(batch.name)}</h3>
+              <button type="button" class="folder-rename-btn" id="openBatchRenameBtn" title="${escapeHtml(t("folderRenameTitle"))}" aria-label="${escapeHtml(t("folderRenameTitle"))}">✎</button>
+            </div>
             <div class="batch-card-meta">
               <span>${escapeHtml(t("batchItemsSummary", Number(batch.completed_count || 0), totalCount, Number(batch.pdf_count || 0)))}</span>
               <span>$${Number(batch.estimated_cost_usd || 0).toFixed(2)}</span>
             </div>
-            <div class="batch-export-path" title="${escapeHtml(batch.export_dir || "")}">${escapeHtml(batch.export_dir || "")}</div>
+            ${allItems.length > 1 ? `<div class="folder-reorder-hint">${escapeHtml(t("folderReorderHint"))}</div>` : ""}
           </div>
         </div>
         <div class="batch-card-actions">
+          <button type="button" class="ghost-btn folder-create-btn" id="openBatchAddProjectsBtn">＋ ${escapeHtml(t("folderAddProjectsBtn"))}</button>
           ${batch.status === "paused" ? `<button type="button" class="primary-cta primary-cta-sm" id="openBatchResumeBtn">▶ ${escapeHtml(t("batchResumeBtn"))}</button>` : ""}
           ${batch.status === "running" ? `<button type="button" class="ghost-btn ghost-btn-warning" id="openBatchPauseBtn">❚❚ ${escapeHtml(t("batchPauseBtn"))}</button>` : ""}
           ${Number(batch.completed_count || 0) > 0 ? `<button type="button" class="primary-cta primary-cta-sm" id="openBatchBookPdfBtn">📖 ${escapeHtml(t("batchBookPdfBtn"))}</button>` : ""}
@@ -1522,6 +1653,12 @@ function renderOpenBatchFolder(batch, query = "") {
       state.activeBatchId = null;
       renderProjects();
     });
+    $("#openBatchRenameBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      renameFolderPrompt(batch);
+    });
+    $("#openBatchAddProjectsBtn", els.batchFolderBar)?.addEventListener("click", () => {
+      openFolderModal({ mode: "add", batchId: batch.id });
+    });
     $("#openBatchPauseBtn", els.batchFolderBar)?.addEventListener("click", () => {
       pauseBatchById(batch.id);
     });
@@ -1535,7 +1672,7 @@ function renderOpenBatchFolder(batch, query = "") {
       window.open(`/api/batches/${encodeURIComponent(batch.id)}/export/zip`, "_blank");
     });
     $("#openBatchAudioZipBtn", els.batchFolderBar)?.addEventListener("click", () => {
-      const voiceParam = state.ttsVoice ? `?voice=${encodeURIComponent(state.ttsVoice)}` : "";
+      const effVoice = getEffectiveTtsVoice(); const voiceParam = effVoice ? `?voice=${encodeURIComponent(effVoice)}` : "";
       showToast(t("batchAudioZipPreparing"), "info", 5500);
       window.open(`/api/batches/${encodeURIComponent(batch.id)}/export/audio.zip${voiceParam}`, "_blank");
     });
@@ -1560,6 +1697,21 @@ function renderOpenBatchFolder(batch, query = "") {
     });
   }
 
+  if (allItems.length === 0) {
+    els.emptyProjects.hidden = true;
+    els.projectsGrid.innerHTML = `
+      <div class="empty-folder-box">
+        <span class="folder-glyph">${FOLDER_SVG}</span>
+        <h4>${escapeHtml(t("folderEmptyTitle"))}</h4>
+        <p>${escapeHtml(t("folderEmptyCopy"))}</p>
+        <button type="button" class="ghost-btn folder-create-btn" id="emptyFolderAddBtn">＋ ${escapeHtml(t("folderAddProjectsBtn"))}</button>
+      </div>`;
+    $("#emptyFolderAddBtn", els.projectsGrid)?.addEventListener("click", () => {
+      openFolderModal({ mode: "add", batchId: batch.id });
+    });
+    return;
+  }
+
   const filteredItems = allItems.filter((it) => !query || String(it.lesson_title || "").toLowerCase().includes(query));
   els.emptyProjects.hidden = filteredItems.length > 0;
   const padWidth = Math.max(2, String(Math.max(1, totalCount)).length);
@@ -1581,11 +1733,12 @@ function renderOpenBatchFolder(batch, query = "") {
       ? `<a class="card-quick-btn" data-card-pdf href="/api/batches/${encodeURIComponent(batch.id)}/items/${encodeURIComponent(it.project_id)}/pdf" target="_blank" download>PDF ↓</a>`
       : "";
     return `
-      <article class="project-card ${statusCardCls}" data-project-id="${escapeHtml(it.project_id)}" tabindex="0" dir="auto">
+      <article class="project-card ${statusCardCls}" draggable="true" data-project-id="${escapeHtml(it.project_id)}" data-reorder-id="${escapeHtml(it.project_id)}" tabindex="0" dir="auto">
         <div class="project-card-top">
           <span class="lecture-seq-tag">${String(it.order_index || 0).padStart(padWidth, "0")}</span>
           <div class="project-card-top-right">
             <span class="project-status"><i></i>${escapeHtml(itBadge.label)}${it.status === "running" ? ` · ${itPct}%` : ""}</span>
+            <button type="button" class="card-action-btn" data-detach-project="${escapeHtml(it.project_id)}" data-detach-title="${escapeHtml(it.lesson_title)}" title="${escapeHtml(t("folderDetachTitle"))}" aria-label="${escapeHtml(t("folderDetachTitle"))}">↩</button>
             <button type="button" class="card-delete-btn" data-del-project="${escapeHtml(it.project_id)}" data-del-title="${escapeHtml(it.lesson_title)}" title="${escapeHtml(t("deleteProject"))}" aria-label="${escapeHtml(t("deleteCardAria"))}">${TRASH_SVG}</button>
           </div>
         </div>
@@ -1604,7 +1757,8 @@ function renderOpenBatchFolder(batch, query = "") {
   }).join("");
 
   $$("[data-project-id]", els.projectsGrid).forEach((card) => {
-    const open = () => openProject(card.dataset.projectId);
+    const pid = card.dataset.projectId;
+    const open = () => openProject(pid);
     card.addEventListener("click", open);
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -1612,9 +1766,54 @@ function renderOpenBatchFolder(batch, query = "") {
         open();
       }
     });
+    // Drag-to-reorder lectures within the open folder
+    card.addEventListener("dragstart", (event) => {
+      state.draggingReorderId = pid;
+      card.classList.add("is-dragging");
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", pid);
+      }
+    });
+    card.addEventListener("dragover", (event) => {
+      if (!state.draggingReorderId || state.draggingReorderId === pid) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+      card.classList.add("is-reorder-target");
+    });
+    card.addEventListener("dragleave", (event) => {
+      if (!event.relatedTarget || !card.contains(event.relatedTarget)) {
+        card.classList.remove("is-reorder-target");
+      }
+    });
+    card.addEventListener("drop", async (event) => {
+      event.preventDefault();
+      card.classList.remove("is-reorder-target");
+      const draggedId = state.draggingReorderId;
+      state.draggingReorderId = null;
+      if (!draggedId || draggedId === pid) return;
+      const ordered = allItems.map((x) => x.project_id).filter(Boolean);
+      const fromIdx = ordered.indexOf(draggedId);
+      const toIdx = ordered.indexOf(pid);
+      if (fromIdx < 0 || toIdx < 0) return;
+      ordered.splice(fromIdx, 1);
+      ordered.splice(toIdx, 0, draggedId);
+      await reorderFolderProjects(batch.id, ordered);
+    });
+    card.addEventListener("dragend", () => {
+      state.draggingReorderId = null;
+      card.classList.remove("is-dragging");
+      $$(".is-reorder-target", els.projectsGrid).forEach((el) => el.classList.remove("is-reorder-target"));
+    });
   });
   $$("[data-card-pdf]", els.projectsGrid).forEach((link) => {
     link.addEventListener("click", (event) => event.stopPropagation());
+  });
+  $$("[data-detach-project]", els.projectsGrid).forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      detachProjectFromFolder(batch.id, btn.dataset.detachProject, btn.dataset.detachTitle);
+    });
   });
   $$("[data-del-project]", els.projectsGrid).forEach((btn) => {
     btn.addEventListener("click", (event) => {
@@ -1624,6 +1823,236 @@ function renderOpenBatchFolder(batch, query = "") {
   });
 }
 
+// ============================================================================
+// Manual Folder Creation, Drag-and-Drop Grouping, Detach, Reorder & Rename
+// ============================================================================
+function getStandaloneProjects() {
+  const inBatch = new Set();
+  (state.batches || []).forEach((b) => {
+    (b.items || []).forEach((it) => {
+      if (it?.project_id) inBatch.add(it.project_id);
+    });
+  });
+  return (state.projects || []).filter((p) => !inBatch.has(p.id));
+}
+
+function updateFolderModalSubmitLabel() {
+  if (!els.folderSubmitLabel) return;
+  const count = state.folderSelectedIds.size;
+  if (state.folderModalMode === "add") {
+    els.folderSubmitLabel.textContent = t("addSelectedToFolderSubmit", count);
+  } else {
+    els.folderSubmitLabel.textContent = count > 0
+      ? `${t("createFolderSubmit")} (${count})`
+      : t("createFolderSubmit");
+  }
+}
+
+function renderFolderProjectsPicker() {
+  if (!els.folderProjectsList) return;
+  const standalone = getStandaloneProjects();
+  const query = (els.folderProjectSearch?.value || "").trim().toLowerCase();
+  const filtered = standalone.filter((p) => !query || String(p.title || "").toLowerCase().includes(query));
+
+  const hasAny = standalone.length > 0;
+  els.folderProjectsEmpty?.classList.toggle("is-hidden", hasAny);
+  if (els.folderSelectAllBtn) {
+    els.folderSelectAllBtn.classList.toggle("is-hidden", !hasAny);
+    const allChecked = filtered.length > 0 && filtered.every((p) => state.folderSelectedIds.has(p.id));
+    els.folderSelectAllBtn.textContent = allChecked ? t("folderClearSelection") : t("folderSelectAll");
+  }
+
+  if (!filtered.length) {
+    els.folderProjectsList.innerHTML = "";
+    updateFolderModalSubmitLabel();
+    return;
+  }
+
+  els.folderProjectsList.innerHTML = filtered.map((proj) => {
+    const checked = state.folderSelectedIds.has(proj.id);
+    const meta = t("sourcesAndSegments", Number(proj.source_count || 0), Number(proj.segment_count || 0));
+    return `
+      <label class="folder-pick-row" dir="auto">
+        <input type="checkbox" value="${escapeHtml(proj.id)}" ${checked ? "checked" : ""} />
+        <div class="folder-pick-meta">
+          <strong>${escapeHtml(proj.title)}</strong>
+          <small>${escapeHtml(meta)}</small>
+        </div>
+        <span class="pipeline-tag ${proj.pipeline === "local" ? "local" : ""}">${proj.pipeline === "local" ? t("local") : t("precision")}</span>
+      </label>`;
+  }).join("");
+
+  $$('input[type="checkbox"]', els.folderProjectsList).forEach((cb) => {
+    cb.addEventListener("change", () => {
+      if (cb.checked) state.folderSelectedIds.add(cb.value);
+      else state.folderSelectedIds.delete(cb.value);
+      updateFolderModalSubmitLabel();
+      if (els.folderSelectAllBtn) {
+        const allChecked = filtered.length > 0 && filtered.every((p) => state.folderSelectedIds.has(p.id));
+        els.folderSelectAllBtn.textContent = allChecked ? t("folderClearSelection") : t("folderSelectAll");
+      }
+    });
+  });
+  updateFolderModalSubmitLabel();
+}
+
+function openFolderModal({ mode = "create", batchId = null } = {}) {
+  state.folderModalMode = mode;
+  state.folderModalTargetId = batchId;
+  state.folderSelectedIds = new Set();
+  if (els.folderProjectSearch) els.folderProjectSearch.value = "";
+  if (els.folderNameInput) els.folderNameInput.value = "";
+
+  const isAdd = mode === "add";
+  els.folderNameField?.classList.toggle("is-hidden", isAdd);
+  if (els.folderModalTitle) {
+    els.folderModalTitle.textContent = isAdd ? t("addProjectsModalHeading") : t("newFolderHeading");
+  }
+  if (els.folderModalCopy) {
+    els.folderModalCopy.textContent = isAdd ? t("addProjectsModalCopy") : t("newFolderCopy");
+  }
+  if (els.folderPickerLabel) {
+    els.folderPickerLabel.textContent = isAdd ? t("folderPickProjectsRequired") : t("folderPickProjectsLabel");
+  }
+  renderFolderProjectsPicker();
+  openModal(els.folderModalBackdrop);
+  setTimeout(() => {
+    if (isAdd) els.folderProjectSearch?.focus();
+    else els.folderNameInput?.focus();
+  }, 60);
+}
+
+async function submitFolderModal(event) {
+  event.preventDefault();
+  const chosenIds = [...state.folderSelectedIds];
+
+  if (state.folderModalMode === "add") {
+    if (!state.folderModalTargetId) return;
+    if (!chosenIds.length) {
+      showToast(t("folderSelectAtLeastOne"), "error");
+      return;
+    }
+    const targetBatch = (state.batches || []).find((b) => b.id === state.folderModalTargetId);
+    closeModal(els.folderModalBackdrop);
+    await attachProjectsToFolder(state.folderModalTargetId, chosenIds, {
+      folderName: targetBatch?.name || "",
+    });
+    return;
+  }
+
+  const name = (els.folderNameInput?.value || "").trim();
+  if (!name) {
+    showToast(t("folderEnterNameFirst"), "error");
+    els.folderNameInput?.focus();
+    return;
+  }
+
+  const defaultLang = state.uiLang === "en" ? "en" : "ar";
+  const tpl = activeCoverTemplate(defaultLang !== "en");
+  try {
+    const batch = await api("/api/batches", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        pipeline: state.pipeline || "cloud",
+        source_language: defaultLang,
+        output_language: defaultLang,
+        notes_style: "detailed",
+        auto_pdf: true,
+        total_files: 0,
+        cover_template: {
+          enabled: true,
+          book_lesson: name,
+          teacher: tpl.teacher || "",
+          compiled_by: tpl.compiled_by || "",
+          dua: tpl.dua || (defaultLang === "en" ? DEFAULT_DUA_EN : DEFAULT_DUA_AR),
+        },
+      }),
+    });
+
+    if (chosenIds.length) {
+      await api(`/api/batches/${encodeURIComponent(batch.id)}/attach-projects`, {
+        method: "POST",
+        body: JSON.stringify({ project_ids: chosenIds }),
+      });
+    }
+
+    closeModal(els.folderModalBackdrop);
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    if (chosenIds.length) {
+      showToast(t("folderProjectsAddedToast", chosenIds.length, name), "info", 3200);
+    } else {
+      showToast(t("folderCreatedToast", name), "info", 3500);
+    }
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function attachProjectsToFolder(batchId, projectIds, { projectTitle = "", folderName = "" } = {}) {
+  if (!batchId || !projectIds?.length) return;
+  try {
+    const res = await api(`/api/batches/${encodeURIComponent(batchId)}/attach-projects`, {
+      method: "POST",
+      body: JSON.stringify({ project_ids: projectIds }),
+    });
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    const targetName = folderName || res?.name || "";
+    const addedCount = Number(res?.added_count ?? projectIds.length);
+    if (addedCount === 1 && projectTitle) {
+      showToast(t("folderProjectAddedToast", projectTitle, targetName), "info", 2800);
+    } else if (addedCount > 0) {
+      showToast(t("folderProjectsAddedToast", addedCount, targetName), "info", 2800);
+    }
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function detachProjectFromFolder(batchId, projectId, title = "") {
+  if (!batchId || !projectId) return;
+  try {
+    await api(`/api/batches/${encodeURIComponent(batchId)}/items/${encodeURIComponent(projectId)}`, {
+      method: "DELETE",
+    });
+    await Promise.all([refreshBatches(), refreshProjects()]);
+    showToast(t("folderDetachedToast", title || t("untitledProject")), "info", 2600);
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function reorderFolderProjects(batchId, projectIds) {
+  if (!batchId || !Array.isArray(projectIds)) return;
+  try {
+    await api(`/api/batches/${encodeURIComponent(batchId)}/reorder`, {
+      method: "PUT",
+      body: JSON.stringify({ project_ids: projectIds }),
+    });
+    await refreshBatches();
+    showToast(t("folderReorderedToast"), "info", 2000);
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
+
+async function renameFolderPrompt(batch) {
+  if (!batch) return;
+  const nextName = window.prompt(t("folderRenamePrompt"), batch.name || "");
+  if (nextName === null) return;
+  const trimmed = nextName.trim();
+  if (!trimmed || trimmed === batch.name) return;
+  try {
+    await api(`/api/batches/${encodeURIComponent(batch.id)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ name: trimmed }),
+    });
+    await refreshBatches();
+    showToast(t("folderRenamedToast"), "info", 2200);
+  } catch (error) {
+    showToast(error.message, "error");
+  }
+}
 async function openProject(projectId) {
   stopTts();
   state.lastFailedJobId = "";
@@ -3383,6 +3812,7 @@ function batchStatusBadge(status, { pausing = false } = {}) {
   if (status === "running") return { cls: "is-running", label: t("batchStatusRunning") };
   if (status === "failed") return { cls: "is-failed", label: t("batchStatusFailed") };
   if (status === "partial") return { cls: "is-failed", label: t("batchStatusPartial") };
+  if (status === "draft") return { cls: "", label: t("folderStatusEmpty") };
   return { cls: "", label: t("batchStatusQueued") };
 }
 
@@ -3896,11 +4326,14 @@ function getTtsVoicesList() {
 }
 
 function getEffectiveTtsVoice(forText = "") {
-  if (state.ttsVoice) return state.ttsVoice;
+  const voices = getTtsVoicesList();
+  if (state.ttsVoice && voices.some((v) => v.id === state.ttsVoice)) {
+    return state.ttsVoice;
+  }
   const hasArabic = /[\u0600-\u06ff]/.test(forText);
   const rtl = forText ? hasArabic : isRtlOutput(state.currentProject);
-  if (!rtl) return state.health?.tts?.defaultVoiceEn || "en-US-AndrewNeural";
-  return state.health?.tts?.defaultVoiceAr || "ar-SA-HamedNeural";
+  if (!rtl) return state.health?.tts?.defaultVoiceEn || voices[0]?.id || "en-US-AndrewNeural";
+  return state.health?.tts?.defaultVoiceAr || voices[0]?.id || "ar-SA-HamedNeural";
 }
 
 function populateTtsVoices() {
@@ -4221,6 +4654,23 @@ function attachEvents() {
 
   ["#newProjectButton", "#newProjectButtonSecondary", "#emptyCreateButton"].forEach((selector) => $(selector)?.addEventListener("click", openProjectModal));
   ["#batchUploadButton", "#heroBatchButton"].forEach((selector) => $(selector)?.addEventListener("click", openBatchModal));
+  $("#newFolderButton")?.addEventListener("click", () => openFolderModal({ mode: "create" }));
+  $("#closeFolderModal")?.addEventListener("click", () => closeModal(els.folderModalBackdrop));
+  els.folderModalBackdrop?.addEventListener("click", (event) => {
+    if (event.target === els.folderModalBackdrop) closeModal(els.folderModalBackdrop);
+  });
+  els.folderForm?.addEventListener("submit", submitFolderModal);
+  els.folderProjectSearch?.addEventListener("input", renderFolderProjectsPicker);
+  els.folderSelectAllBtn?.addEventListener("click", () => {
+    const query = (els.folderProjectSearch?.value || "").trim().toLowerCase();
+    const visible = getStandaloneProjects().filter((p) => !query || String(p.title || "").toLowerCase().includes(query));
+    const allChecked = visible.length > 0 && visible.every((p) => state.folderSelectedIds.has(p.id));
+    visible.forEach((p) => {
+      if (allChecked) state.folderSelectedIds.delete(p.id);
+      else state.folderSelectedIds.add(p.id);
+    });
+    renderFolderProjectsPicker();
+  });
   $("#closeBatchModal")?.addEventListener("click", () => { if (!state.batchUploadActive) closeModal(els.batchModalBackdrop); });
   els.batchModalBackdrop?.addEventListener("click", (event) => { if (event.target === els.batchModalBackdrop && !state.batchUploadActive) closeModal(els.batchModalBackdrop); });
   els.batchForm?.addEventListener("submit", submitBatchUpload);
@@ -4557,7 +5007,7 @@ function attachEvents() {
   $$('[data-export]', els.exportMenu).forEach((button) => button.addEventListener("click", () => {
     if (!state.currentProject) return;
     const fmt = button.dataset.export;
-    const qs = fmt === "mp3" && state.ttsVoice ? `?voice=${encodeURIComponent(state.ttsVoice)}` : "";
+    const effVoice = getEffectiveTtsVoice(); const qs = fmt === "mp3" && effVoice ? `?voice=${encodeURIComponent(effVoice)}` : "";
     if (fmt === "mp3") showToast(t("exportMp3Preparing"), "info", 4800);
     window.open(`/api/projects/${state.currentProject.id}/export/${fmt}${qs}`, "_blank");
     els.exportMenu.classList.add("is-hidden");
@@ -4604,7 +5054,7 @@ function attachEvents() {
   });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      [els.projectModalBackdrop, els.addSourceBackdrop, els.statusBackdrop, els.treeModalBackdrop].forEach(closeModal);
+      [els.projectModalBackdrop, els.addSourceBackdrop, els.statusBackdrop, els.treeModalBackdrop, els.folderModalBackdrop].filter(Boolean).forEach(closeModal);
       if (!state.batchUploadActive && els.batchModalBackdrop) closeModal(els.batchModalBackdrop);
       els.exportMenu.classList.add("is-hidden");
       els.insertBlockMenu?.classList.add("is-hidden");

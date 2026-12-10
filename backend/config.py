@@ -72,11 +72,17 @@ class Settings:
     ffmpeg_path: str = _env("FFMPEG_PATH")
     chrome_path: str = _env("TADWEEN_CHROME_PATH")
     auto_export_pdf: bool = _env("TADWEEN_AUTO_EXPORT_PDF", "1").lower() not in {"0", "false", "no"}
-    # Text-to-Speech (Arabic MSA & English study audio — edge-tts default = 0% local heat)
+    # Text-to-Speech (supports "silma" local 150M Arabic+CATT, "edge" zero-heat cloud, or "local")
     tts_engine: str = _env("TADWEEN_TTS_ENGINE", "edge").lower()
     tts_voice_ar: str = _env("TADWEEN_TTS_VOICE_AR", "ar-SA-HamedNeural")
     tts_voice_en: str = _env("TADWEEN_TTS_VOICE_EN", "en-US-AndrewNeural")
     tts_rate: str = _env("TADWEEN_TTS_RATE", "+0%")
+    # Local SILMA-TTS v1 (150M bilingual Arabic/English + built-in CATT diacritizer)
+    silma_ref_audio: str = _env("TADWEEN_SILMA_REF_AUDIO")
+    silma_ref_text: str = _env("TADWEEN_SILMA_REF_TEXT")
+    silma_device: str = _env("TADWEEN_SILMA_DEVICE", "auto").lower()
+    silma_nfe_step: int = max(8, int(_env("TADWEEN_SILMA_NFE_STEP", "24") or "24"))
+    silma_idle_unload_seconds: float = max(0.0, float(_env("TADWEEN_SILMA_IDLE_UNLOAD_SECONDS", "180") or "180"))
     segment_seconds: int = int(_env("TADWEEN_SEGMENT_SECONDS", "600") or "600")
     # 7,000 chars (~10-12 min of dense Arabic lecture per pass) prevents LLM self-compression; parts merge deterministically without re-summarizing
     notes_chunk_chars: int = int(_env("TADWEEN_NOTES_CHUNK_CHARS", "7000") or "7000")
@@ -108,6 +114,7 @@ class Settings:
             self.data_dir / "batches",
             self.data_dir / "cache",
             self.data_dir / "cache" / "tts",
+            self.data_dir / "tts_voices",
         ):
             path.mkdir(parents=True, exist_ok=True)
         self.database_path.parent.mkdir(parents=True, exist_ok=True)

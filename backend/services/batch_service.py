@@ -635,3 +635,175 @@ def build_batch_audio_zip(
             zf.write(src_mp3, arcname=final_arc)
     os.replace(tmp_zip, zip_path)
     return zip_path, zip_download_name
+
+
+def _renumber_batch_items(batch: dict[str, Any]) -> None:
+    items = batch.get("items")
+    if not isinstance(items, list):
+        batch["items"] = []
+        batch["expected_total"] = 0
+        return
+    total = len(items)
+    batch["expected_total"] = total
+    for idx, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            continue
+        item["order_index"] = idx
+        title = str(item.get("lesson_title") or clean_lesson_title(str(item.get("original_filename") or "")) or f"درس {idx}")
+        new_pdf_name = pdf_filename_for_item(idx, title, total)
+        old_pdf_str = str(item.get("pdf_path") or "").strip()
+        if old_pdf_str:
+            old_p = Path(old_pdf_str)
+            if old_p.exists() and old_p.name != new_pdf_name:
+                target_p = old_p.parent / new_pdf_name
+                if not target_p.exists():
+                    try:
+                        os.replace(old_p, target_p)
+                        item["pdf_path"] = str(target_p)
+                        item["pdf_filename"] = target_p.name
+                        continue
+                    except OSError:
+                        pass
+            item["pdf_filename"] = old_p.name if old_p.exists() else new_pdf_name
+        else:
+            item["pdf_filename"] = new_pdf_name
+
+
+def _detach_from_other_batches_locked(project_id: str, *, except_batch_id: str = "") -> None:
+    target = str(project_id or "").strip()
+    if not target:
+        return
+    for path in list(_batches_dir().glob("*.json")):
+        try:
+            other = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(other, dict) or str(other.get("id") or "") == except_batch_id:
+            continue
+        items = other.get("items")
+        if not isinstance(items, list):
+            continue
+        kept = [it for it in items if not (isinstance(it, dict) and str(it.get("project_id") or "") == target)]
+        if len(kept) != len(items):
+            other["items"] = kept
+            _renumber_batch_items(other)
+            _write_batch(other)
+
+
+def attach_projects_to_batch(
+    batch_id: str,
+    project_ids: list[str],
+    *,
+    db_mod: Any,
+) -> dict[str, Any]:
+    """Attach one or more existing projects into a folder/batch without re-uploading or duplicating them."""
+    with _LOCK:
+        batch = _read_batch_raw(batch_id)
+        if not batch:
+            raise FileNotFoundError("Folder not found.")
+
+        items = batch.setdefault("items", [])
+        existing_pids = {str(it.get("project_id") or "") for it in items if isinstance(it, dict)}
+        added = 0
+
+        for raw_pid in project_ids:
+            pid = str(raw_pid or "").strip()
+            if not pid or pid in existing_pids:
+                continue
+            proj = db_mod.get_project(pid)
+            if not proj:
+                continue
+            _detach_from_other_batches_locked(pid, except_batch_id=batch_id)
+            sources = proj.get("sources") if isinstance(proj.get("sources"), list) else []
+            orig_name = str(sources[0].get("original_name") or "") if sources and isinstance(sources[0], dict) else ""
+            lesson_title = str(proj.get("title") or "").strip() or clean_lesson_title(orig_name) or f"درس {len(items) + 1}"
+            items.append({
+                "order_index": len(items) + 1,
+                "original_filename": orig_name or lesson_title,
+                "lesson_title": lesson_title,
+                "project_id": pid,
+                "pdf_filename": "",
+                "pdf_path": "",
+                "pdf_error": "",
+                "created_at": time.time(),
+            })
+            existing_pids.add(pid)
+            added += 1
+
+        if added > 0:
+            _renumber_batch_items(batch)
+            _write_batch(batch)
+
+    hydrated = _hydrate_batch(batch, db_mod) if db_mod else batch
+    return {**hydrated, "added_count": added}
+
+
+def detach_project_from_batch(
+    batch_id: str,
+    project_id: str,
+    *,
+    db_mod: Any = None,
+) -> dict[str, Any]:
+    """Remove a project from a folder/batch back to the standalone library without deleting the project."""
+    target = str(project_id or "").strip()
+    with _LOCK:
+        batch = _read_batch_raw(batch_id)
+        if not batch:
+            raise FileNotFoundError("Folder not found.")
+        items = batch.get("items") if isinstance(batch.get("items"), list) else []
+        kept = [it for it in items if not (isinstance(it, dict) and str(it.get("project_id") or "") == target)]
+        if len(kept) == len(items):
+            raise FileNotFoundError("Project is not inside this folder.")
+        batch["items"] = kept
+        _renumber_batch_items(batch)
+        _write_batch(batch)
+    return _hydrate_batch(batch, db_mod) if db_mod else batch
+
+
+def reorder_batch_items(
+    batch_id: str,
+    project_ids: list[str],
+    *,
+    db_mod: Any = None,
+) -> dict[str, Any]:
+    """Reorder lectures inside a folder/batch and update their sequence numbers."""
+    with _LOCK:
+        batch = _read_batch_raw(batch_id)
+        if not batch:
+            raise FileNotFoundError("Folder not found.")
+        items = [it for it in (batch.get("items") or []) if isinstance(it, dict)]
+        by_pid = {str(it.get("project_id") or ""): it for it in items}
+        reordered: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for raw_pid in project_ids:
+            pid = str(raw_pid or "").strip()
+            if pid in by_pid and pid not in seen:
+                reordered.append(by_pid[pid])
+                seen.add(pid)
+        for it in items:
+            pid = str(it.get("project_id") or "")
+            if pid not in seen:
+                reordered.append(it)
+                seen.add(pid)
+        batch["items"] = reordered
+        _renumber_batch_items(batch)
+        _write_batch(batch)
+    return _hydrate_batch(batch, db_mod) if db_mod else batch
+
+
+def rename_batch(
+    batch_id: str,
+    name: str,
+    *,
+    db_mod: Any = None,
+) -> dict[str, Any]:
+    clean_name = str(name or "").strip()
+    if not clean_name:
+        raise ValueError("Folder name cannot be empty.")
+    with _LOCK:
+        batch = _read_batch_raw(batch_id)
+        if not batch:
+            raise FileNotFoundError("Folder not found.")
+        batch["name"] = clean_name
+        _write_batch(batch)
+    return _hydrate_batch(batch, db_mod) if db_mod else batch

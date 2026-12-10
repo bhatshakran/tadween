@@ -372,6 +372,47 @@ async def batch_get(batch_id: str) -> dict[str, Any]:
     return batch
 
 
+@app.patch("/api/batches/{batch_id}")
+async def batch_patch(batch_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    name = str(payload.get("name") or "").strip()
+    try:
+        return batch_service.rename_batch(batch_id, name, db_mod=db)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/batches/{batch_id}/attach-projects")
+async def batch_attach_projects(batch_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    raw_ids = payload.get("project_ids")
+    if not isinstance(raw_ids, list) or not raw_ids:
+        raise HTTPException(status_code=400, detail="Provide a non-empty list of project_ids.")
+    try:
+        return batch_service.attach_projects_to_batch(batch_id, [str(x) for x in raw_ids], db_mod=db)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.delete("/api/batches/{batch_id}/items/{project_id}")
+async def batch_detach_item(batch_id: str, project_id: str) -> dict[str, Any]:
+    try:
+        return batch_service.detach_project_from_batch(batch_id, project_id, db_mod=db)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.put("/api/batches/{batch_id}/reorder")
+async def batch_reorder_items(batch_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    raw_ids = payload.get("project_ids")
+    if not isinstance(raw_ids, list):
+        raise HTTPException(status_code=400, detail="Provide project_ids list.")
+    try:
+        return batch_service.reorder_batch_items(batch_id, [str(x) for x in raw_ids], db_mod=db)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @app.delete("/api/batches/{batch_id}", status_code=204)
 async def batch_delete(batch_id: str, delete_projects: bool = True) -> Response:
     deleted = batch_service.delete_batch(batch_id, remove_exports=bool(delete_projects))
